@@ -2,17 +2,17 @@
 Oxygine supports GET and POST HTTP calls.
 
 In order to make HTTP requests, you must first initialize the subsystem:
-
+```cpp
 	HttpRequestTask::init();
-
+```
 And release it upon exiting:
-
+```cpp
 	HttpRequestTask::release();
-
+```
 The request is made with the help of the following method:
-
+```cpp
 	spHttpRequestTask request = HttpRequestTask::create();
-
+```
 Class HttpRequestTask is an inheritor of the class EventDispatcher and supports 3 types of events:
 
 * ERROR - called when a request error occurs
@@ -22,7 +22,7 @@ Class HttpRequestTask is an inheritor of the class EventDispatcher and supports 
 > all events are called in the main game thread
 
 Example of a request:
-
+```cpp
 	#include "HttpRequestTask.h"
 
 	void TestHttp::someFunc()
@@ -45,13 +45,13 @@ Example of a request:
 		
 		log::messageln("server response: %s", resp.c_str()); 
 	}
-
+```
 
 
 By default, the request is of the GET type. If you wish to make a POST request, then you must call the method *setPostData*, parsing into it the body of your POST request:
-
+```cpp
 	request->setPostData(mydata);
-
+```
 
 ##File Downloads
 
@@ -63,12 +63,12 @@ If a file with the same name already exists, then it will be deleted. If you are
 
 
 Example:
-
+```cpp
 	spHttpRequestTask task = HttpRequestTask::create();
 	task->setUrl("http://oxygine.org/emscripten/MPHello.js.gz");
 	task->setFileName("somefile.abc");
 	task->run();
-
+```
 Upon completion of the request, the root folder will contain a file named *somefile.abc*
 
 
@@ -77,7 +77,7 @@ Upon completion of the request, the root folder will contain a file named *somef
 
 
 The class WebImage, an heir of the class Sprite, can load images into itself using HTTP. The loading is asynchronous.
-
+```cpp
 	#include "WebImage.h"
 
 	void TestHttp::someFunc()
@@ -87,15 +87,13 @@ The class WebImage, an heir of the class Sprite, can load images into itself usi
 		image->setPosition(300, 300);		
 		image->attachTo(getStage());
 	}
-
+```
 
 ##Android
 
 You need these permissions for Android:
 
-```
-#!xml
-
+```xml
     <uses-permission android:name="android.permission.INTERNET" /> <!--used for http requests demo-->    
     <uses-permission android:name="android.permission.WAKE_LOCK" /><!--used for http requests demo (downloading files)-->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><!--used for Proxy detection, could be disabled-->    
