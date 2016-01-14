@@ -3,8 +3,7 @@
 For better integration with UIKit you may want to use CADisplayLink for driving display updates.
 In game's entry_point.cpp add:
 
-```
-#!c++
+```cpp
 
 #if __APPLE__
 #include <TargetConditionals.h>
@@ -22,8 +21,7 @@ extern "C"
 
 In run() method search for "#ifdef EMSCRIPTEN" and add a similar section for iOS to prevent busy-wait gameloop from running:
 
-```
-#!c++
+```cpp
 
 // ADD:
 #if TARGET_OS_IPHONE || TARGET_OS_SIMULATOR
@@ -42,8 +40,7 @@ In run() method search for "#ifdef EMSCRIPTEN" and add a similar section for iOS
 
 In main() register DisplayLink callback, SDL already supports this:
 
-```
-#!c++
+```cpp
 #ifdef OXYGINE_SDL
 
 #include "SDL_main.h"
