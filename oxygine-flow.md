@@ -1,8 +1,8 @@
 #Oxygine-Flow
 
-https://github.com/oxygine/oxygine-flow
+repository: https://github.com/oxygine/oxygine-flow
 
-oxygine-flow is an expansion for oxygine which provides a neat system for dialogue/scene organization based on an asynchronous model of events.
+**oxygine-flow** is an extension for oxygine which provides a neat system for dialogue/scene organization based on an asynchronous model of events.
 
 The general functionality of oxygine-flow will be explained using one example that will start simple and get more complex. To start off, we will use an empty project with the HelloWorld template from the oxygine-framework. We will be working only in example.cpp.
 
