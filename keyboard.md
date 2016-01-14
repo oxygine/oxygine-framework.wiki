@@ -13,7 +13,7 @@ There exist multiple ways of dealing with keystrokes in SDL:
 When the user presses any key, then the event SDL_KEYDOWN and SDL_KEYUP is called.
 
 Example:
-
+```cpp
 	#include "Input.h"
 	#include "SDL.h"
 	#include "SDL_keyboard.h"
@@ -43,7 +43,7 @@ Example:
 			break;
 		}
 	}
-
+```
 > with the help of Input::event_platform, you may catch all SDL events.
 
 ##Key Scanning
@@ -51,7 +51,7 @@ Example:
 Scans the status of specific keys. This method is usually used in a cycle for smooth and accurate control of an object's movement.
 
 In the following example, the overloaded method **Actor::doUpdate** is called every frame and requests the status of the keys *A, S, D, W*. Then, the sprite's position on the screen changes accordingly:
-
+```cpp
 	#include "SDL.h"
 	#include "SDL_keyboard.h"
 
@@ -77,5 +77,5 @@ In the following example, the overloaded method **Actor::doUpdate** is called ev
 
 		setPosition(pos);
 	}
-	
+```
   
