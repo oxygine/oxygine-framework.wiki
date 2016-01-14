@@ -1,12 +1,12 @@
 #File System
 
 You should access to files only after Oxygine core initialization:
-
+```cpp
 	oxygine::core::init(..)
-
+```
 ##Typical usage example 
 Read file, modify it and save back:
-	
+```cpp	
 	#include "file.h" 
 
 	void test()
@@ -24,7 +24,7 @@ Read file, modify it and save back:
 		//write file back from buffer with stdio flags "wb"
 		oxygine::file::write("user", data);
 	}
-	
+```	
 
 **oxygine::file** is intermediate buffer for storing data when working with files. It uses std::vector with unsigned chars internally.
 
@@ -32,21 +32,21 @@ Read file, modify it and save back:
 ##Low level
 Namespace **oxygine::file** has also low level functions to working with files.
 	
-
+```cpp
 	oxygine::file::handle h = oxygine::file::open("user", "wb");
 	oxygine::file::write(h, "Hello World", strlen("Hello World"));	
 	oxygine::file::close(h);
-
+```
 > **Oxygine supports only binary file operations, you allways should use 'b' flag when opening file**
 
 ##Working with missing files
 
 Imagine you want to read file and work with loaded data. But you not sure that file is exits:
-
+```cpp
 	file::read("user", data);
 	//user function
 	load_user(data);
-
+```
 If file "user" is missing you would see error:
 
 	>> error: can't open file: user
@@ -54,16 +54,17 @@ If file "user" is missing you would see error:
 	>> Assertion failed!
 
 To avoid error you should pass additional argument:
-
+```cpp
 	file::read("user", data, ep_ignore_error);
 	if (!data.empty())
 		load_user(data);
-
+```
 This code will show warning if file is missing:
-
+```cpp
 	file::read("user", data, ep_show_warning);
 	if (!data.empty())
 		load_user(data);
+```
 
 	>> warning: can't open file: user
 	
@@ -77,20 +78,20 @@ In examples above third argument is **error_policy** enum. It has 3 values:
 
 
 Or you could check it with **oxygine::file::exists** function. It is slower than solutions above:
-
+```cpp
 	if (oxygine::file::exists("user"))
 	{
 		file::read("user", data);
 		//user function
 		load_user(data);
 	}
-
+```
 
 
 ##Mounting zip archieves to filesytem
 
 First step is mount ZipFileSystem. More than one archive could be mounted at once:
-
+```cpp
 	#include "core/ZipFileSystem.h"
 
 	oxygine::file::ZipFileSystem zp;
@@ -103,15 +104,15 @@ First step is mount ZipFileSystem. More than one archive could be mounted at onc
 	
 		oxygine::file::mount(&zp);		
 	}
-
+```
 Read any data from file as usual:
-
+```cpp
 	void read_packs()
 	{
 		oxygine::file::buffer data;
 		oxygine::file::read("filename", data);
 	}
-
+```
 
 > ZipFileSystem is read only.
 
@@ -130,7 +131,7 @@ Delete:
 ##XML
 
 [Pugixml](https://github.com/zeux/pugixml) is included to Oxygine.
-
+```cpp
 		#include "pugixml/pugixml.hpp"
 
 
@@ -142,12 +143,12 @@ Delete:
 
 		//parse xml document from buffer
 		doc.load_buffer(&bf.data[0], bf.size());
-
+```
 
 ##JSON
 
 [JsonCpp](https://github.com/open-source-parsers/jsoncpp) is included to Oxygine.
-
+```cpp
 		#include "json/json.h"
 
 		//load file to buffer
@@ -166,3 +167,4 @@ Delete:
 		Json::FastWriter writer;
 		string s = writer.write(value);
 		file::write("file.json", s.c_str(), s.size());
+```
