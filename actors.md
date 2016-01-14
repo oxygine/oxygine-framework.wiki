@@ -32,7 +32,7 @@ If you want to handle mouse click or touch on *"child"* subscribe to click event
 
 	EventCallback callback = onSpriteClicked;
 	child->addEventListener(TouchEvent::CLICK, callback );
-```cpp
+```
 
 If you don't want handle click to sprite anymore remove listener:
 
