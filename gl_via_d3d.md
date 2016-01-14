@@ -1,7 +1,7 @@
 #OpenGLES emulation through Direct3D
 
 In order to enable the necessary context creation OpenGLES you must set the flag **force_gles** in the struture **oxygine::core::init_desc** to **true** before Oxygine initialization.
-	
+```cpp	
     //initialize Oxygine's internal stuff
     core::init_desc desc;
 	desc.title = "My Application";
@@ -11,7 +11,7 @@ In order to enable the necessary context creation OpenGLES you must set the flag
 	desc.force_gles = true;
 
     core::init(&desc);
-
+```
 The flag **force_gles** is intended to be used in conjunction with the library **Angle**. 
 
 ##Angle
