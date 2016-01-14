@@ -4,43 +4,56 @@ Low level 2D frameworks provides you basic rendering functionality. Where you sh
 Oxygine isn't low level 2D framework and in addition to this it provides own scene graph.
 
 ##Example
-You could create Sprite, set position and image, attach it to scene and "forget". Sprite would be displayed and updated each frame automatically. You could say to this sprite: "rotate on 360 degrees for 2 seconds 5 times and then remove self".
+You could create Sprite, set position and image, attach it to Display (called Stage) and "forget". Sprite would be displayed and updated each frame automatically. You could say to this sprite: "rotate on 360 degrees for 2 seconds 5 times and then remove self".
 
+```cpp
 	spSprite sprite = new ColorRectSprite;
 	sprite->setSize(100, 100)
 	sprite->attachTo(getStage()); 
+	sprite->attachTo(getStage()); 
 	sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
-
+```
 
 You could create second *"child"* sprite attached to already created and they would be rotating both:
 
+```cpp
 	spSprite child = new ColorRectSprite;
 	child->setSize(30, 30);
 	child->attachTo(sprite);
+```
 
 If you want to handle mouse click or touch on *"child"* subscribe to click event:
 
+```cpp
 	void onSpriteClicked(Event*)
 	{
 		printf("clicked to child");
 	}
 
-	EventCallback callback = clickedCallback;
-
+	EventCallback callback = onSpriteClicked;
 	child->addEventListener(TouchEvent::CLICK, callback );
+```cpp
 
 If you don't want handle click to sprite anymore remove listener:
 
+```cpp
 	child->removeEventListener(TouchEvent::CLICK, callback);
+```
+> it works only for *CLOSURE* usages
 
 If you not longer need *child* just detach it:
 
+```cpp
 	child->detach();
+```
 
 You don't need to call **delete** because Sprites (Actors) managed by intrusive smart pointers. It has reference counter inside. Sprite will be freed automatically when you lost last refence to it. 
 
-> Oxygine classes with prefix **sp** are smart pointers. 
+Oxygine classes with prefix **sp** are smart pointers. For example **spSprite** is just typedef:
 
+```cpp
+typedef oxygine::intrusive_ptr<oxygine::Sprite> spSprite;
+```
 
 
 #Actor
