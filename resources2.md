@@ -23,7 +23,7 @@ In this file, there are 3 resources that could be accessed by id: *anim, button 
 ##Resource loading
 
 Example of loading resources.xml and creation of a sprite with an image "button":
-
+```cpp
 	Resources menu;
 
 	void initMenu()
@@ -34,13 +34,13 @@ Example of loading resources.xml and creation of a sprite with an image "button"
 		spSprite close = new Sprite;
 		close->setResAnim(resClose);
 	}
-
+```
 A single Resources instance may contain multiple different xmls simultaneously, given that their ids are not identical:
-
+```cpp
 	Resources game;
 	game.loadXML("monsters.xml");
 	game.loadXML("icons.xml");
-
+```
 
 ##Resource ID
 
@@ -110,7 +110,7 @@ and must be defined like this:
 	<image file="flags.png" cols="4" /> 
 
 The pseudocode below demonstrates how it will be used in-game:
-
+```cpp
 	enum state
 	{
 		state_new = 0, 
@@ -123,7 +123,7 @@ The pseudocode below demonstrates how it will be used in-game:
 	int column = state; 
 	spSprite locSprite = new Sprite;
 	locSprite->setResAnim(resources.getResAnim("flags"), column);
-	
+```
 	
 ##< Atlas >
 
@@ -155,11 +155,11 @@ Example:
 	<image file="button.png" anim-delay = "800" offset-x = "200"/>
 
 Access to the attribute:
-
+```cpp
 	ResAnim *rs = resources.getResAnim("button");
 	int time = rs->getAttribute("anim-delay").as_int(0);
 	int offset = rs->getAttribute("offset-x").as_int(0);
-
+```
 > You could set user data to any type of resource (not only image).
 
 
@@ -177,6 +177,6 @@ Declare it in the resources xml:
 
 
 Then use as usual resource:
-
+```cpp
 	ResAnim *rs = resources.getResAnim("image");
-
+```
