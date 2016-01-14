@@ -27,16 +27,16 @@ Example of Tween creation code which will move a sprite to (400, 300) over 500 m
 	spTween tween = sprite->addTween(Actor::TweenPosition(400, 300), duration);
 ```
 There is also alternative addTween method based on simple TweenOptions class:
-
+```cpp
 	spTween tween = sprite->addTween(Actor::TweenAlpha(0), TweenOptions(duration).delay(100).loops(3));
-
+```
 > Oxygine has a large assortment of premade Tween animations for different purposes
 
 
 All Tweens added to an Actor will happen simultaneously. Many different Tweens can be added to an Actor at the same time. If you want to queue Tween animations, use the TweenQueue class.
 
 If you wish to catch the moment a Tween finishes, you can use the Tween::setDoneCallback method. Example below:
-
+```cpp
 	void SomeClass::onTweenDone(Event *event)
 	{
 		log::messageln("tween done"); 
@@ -44,39 +44,39 @@ If you wish to catch the moment a Tween finishes, you can use the Tween::setDone
 
 
 	tween->setDoneCallback(CLOSURE(this, &SomeClass::onTweenDone));
-
+```
 Or this way:
-
+```cpp
 	tween->addEventListener(TweenEvent::DONE, CLOSURE(this, &SomeClass::onTweenDone));
-
+```
 > This works slower than setDoneCallback, as addEventListener reserves extra memory.
 
 C++11 Lambdas supported:
-
+```cpp
 	tween->addEventListener(TweenEvent::DONE, [](Event*){
 		log::messageln("tween done"); 
 	});
-
+```
 If you want to delete (detach child from parent) an actor upon the completion of an animation you can use the method Tween::setDetachActor:
-
+```cpp
 	tween->setDetachActor(true);
-
+```
 ##Deletion
 
 For deletion of already added actor tweens you may use the following method:
-
+```cpp
 	void Actor::removeTween(spTween);
-
+```
 Deletion by name where the name is set using method Tween::setName:
-
+```cpp
 	void Actor::removeTweensByName(const std::string &name);
-
+```
 > To be percise, the name is set using Object::SetName from which Tween inherits.
 
 Deletion of all Tweens:
-
+```cpp
 	void Actor::removeTweens(bool callComplete = false);
-
+```
 > If callComplete == true, then all Tweens will not only be deleted but also completed with calls to TweenEvent::DONE.
 
 
@@ -84,10 +84,10 @@ Deletion of all Tweens:
 ##Sprite Animations
 
 Example of creation of frame-by-frame sprite animations:
-
+```cpp
 	ResAnim* resAnim = resources.getResAnim("run"); 
 	spTween tween = sprite->addTween(TweenAnim(resAnim), duration);
-
+```
 where 'run' is an animation declared in the xml file with resources:
 
 	<image file="run.png" cols = "7" />
@@ -99,17 +99,17 @@ In the given case the animation 'run' is made up of 7 frames.
 ##Dummy Tween
 
 Sometimes a 'dummy' Tween needs to be added to an Actor (the tween does nothing):
-
+```cpp
 	spTween tween = sprite->addTween(TweenDummy(), duration);
-
+```
 This will allow you to delete the Actor after a specified delay (in milliseconds):
-
+```cpp
 	tween->setDetachActor(true);
-
+```
 You can also call the callback upon the animation finishes:
-
+```cpp
 	tween->setDoneCallback(...);
-
+```
 
 
 ##TweenQueue
@@ -117,38 +117,38 @@ You can also call the callback upon the animation finishes:
 TweenQueue inherits from Tween class. TweenQueue is used for the playback of animations in order (like a queue).
 
 For example:
-
+```cpp
 	spTweenQueue tween = new TweenQueue;
 	tween->add(Actor::TweenX(100), 500);
 	tween->add(Actor::TweenY(100), 250);
 	tween->add(Actor::TweenAlpha(0), 300);
 	sprite->addTween(tween);
-
+```
 Shorter method:
-
+```cpp
 	sprite->addTween(TweenQueue::create(
 		createTween(Actor::TweenX(100), 500),
 		createTween(Actor::TweenY(100), 500),
 		createTween(tween->add(Actor::TweenAlpha(0), 300)),
 	));
-
+```
 >TweenQueue::create supports up to 5 arguments
 
 ##Creation of custom Tweens
 
 Oxygine allows easy creation and addition of custom Tweens. Let us examine a pair of ready-made Tweens:
-
+```cpp
 	typedef Property<float, float, Actor, &Actor::getX, &Actor::setX>										TweenX;
 	typedef Property<float, float, Actor, &Actor::getY, &Actor::setY>										TweenY;
 	typedef Property<float, float, Actor, &Actor::getWidth, &Actor::setWidth>								TweenWidth;
 	typedef Property<float, float, Actor, &Actor::getHeight, &Actor::setHeight>								TweenHeight;
 	typedef Property<float, float, Actor, &Actor::getRotation, &Actor::setRotation>							TweenRotation;
 	typedef Property<unsigned char, unsigned char, Actor, &Actor::getAlpha, &Actor::setAlpha>				TweenAlpha;
-
+```
 These are created with the help of Property class which uses ready-made Actor methods Get and Set.
 
 Using this we can create custom Tweens for any Actor:
-
+```cpp
 	class MySprite: public Sprite
 	{
 	public:
@@ -159,7 +159,7 @@ Using this we can create custom Tweens for any Actor:
 	typedef Property<float, float, MySprite, &MySprite::getMyValue, &MySprite::setMyValue>			MyValueTween;
 
 	mysprite->addTween(MyValueTween(123), 1000);
-
+```
 >Any Tweens can be created without the Property class. You can check TweenAnim for more details.
 
 
@@ -178,7 +178,7 @@ Now we will add attributes for two different frame animations, frames-run and fr
 	<image file="ninja" frames-run="0-10" frames-attack="11-20" />
 
 Each Tween must have an init method, update and the 'type' of Actor on which the Tween will work initialized:
-
+```cpp
 	class MyTweenAnim
 	{
 	public:
@@ -195,6 +195,7 @@ Each Tween must have an init method, update and the 'type' of Actor on which the
 
 
 		void init(Sprite &actor){}
+		void done(Sprite &actor){}
 		void update(Sprite &actor, float p, const UpdateState &us)
 		{
 			int frame = interpolate<int>(_start, _end, p);
@@ -206,12 +207,12 @@ Each Tween must have an init method, update and the 'type' of Actor on which the
 		int _start;
 		int _end;
 	};
-
+```
 
 
 Example:
-
+```cpp
 	spSprite sprite = new Sprite;
 	const ResAnim *rs = resources.getResAnim("ninja");
 	sprite->addTween(MyTweenAnim(rs, "run"), 1000);
-
+```
