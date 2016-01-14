@@ -54,6 +54,7 @@ It is required of you to inherit from that class and attach all interface elemen
 
 Let's create the class MyScene for our simple scene with a button in the center:
 
+```cpp
 	class MyScene : public oxygine::flow::Scene
 	{
 	public:
@@ -73,11 +74,12 @@ Let's create the class MyScene for our simple scene with a button in the center:
 
 		spActor _view;
 	};
-
+```
 
 
 Then show MyScene upon the start of the application:
 
+```cpp
 	void example_init()
 	{
 		//initialize oxygine_flow
@@ -86,27 +88,33 @@ Then show MyScene upon the start of the application:
 		//create scene and display it
 	    flow::show(new MyScene);
 	}
-
+```
 
 ![](img/flow1.png)
 
 For now the button does not do anything, so let's add the closure of the scene (inside the constructor of MyScene) when the button is clicked by calling the method **Scene::finish()**:
 
+```cpp
 	btn->addEventListener(TouchEvent::CLICK, [=](Event*){
 		finish();
 		});
+```
 
 > to make things easier, we use lambda
 > keep in mind: finish() is called for the class MyScene
 
 Now the scene MyScene will close when we press the button, but how do we know that? A way of checking is to pass Callback into the method **flow::show**:
 
+```cpp
 	flow::show(new MyScene, [](Event* event){
 		log::messageln("scene closed");
 		});
+```
 
 Let's make the example a bit more complex by adding another class for dialogue which will differ from the scene by the flag **Scene::_dialog**, which will tell the system that it needs to be shown on top:
 
+
+```cpp
 	class MyDialog: public flow::Scene
 	{
 
@@ -134,23 +142,27 @@ Let's make the example a bit more complex by adding another class for dialogue w
 
 		spActor _view;
 	};
-
+```
 
 Now we will add the ability to open the dialogue from class MyScene by rewriting the handling of the press of the button:
 
 
+```cpp
 	btn->addEventListener(TouchEvent::CLICK, [=](Event*){
 			flow::show(new MyDialog, [=](Event*){
 				//finish();
 				log::messageln("dialog closed");
 				});
 		});		
+```
 
 Now, every time the button in MyScene is clicked, MyDialogfdi will open. If you uncomment *//finish();* above then MyScene will also close upon the press of the button.
 
 For now the appearance of MyDialog seems to be very simple. Let's make it a bit nicer by adding the following to the MyDialog constructor:
 
+```cpp
 	flow::TransitionMove::assign(this);
+```
 
 Now MyDialog will appear smoothly from the top of the screen, slightly shading MyScene behind it. 
 
@@ -161,15 +173,20 @@ Now MyDialog will appear smoothly from the top of the screen, slightly shading M
 Let's learn how to use some key Events which class Scene can call.
 For example, before MyDialog shows up we can make it a random color. Add the following to MyDialog's constructor:
 
+```cpp
 	addEventListener(EVENT_PRE_SHOWING, [=](Event*) {
 			view->setColor(Color(rand() % 255, rand() % 255, rand() % 255, 255));
 		});
+```
 
 When it is finally open, smoothly change its color to white, like it was before by adding this to MyDialog's constructor:
 
+
+```cpp
 	addEventListener(EVENT_POST_SHOWING, [=](Event*) {
 			view->addTween(Sprite::TweenColor(Color::White), 300);
 		});
+```
 
 Analogous events exist for the closing of the scene:
 
@@ -184,10 +201,12 @@ And also for pressing Esc/Back (Back for Android):
 
 Let's add the handling of EVENT_BACK into MyDialog's constructor the same way we did it for the event CLICK in *btn*:
 
+
+```cpp
 	addEventListener(EVENT_BACK, [=](Event*) {
 			finish();
 		});
-
+```
 
 
 Events which notify of a new scene that was opened on top of an already existing one:
