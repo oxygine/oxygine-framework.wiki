@@ -25,7 +25,7 @@ Initialize particles:
 	ResMagicParticles::init();
 
 Create Emitter actor:
-
+```cpp
 	ResMagicParticles *rs = gameResources.getT<ResMagicParticles>("effects");
 	const ResMagicEmitter *mpem = rs->getEmitterByName("emitter_id");
 
@@ -35,7 +35,7 @@ Create Emitter actor:
 	em->setPosition(pos);
 	em->setEmitter(mpem);
 	em->setAutoDetach(true);
-
+```
 Where *emitter_id* is unique identifier of emitter created in the *Magic Particles Editor*.
 
 
