@@ -6,13 +6,13 @@ However, if you wish to experience everything Oxygine has to offer, then you sho
 
 ##Building Atlasses with Oxygine
 All decals in the xml resource files in the <atlas> group automatically turn into atlases upon loading the xml files.
-	
+```xml	
 	<atlas>
 	    <image file="close.png" />
 	    <image file="button.png" />     
 	    <image file="anim/run.png" />
 	</atlas>
-
+```
 It is possible to decrease the loading times and memory usage of a game if you prebuild the atlases with special tool.
 > as it essentially creates a single image with another marking file instead of many individual images. This results in quicker loading times and saves memory.
 
@@ -45,44 +45,44 @@ Source artwork is usually saved in high resolution to support HD displays.
  
 For example, an artist used 2048x1536 resolution as a basis for source images, but the game is displayed at 1024x768.
 The artist made a background which needs to be displayed in the game, so we add it to our resources.xml file:
-
+```xml
 	<atlas>
 	    <image file="background.png" />
 	</atlas> 
-
+```
 Now, let's create it in code:
-
+```cpp
 	spSprite sprite = new Sprite;
 	sprite->setResAnim(res.getResAnim("background"));
 	sprite->attachTo(getStage());
-
+```
 The sprite will be too large for the display, so we will need to make it smaller:
-
+```cpp
 	float scaleFactor = 1024.0f / 2048.0f; // =0.5f
 	/* or
 	float scaleFactor = getStage()->getWidth() / (float)sprite->getWidth()	
 	*/
 	sprite->setScale(scaleFactor);
-
+```
 Similar *setScale* calls will need to be done on every created sprite that is saved in high resolution. However, we can make our job easier by specifying everything in the xml file with scale_factor:
-
+```xml
 	<set scale_factor = "0.5f" />
 
  	<atlas>
 	    <image file="background.png" />
 	</atlas>
-
+```
 This way the code will simplify to the way it was before: 
-	
+```cpp	
 	spSprite sprite = new Sprite;
 	sprite->setResAnim(res.getResAnim("background"));
 	sprite->attachTo(getStage());
-
+```
 while the sprite will be displayed in proper resolution (1024x768), and will fully fit on the screen:
-
+```cpp
 	sprite->getWidth () == 1024
 	sprite->getHeight() == 768 
-
+```
 The source image, however, will still be stored at 2048x1536 and will therefore take up more memory. To avoid this, we generate an atlas for xml with the help of *oxyresbuild* with the argument **-r**:
 
 	python path/to/oxyresbuild/oxyresbuild.py -x resources.xml --src_data data --dest_data data -r
