@@ -38,4 +38,4 @@ Where:
 - chars="eng.txt" is file (TF-16 LE encoding) with text (symbols) to export
 
 
-> read more about [oxyresbuild](https://bitbucket.org/oxygine/oxygine-framework/wiki/atlasses) tool
+> read more about [oxyresbuild](atlasses) tool

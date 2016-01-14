@@ -25,7 +25,7 @@
 
 Чтобы ее использовать потребуется дополнительно установить Python, читайте подробности:
 		
-[oxygine-framework/tools/readme.txt](https://bitbucket.org/oxygine/oxygine-framework/src/tip/tools/readme.txt?at=tip)
+[oxygine-framework/tools/readme.txt](https://github.com/oxygine/oxygine-framework/blob/master/readme/readme.txt)
 
 В examples/Game/Part5 есть примеры ее использования, смотрите shell скрипты. Например, 
 examples/Game/part5/gen-atlasses.bat:

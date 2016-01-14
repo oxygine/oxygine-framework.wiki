@@ -6,4 +6,4 @@ Available markets:
 - google play
 - amazon
 
-https://bitbucket.org/oxygine/oxygine-billing
+https://github.com/oxygine/oxygine-billing
