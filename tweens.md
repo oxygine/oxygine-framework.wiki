@@ -8,9 +8,10 @@ Oxygine provides a simple but powerful tweening interface based on template clas
 ##Creation and addition
 
 Actor has method **addTween**:
-
+```cpp
 	template<class Prop>
 	spTween addTween(const Prop &prop, timeMS duration, int loops = 1, bool twoSides = false, timeMS delay = 0, Tween::EASE ease = Tween::ease_linear)
+```
 
 * **duration** length of the animation in milliseconds
 * **loops** amount of times to repeat the animation. Value of -1 will make the animation loop indefinitely.
@@ -21,10 +22,10 @@ Actor has method **addTween**:
 > see examples/Demo ->Tweens to check all available EASE functions.      
 
 Example of Tween creation code which will move a sprite to (400, 300) over 500 milliseconds:
-
+```cpp
 	int duration = 500;//ms
 	spTween tween = sprite->addTween(Actor::TweenPosition(400, 300), duration);
-
+```
 There is also alternative addTween method based on simple TweenOptions class:
 
 	spTween tween = sprite->addTween(Actor::TweenAlpha(0), TweenOptions(duration).delay(100).loops(3));
@@ -213,5 +214,4 @@ Example:
 	spSprite sprite = new Sprite;
 	const ResAnim *rs = resources.getResAnim("ninja");
 	sprite->addTween(MyTweenAnim(rs, "run"), 1000);
-
 
