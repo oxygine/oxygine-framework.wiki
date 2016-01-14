@@ -129,7 +129,7 @@ The pseudocode below demonstrates how it will be used in-game:
 
 All images must be encapsulated in < atlas >. You may have multiple < atlas > blocks in a single xml file.
 
-By default, the atlas texture generates upon the loading of an xml file. Oxygine has the utility **[oxyresbuild](https://bitbucket.org/oxygine/oxygine-framework/wiki/atlasses)** for generation of atlases upon the compilation of the application.
+By default, the atlas texture generates upon the loading of an xml file. Oxygine has the utility **[oxyresbuild](atlasses)** for generation of atlases upon the compilation of the application.
 
 ### Format 
 
@@ -165,7 +165,7 @@ Access to the attribute:
 
 ##< Font >
 
-More [tutorial](https://bitbucket.org/oxygine/oxygine-framework/wiki/fonts)
+More [tutorial](fonts)
 
 ##< Starling > (Sparrow) atlas format
 

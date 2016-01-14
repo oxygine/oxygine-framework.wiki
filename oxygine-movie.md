@@ -1,6 +1,6 @@
 #Movie
 
-[**oxygine-movie**](https://bitbucket.org/oxygine/oxygine-movie) this is an extension for Oxygine which allows video playback with alpha channel support. This extension uses the codec [Theora](http://www.theora.org/).
+[**oxygine-movie**](https://github.com/oxygine/oxygine-movie) this is an extension for Oxygine which allows video playback with alpha channel support. This extension uses the codec [Theora](http://www.theora.org/).
 
 > Theora is a free and open video compression format from the Xiph.org Foundation. Like all our multimedia technology it can be used to distribute film and video online and on disc without the licensing and royalty fees or vendor lock-in associated with other formats.
 

@@ -1,6 +1,6 @@
 #Oxygine-Flow
 
-https://bitbucket.org/oxygine/oxygine-flow
+https://github.com/oxygine/oxygine-flow
 
 oxygine-flow это расширение для oxygine, позволяющее организовывать удобную систему диалогов/сцен и переходов между ними, построенной на асинхронной модели событий.
 

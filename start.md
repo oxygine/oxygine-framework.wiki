@@ -40,7 +40,7 @@ Oxygine has some tools written in Python and you need to install them for advanc
 * [Download](https://www.python.org/downloads/) and install Python version 2.7.* or 3.*
 * [Download](http://www.pythonware.com/products/pil/) and install PIL (Pillow) for Python
 
-[see details](https://bitbucket.org/oxygine/oxygine-framework/src/tip/tools/readme.txt?at=tip)
+[see details](https://github.com/oxygine/oxygine-framework/blob/master/readme/readme.txt)
 
 ##Generate own project 
 

@@ -1,6 +1,6 @@
 #Movie
 
-[**oxygine-movie**](https://bitbucket.org/oxygine/oxygine-movie) это расширение для oxygine, позволяющее проигрывать видео  с поддержкой альфаканала. Используется кодек [Theora](http://www.theora.org/).
+[**oxygine-movie**](https://github.com/oxygine/oxygine-movie) это расширение для oxygine, позволяющее проигрывать видео  с поддержкой альфаканала. Используется кодек [Theora](http://www.theora.org/).
 
 > Theora is a free and open video compression format from the Xiph.org Foundation. Like all our multimedia technology it can be used to distribute film and video online and on disc without the licensing and royalty fees or vendor lock-in associated with other formats.
 
