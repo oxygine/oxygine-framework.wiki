@@ -54,14 +54,14 @@ You can also stop the video entirely like this:
 	movie->stop();
 
 You may also add an event listener for when the video ends:
-
+```cpp
 	movie->addEventListener(MovieSprite::COMPLETE, CLOSURE(this, &SomeClass::movieDone));
 
 	void SomeClass::movieDone(Event*)
 	{
         log::messageln("movie done");
 	} 
-
+```
 
 Before exiting the application, remember to delete the subsystem:
 
