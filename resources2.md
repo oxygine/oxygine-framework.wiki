@@ -5,7 +5,7 @@ All resources which you are planning to use in your application should be predef
 You may create a single large xml file for the entire application or break your resources up into smaller files for easier use.
 
 Example: Resources.xml from HelloWorld:
-
+```xml
 	<?xml version="1.0"?>
 	<resources>
 		<set path = "images" />
@@ -17,7 +17,7 @@ Example: Resources.xml from HelloWorld:
 		<set path = "fonts" />
 		<font file="main.fnt" />	
 	</resources>
-
+```
 In this file, there are 3 resources that could be accessed by id: *anim, button and main*.
 
 ##Resource loading
