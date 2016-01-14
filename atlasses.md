@@ -24,7 +24,7 @@ For this, Oxygine posesses a special utility command called **"oxyresbuild"**, w
 
 To use this tool, you will need to install Python. Read how to do so below:
 		
-[oxygine-framework/tools/readme.txt](https://bitbucket.org/oxygine/oxygine-framework/src/tip/tools/readme.txt?at=tip)
+[oxygine-framework/tools/readme.txt](readme/readme.txt)
 
 In examples/Game/Part5 there are examples on how to use it. Look at the shell scripts for more details. For example, examples/Game/part5/gen-atlasses.bat:
 
