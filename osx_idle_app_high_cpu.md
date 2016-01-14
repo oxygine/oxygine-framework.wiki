@@ -9,8 +9,7 @@ I've compared the code of SwapWindow with GLFW implementation which cocos2d-x us
 
 In *SDL/src/video/cocoa/SDL_cocoaopengl.m* comment out *updateIfNeeded*:
 
-```
-#!c++
+```cpp
 
 Cocoa_GL_SwapWindow(_THIS, SDL_Window * window)
 { @autoreleasepool
@@ -39,8 +38,7 @@ Cocoa_GL_SwapWindow: 2999 fps
 
 This is the approeach used by Cocos2d-x on Mac OS X. Below is an example of modified game loop in entry_point.cpp:
 
-```
-#!c++
+```cpp
 
     //here is main game loop
     while (1)
@@ -65,17 +63,14 @@ Done! CPU usage ~4.5%.
 
 The downside is that usleep sometimes leads to frame drops (59-60 fps instead of steady 60). For fast-paces games you may want to lower threshold to avoid *usleep* as much as possible, but not too low, so high-HZ monitors are still throttled, but 75 hz plays full speed:
 
-```
-#!c++
+```cpp
         if (duration < 1000 / 90) // sleep only if framerate is ~1.5x the normal or more
             usleep((1000 / 60 - duration) * 1000);
 ```
 
 If you'll experiment further, this code for measuring FPS might come in handy:
 
-```
-#!c++
-
+```cpp
 Cocoa_GL_SwapWindow(_THIS, SDL_Window * window)
 { @autoreleasepool
 {
