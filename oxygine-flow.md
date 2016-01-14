@@ -14,6 +14,7 @@ The general functionality of oxygine-flow will be explained using one example th
 
 First off we will add all of the required functions and includes in **example.cpp**:
 
+```cpp
 	#include "oxygine-framework.h"
 	#include "flow.h"
 	#include "Scene.h"
@@ -43,7 +44,7 @@ First off we will add all of the required functions and includes in **example.cp
 		//free oxygine-flow
 	    flow::free();
 	}
-
+```
 
 
 ##Scene
