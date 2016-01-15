@@ -7,11 +7,11 @@ Oxygine isn't low level 2D framework and in addition to this it provides own sce
 You could create Sprite, set position and image, attach it to Display (called Stage) and "forget". Sprite would be displayed and updated each frame automatically. You could say to this sprite: "rotate on 360 degrees for 2 seconds 5 times and then remove self".
 
 ```cpp
-	spSprite sprite = new ColorRectSprite;
-	sprite->setSize(100, 100)
-	sprite->attachTo(getStage()); 
-	sprite->attachTo(getStage()); 
-	sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
+spSprite sprite = new ColorRectSprite;
+sprite>setPosition(300, 300);
+sprite->setSize(100, 100);
+sprite->attachTo(getStage()); 
+sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
 ```
 
 You could create second *"child"* sprite attached to already created and they would be rotating both:
