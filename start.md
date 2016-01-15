@@ -22,7 +22,7 @@ Each example has configuration folders for different platforms/OS:
 * *proj.cmake* - CMake configuration folder (Windows | Linux)
 * *proj.emscripten* - Emscripten configuration folder
 
-> if you have any troubles or if you need to build for android, cmake, emscripten check **oxygine-framework/readme** folder
+> if you have any troubles or if you need to build for android, cmake, mingw, emscripten check **oxygine-framework/readme** folder
 
 ###Advanced users 
 
@@ -56,6 +56,8 @@ Run **gen_template.py** script with Python, example:
 
 It would create empty solution *MyProject* for Visual Studio in the folder *path/to/MyProject*
 
+Next step is add *entry_point.cpp* (copy it from any example) to your project and implement basic functions (example_init, example_update and so on). Also, remember to copy the data folder as well if you are using a ready-made example code to start your project.
+
 
 Other example:
 
@@ -63,10 +65,6 @@ Other example:
 
 It would create full copy of examples/HelloWorld including src, data and proj.* folders.
 
-
-Next step is add *entry_point.cpp* (copy it from any example) to your project and implement basic functions (example_init, example_update and so on). Also, remember to copy the data folder as well if you are using a ready-made example code to start your project.
-
 see for more info: 
 	
 	python gen_template.py --help
-
