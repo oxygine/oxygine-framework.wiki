@@ -74,7 +74,7 @@ Your own classes’ creation and deletion can also be tracked in this way.
 ##UserData and Objects
 
 Sometimes it is necessary to attach some arbitrary data to an object, for example to Actor. For this the class **ObjectBase**, from which Actor inherits, has a field “userData” and methods used to perform operations on it.
-```cppp
+```cpp
 void ObjectBase::setUserData(void *data);
 void *ObjectBase::getUserData();
 ```
@@ -287,7 +287,7 @@ If set to true, then the Sprite will control the loading/unloading of the atlas,
 It is also possible to implement it alongside the following:
 ```cpp
 void Resources::loadXML(const string &file, LoadResourcesContext *load_context = 0, bool load_completely = true, bool use_load_counter = false, const string &prebuilt_folder = "");
-``
+```
 the arugmnet - **use_load_counter** is set to false by default, and any call resAnim->getAtlas()->load()/unload() will load/unload the resource. 
 However, if use_load_counter is true, then calls resAnim->getAtlas()->load()/unload() will use an internal counter which will count the amount of load()/unload() calls.
 
