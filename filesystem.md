@@ -23,7 +23,7 @@ void test()
 }
 ```	
 
-**oxygine::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector<unsigned char>* internally.
+**oxygine::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector < unsigned char > * internally.
 
  
 ##Low level
