@@ -58,8 +58,8 @@ All objects in Oxygine inherit from the class ObjectBase. This allows for accura
 Each object has a unique ID, which allows for tracking of the moment it is created and destroyed (assuming its ID is not changed) with the help of the following methods:
 
 ```cpp
-ObjectBase::showAssertInCtor(int id) 
-ObjectBase::showAssertInDtor(int id) 
+ObjectBase::showAssertInCtor(int id); 
+ObjectBase::showAssertInDtor(int id); 
 ```
 
 For example, if we call the following method before the start of the application:
@@ -254,7 +254,6 @@ public:
     event_SOMETHING = eventID('M', 'S', ‘S', 'T'),
   };
 
-
   void init()
   {
     addEventListener(event_SOMETHING, CLOSURE(this, &MySprite::onSomething));
@@ -262,6 +261,7 @@ public:
 
   void onSomething(Event *event)
   {
+    log::messageln("something happened!");    
   }
 
   void fireSomething()
@@ -269,7 +269,7 @@ public:
     Event event(event_SOMETHING);
     dispatchEvent(&event);
   }
-}
+};
 ```
 
 where ('M', 'S', ‘S', 'T') - are codes you wrote, which must form a unique int32, in this case this short for “MySpriteSomeThing”.
