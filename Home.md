@@ -15,7 +15,7 @@ Work in progress...
 11. [Atlasses and HD Assets](atlasses)
 12. [Http Requests](http)
 13. [Keyboard](keyboard)
-14. [Tips and Tricks](https://docs.google.com/document/d/1QbiPQpJvCfSkVkIESXSMg9EvqTB9wfJlx3VSpux1gFo/edit?usp=sharing)
+14. [Tips and Tricks](tips_and_tricks)
 
 
 
