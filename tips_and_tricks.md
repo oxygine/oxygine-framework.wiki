@@ -241,11 +241,13 @@ In the example Demo -> SlidingActor, setCull(true) is used. You may notice how t
 
 ##Unique ID for custom events
 
-If it is necessary to generate a unique ID for a custom event, then defining eventID will make it possible:
+If it is necessary to generate a unique ID for a custom event, then defining it with **eventID** will make it possible:
 
 ```cpp
 #define eventID(a,b,c,d) ( ((unsigned int)a) | (((unsigned int)b)<< 8) | (((unsigned int)c)<<16) | (((unsigned int)d)<<24))
+```
 
+```cpp
 class MySprite: public Sprite
 {
 public:
