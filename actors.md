@@ -17,34 +17,34 @@ sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
 You could create second *"child"* sprite attached to already created and they would be rotating both:
 
 ```cpp
-	spSprite child = new ColorRectSprite;
-	child->setSize(30, 30);
-	child->attachTo(sprite);
+spSprite child = new ColorRectSprite;
+child->setSize(30, 30);
+child->attachTo(sprite);
 ```
 
 If you want to handle mouse click or touch on *"child"* subscribe to click event:
 
 ```cpp
-	void onSpriteClicked(Event*)
-	{
-		printf("clicked to child");
-	}
+void onSpriteClicked(Event*)
+{
+	printf("clicked to child");
+}
 
-	EventCallback callback = onSpriteClicked;
-	child->addEventListener(TouchEvent::CLICK, callback );
+EventCallback callback = onSpriteClicked;
+child->addEventListener(TouchEvent::CLICK, callback );
 ```
 
 If you don't want handle click to sprite anymore remove listener:
 
 ```cpp
-	child->removeEventListener(TouchEvent::CLICK, callback);
+child->removeEventListener(TouchEvent::CLICK, callback);
 ```
-> it works only for *CLOSURE* usages
+> it works only if you create callback with *CLOSURE* - CLOSURE(someptr, classmethod)
 
 If you not longer need *child* just detach it:
 
 ```cpp
-	child->detach();
+child->detach();
 ```
 
 You don't need to call **delete** because Sprites (Actors) managed by intrusive smart pointers. It has reference counter inside. Sprite will be freed automatically when you lost last refence to it. 
@@ -55,8 +55,7 @@ Oxygine classes with prefix **sp** are smart pointers. For example **spSprite** 
 typedef oxygine::intrusive_ptr<oxygine::Sprite> spSprite;
 ```
 
-
-#Actor
+#Actors
  
 ![Actor inheritance](img/actor.png)
  
