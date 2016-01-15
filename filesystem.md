@@ -1,41 +1,39 @@
 #File System
+Oxygine provides crossplatform api for working with files: creating, reading, writing. It is recommended to use it instead of std api (fopen/fwrite/CreateFile etc).
 
-You should access to files only after Oxygine core initialization:
-```cpp
-	oxygine::core::init(..)
-```
 ##Typical usage example 
 Read file, modify it and save back:
 ```cpp	
-	#include "file.h" 
+#include "core/file.h" 
 
-	void test()
-	{
-		oxygine::file::buffer data;
+void test()
+{
+	oxygine::file::buffer data;
+
+	//read entire file into buffer with stdio flags "rb" (Read Binary)
+	oxygine::file::read("user", data);
 	
-		//read entire file into buffer with stdio flags "rb"
-		oxygine::file::read("user", data);
+	//modify buffer
+	data[0] += 1
+	data[1] += 2
+	data.push_back(3);
 	
-		//modify buffer
-		data[0] += 1
-		data[1] += 2
-		data.push_back(3);
-	
-		//write file back from buffer with stdio flags "wb"
-		oxygine::file::write("user", data);
-	}
+	//write file back from buffer with stdio flags "wb" (Write Binary)
+	oxygine::file::write("user", data);
+}
 ```	
 
-**oxygine::file** is intermediate buffer for storing data when working with files. It uses std::vector with unsigned chars internally.
+**oxygine::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector<unsigned char>* internally.
 
  
 ##Low level
 Namespace **oxygine::file** has also low level functions to working with files.
 	
 ```cpp
-	oxygine::file::handle h = oxygine::file::open("user", "wb");
-	oxygine::file::write(h, "Hello World", strlen("Hello World"));	
-	oxygine::file::close(h);
+
+oxygine::file::handle h = oxygine::file::open("user", "wb");
+oxygine::file::write(h, "Hello World", strlen("Hello World"));	
+oxygine::file::close(h);
 ```
 > **Oxygine supports only binary file operations, you allways should use 'b' flag when opening file**
 
@@ -43,9 +41,9 @@ Namespace **oxygine::file** has also low level functions to working with files.
 
 Imagine you want to read file and work with loaded data. But you not sure that file is exits:
 ```cpp
-	file::read("user", data);
-	//user function
-	load_user(data);
+file::read("user", data);
+//user function
+load_user(data);
 ```
 If file "user" is missing you would see error:
 
@@ -55,15 +53,15 @@ If file "user" is missing you would see error:
 
 To avoid error you should pass additional argument:
 ```cpp
-	file::read("user", data, ep_ignore_error);
-	if (!data.empty())
-		load_user(data);
+file::read("user", data, ep_ignore_error);
+if (!data.empty())
+	load_user(data);
 ```
 This code will show warning if file is missing:
 ```cpp
-	file::read("user", data, ep_show_warning);
-	if (!data.empty())
-		load_user(data);
+file::read("user", data, ep_show_warning);
+if (!data.empty())
+	load_user(data);
 ```
 
 	>> warning: can't open file: user
@@ -71,20 +69,19 @@ This code will show warning if file is missing:
 
 In examples above third argument is **error_policy** enum. It has 3 values:
 
-* ep_show_error. It is default and most strict value. Shows assert and prints error to log.
-* ep_show_warning. Prints warning to log.
-* ep_ignore_error. Does nothing.
-
+* **ep_show_error**  is default and most strict value. Shows assert and prints error to log.
+* **ep_show_warning** prints warning to log.
+* **ep_ignore_error** does nothing.
 
 
 Or you could check it with **oxygine::file::exists** function. It is slower than solutions above:
 ```cpp
-	if (oxygine::file::exists("user"))
-	{
-		file::read("user", data);
-		//user function
-		load_user(data);
-	}
+if (oxygine::file::exists("user"))
+{
+	file::read("user", data);
+	//user function
+	load_user(data);
+}
 ```
 
 
@@ -92,26 +89,26 @@ Or you could check it with **oxygine::file::exists** function. It is slower than
 
 First step is mount ZipFileSystem. More than one archive could be mounted at once:
 ```cpp
-	#include "core/ZipFileSystem.h"
+#include "core/ZipFileSystem.h"
 
-	oxygine::file::ZipFileSystem zp;
+oxygine::file::ZipFileSystem zp;
 
-	void mount()
-	{		
-		zp.add("pack1.zip")
-		zp.add("pack2.zip")
-		zp.add("pack3.zip")
+void mount()
+{		
+	zp.add("pack1.zip")
+	zp.add("pack2.zip")
+	zp.add("pack3.zip")
 	
-		oxygine::file::mount(&zp);		
-	}
+	oxygine::file::mount(&zp);		
+}
 ```
 Read any data from file as usual:
 ```cpp
-	void read_packs()
-	{
-		oxygine::file::buffer data;
-		oxygine::file::read("filename", data);
-	}
+void read_packs()
+{
+	oxygine::file::buffer data;
+	oxygine::file::read("anyfilefromzip", data);
+}
 ```
 
 > ZipFileSystem is read only.
@@ -132,39 +129,44 @@ Delete:
 
 [Pugixml](https://github.com/zeux/pugixml) is included to Oxygine.
 ```cpp
-		#include "pugixml/pugixml.hpp"
+	#include "pugixml/pugixml.hpp"
 
+	//load file to buffer
+	file::buffer bf;
+	file::read("file.xml", bf);
 
-		//load file to buffer
-		file::buffer bf;
-		file::read("file.xml", bf);
+	pugi::xml_document doc;
 
-		pugi::xml_document doc;
-
-		//parse xml document from buffer
-		doc.load_buffer(&bf.data[0], bf.size());
+	//parse xml document from buffer
+	doc.load_buffer(&bf.data[0], bf.size());
 ```
 
 ##JSON
 
 [JsonCpp](https://github.com/open-source-parsers/jsoncpp) is included to Oxygine.
 ```cpp
-		#include "json/json.h"
+	#include "json/json.h"
 
-		//load file to buffer
-		file::buffer bf;
-		file::read("file.json", bf);
+	//load file to buffer
+	file::buffer bf;
+	file::read("file.json", bf);
 
-		//parse
-		Json::Reader reader;
-		Json::Value value;
-		reader.parse((char*)&bf.front(), (char*)&bf.front() + bf.size(), value, false);
+	//parse
+	Json::Reader reader;
+	Json::Value value;
+	reader.parse((char*)&bf.front(), (char*)&bf.front() + bf.size(), value, false);
 
-		//add some data
-		value["score"] = 123;
+	//add some data
+	value["score"] = 123;
 
-		//save it back to file
-		Json::FastWriter writer;
-		string s = writer.write(value);
-		file::write("file.json", s.c_str(), s.size());
+	//save it back to file
+	Json::FastWriter writer;
+	string s = writer.write(value);
+	file::write("file.json", s.c_str(), s.size());
+```
+
+##Some notes
+You should access to filesystem only after Oxygine core initialization:
+```cpp
+oxygine::core::init(..)
 ```
