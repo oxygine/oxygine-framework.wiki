@@ -144,7 +144,10 @@ Supported formats:
 * **5551**, 16-bit format with one alpha channel where R=5, G=5, B=5, A=1 bits
 * **4444**, 16-bit format with 4 bits per channel where R=4, G=4, B=4, A=4 bits
 
+###linearFilter
+Boolean option. Disables or Enables Bilinear filtering for atlas (texture)
 
+	<atlas linearFilter="true|false">
 
 ##User data attributes
 
