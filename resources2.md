@@ -4,7 +4,7 @@ All resources which you are planning to use in your application should be predef
 
 You may create a single large xml file for the entire application or break your resources up into smaller files for easier use.
 
-Example: Resources.xml from HelloWorld:
+Example: [resources.xml](https://github.com/oxygine/oxygine-framework/blob/master/examples/HelloWorld/data/res.xml) from HelloWorld:
 ```xml
 <?xml version="1.0"?>
 <resources>
@@ -26,16 +26,17 @@ Example of loading resources.xml and creation of a sprite with an image "button"
 ```cpp
 Resources menu;
 
-void initMenu()
+void example_init()
 {
 	menu.loadXML("resources.xml");
 
 	ResAnim *resButton = menu.getResAnim("button");
 	spSprite close = new Sprite;
-	close->setResAnim(resClose);
+	close->setResAnim(resButton);
+	close->attachTo(getStage());
 }
 ```
-A single Resources instance may contain multiple different xmls simultaneously, given that their ids are not identical:
+A single Resources instance may contain multiple different xmls simultaneously, given that their ids are not intersecting:
 ```cpp
 Resources game;
 game.loadXML("monsters.xml");
