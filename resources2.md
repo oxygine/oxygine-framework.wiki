@@ -48,8 +48,9 @@ A single Resources instance may contain multiple different xmls simultaneously, 
 * ID is not case sensitive
 * Initializing an arbitrary ID:
 
-		<image id="std_btn" file="button.png"/>
-
+```xml
+<image id="std_btn" file="button.png"/>
+```
 > ID can be set for any type of resource, not only < image >.
 
 ##Resource location
@@ -57,37 +58,36 @@ A single Resources instance may contain multiple different xmls simultaneously, 
 You may specify the path to a resource in different ways:
 
 * full path:
-
-		<image file="images/menu/button.png"/>
-
+```xml
+<image file="images/menu/button.png"/>
+```
 * using < set path />:
-		
-		<set path = "images/menu" />
-		<image file="button.png"/>
-		or
-		<set path = "images" />
-		<image file="menu/button.png"/>
+```xml
+<set path = "images/menu" />
+<image file="button.png"/>
+     or
+<set path = "images" />
+<image file="menu/button.png"/>
+```
 
 * by default, all paths are relative to the working directory of the application (in this case, it is the data folder)
 * in order to specify the path relative to the xml file in which they are described, use the prefix **"./"**:
-
-		<image file="./button.png" />
-		or
-		<set path = "./" />
-		<image file="button.png"/>
-
-
-
+```xml
+<image file="./button.png" />
+	or
+<set path = "./" />
+<image file="button.png"/>
+```
 
 ##< Image >
 
 The main type of resources with which you will be working in Oxygine are images. Images are described with the **< image >** tag. An image cannot exist independently, because you must enclose it in **< atlas >**:
-
-	<atlas>
-			<image file="anim.png" />
-			<image file="button.png"/>		
-	</atlas>
-
+```xml
+<atlas>
+	<image file="anim.png" />
+	<image file="button.png"/>		
+</atlas>
+```
 
 >A texture atlas provides a way to improve the performance of your apps by combining all of the app’s image assets into one or more large images. This provides you with a way to improve the performance of your app by drawing multiple images with a single draw call.
 
@@ -98,17 +98,17 @@ For animated images or images with multiple states, multiple image frames may be
 
 * **cols** allows you to define the amount of columns in the image
 * **rows** allows you to define the amount of rows in the image
-
+```xml
 	<image .... cols = "3" rows = "2" />
-
+```
 For example, the following image contains 4 columns:
   
 ![](img/image_cols.png)
 
 and must be defined like this:
-
+```xml
 	<image file="flags.png" cols="4" /> 
-
+```
 The pseudocode below demonstrates how it will be used in-game:
 ```cpp
 	enum state
@@ -134,9 +134,9 @@ By default, the atlas texture generates upon the loading of an xml file. Oxygine
 ### Format 
 
 For video memory optimization, you may define a special pixel format for a generated atlas, for example:
-
+```xml
 	<atlas format="565">
-
+```
 Supported formats:
 
 * **8888**, 32-bit format, default
@@ -146,17 +146,17 @@ Supported formats:
 
 ###linearFilter
 Boolean option. Disables or Enables Bilinear filtering for atlas (texture)
-
+```xml
 	<atlas linearFilter="true|false">
-
+```
 ##User data attributes
 
 Resource may have arbitrary attributes. These attributes may have any name (with the exception of the ones included with Oxygine).
 
 Example: 
-
+```xml
 	<image file="button.png" anim-delay = "800" offset-x = "200"/>
-
+```
 Access to the attribute:
 ```cpp
 	ResAnim *rs = resources.getResAnim("button");
@@ -175,9 +175,9 @@ More [tutorial](fonts)
 Oxygine supports atlas format exported for Starling/Sparrow framework. 
 
 Declare it in the resources xml:
- 
+```xml
 	<starling file="atlas.xml" />
-
+```
 
 Then use as usual resource:
 ```cpp
