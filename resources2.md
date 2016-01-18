@@ -6,17 +6,17 @@ You may create a single large xml file for the entire application or break your 
 
 Example: Resources.xml from HelloWorld:
 ```xml
-	<?xml version="1.0"?>
-	<resources>
-		<set path = "images" />
-		<atlas>
-			<image file="anim.png" cols = "7" />
-			<image file="button.png"/>		
-		</atlas>
+<?xml version="1.0"?>
+<resources>
+	<set path = "images" />
+	<atlas>
+		<image file="anim.png" cols = "7" />
+		<image file="button.png"/>		
+	</atlas>
 		
-		<set path = "fonts" />
-		<font file="main.fnt" />	
-	</resources>
+	<set path = "fonts" />
+	<font file="main.fnt" />	
+</resources>
 ```
 In this file, there are 3 resources that could be accessed by id: *anim, button and main*.
 
@@ -24,22 +24,22 @@ In this file, there are 3 resources that could be accessed by id: *anim, button 
 
 Example of loading resources.xml and creation of a sprite with an image "button":
 ```cpp
-	Resources menu;
+Resources menu;
 
-	void initMenu()
-	{
-		menu.loadXML("resources.xml");
+void initMenu()
+{
+	menu.loadXML("resources.xml");
 
-		ResAnim *resButton = menu.getResAnim("button");
-		spSprite close = new Sprite;
-		close->setResAnim(resClose);
-	}
+	ResAnim *resButton = menu.getResAnim("button");
+	spSprite close = new Sprite;
+	close->setResAnim(resClose);
+}
 ```
 A single Resources instance may contain multiple different xmls simultaneously, given that their ids are not identical:
 ```cpp
-	Resources game;
-	game.loadXML("monsters.xml");
-	game.loadXML("icons.xml");
+Resources game;
+game.loadXML("monsters.xml");
+game.loadXML("icons.xml");
 ```
 
 ##Resource ID
@@ -99,7 +99,7 @@ For animated images or images with multiple states, multiple image frames may be
 * **cols** allows you to define the amount of columns in the image
 * **rows** allows you to define the amount of rows in the image
 ```xml
-	<image .... cols = "3" rows = "2" />
+<image .... cols = "3" rows = "2" />
 ```
 For example, the following image contains 4 columns:
   
@@ -107,22 +107,22 @@ For example, the following image contains 4 columns:
 
 and must be defined like this:
 ```xml
-	<image file="flags.png" cols="4" /> 
+<image file="flags.png" cols="4" /> 
 ```
 The pseudocode below demonstrates how it will be used in-game:
 ```cpp
-	enum state
-	{
-		state_new = 0, 
-		state_fight = 1, 
-		state_refresh = 2,
-		state_pvp = 3
-	}
+enum state
+{
+	state_new = 0, 
+	state_fight = 1, 
+	state_refresh = 2,
+	state_pvp = 3
+}
 	
-	state state = getLocationState();
-	int column = state; 
-	spSprite locSprite = new Sprite;
-	locSprite->setResAnim(resources.getResAnim("flags"), column);
+state state = getLocationState();
+int column = state; 
+spSprite locSprite = new Sprite;
+locSprite->setResAnim(resources.getResAnim("flags"), column);
 ```
 	
 ##< Atlas >
@@ -135,7 +135,7 @@ By default, the atlas texture generates upon the loading of an xml file. Oxygine
 
 For video memory optimization, you may define a special pixel format for a generated atlas, for example:
 ```xml
-	<atlas format="565">
+<atlas format="565">
 ```
 Supported formats:
 
@@ -147,7 +147,7 @@ Supported formats:
 ###linearFilter
 Boolean option. Disables or Enables Bilinear filtering for atlas (texture)
 ```xml
-	<atlas linearFilter="true|false">
+<atlas linearFilter="true|false">
 ```
 ##User data attributes
 
@@ -155,13 +155,13 @@ Resource may have arbitrary attributes. These attributes may have any name (with
 
 Example: 
 ```xml
-	<image file="button.png" anim-delay = "800" offset-x = "200"/>
+<image file="button.png" anim-delay = "800" offset-x = "200"/>
 ```
 Access to the attribute:
 ```cpp
-	ResAnim *rs = resources.getResAnim("button");
-	int time = rs->getAttribute("anim-delay").as_int(0);
-	int offset = rs->getAttribute("offset-x").as_int(0);
+ResAnim *rs = resources.getResAnim("button");
+int time = rs->getAttribute("anim-delay").as_int(0);
+int offset = rs->getAttribute("offset-x").as_int(0);
 ```
 > You could set user data to any type of resource (not only image).
 
@@ -176,10 +176,10 @@ Oxygine supports atlas format exported for Starling/Sparrow framework.
 
 Declare it in the resources xml:
 ```xml
-	<starling file="atlas.xml" />
+<starling file="atlas.xml" />
 ```
 
 Then use as usual resource:
 ```cpp
-	ResAnim *rs = resources.getResAnim("image");
+ResAnim *rs = resources.getResAnim("image");
 ```
