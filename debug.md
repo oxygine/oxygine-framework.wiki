@@ -1,6 +1,12 @@
 ##DebugActor 
 DebugActor displays some useful stats. Some of them available only in Debug mode:
 
+To show it:
+```cpp
+#include "DebugActor.h"
+DebugActor::show();
+```
+
 - **fps** - frames per second
 - **objects** - number of created instances of Object. Debug only, to enable it in release define OXYGINE_DEBUG_TRACE_LEAKS
 - **batches** - number of batches per frame (draw calls). Debug only, to enable it in release define OXYGINE_TRACE_VIDEO_STATS
