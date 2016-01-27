@@ -6,3 +6,4 @@
 4. [Setup Vistual Studio project](https://www.youtube.com/watch?v=pgk-kT_UbPg&feature=youtu.be)
 5. [Create own Button class with image](https://www.youtube.com/watch?v=g-EegpfEEQU)
 6. [Add animation and overload virtual Update method](https://youtu.be/OkkarSCntl0)
+7. [Add click event listener and run animation](https://youtu.be/OCv9p1W4uVM)
