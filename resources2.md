@@ -125,7 +125,12 @@ int column = state;
 spSprite locSprite = new Sprite;
 locSprite->setResAnim(resources.getResAnim("flags"), column);
 ```
-	
+###Trim attribute
+Default value is true. Set it to false if you don't want to trim image by transparency.
+```xml
+<image file="image.png" trim="false or true" /> 
+```
+
 ##< Atlas >
 
 All images must be encapsulated in < atlas >. You may have multiple < atlas > blocks in a single xml file.
