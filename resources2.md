@@ -131,6 +131,19 @@ Default value is true. Set it to false if you don't want to trim image by transp
 <image file="image.png" trim="false or true" /> 
 ```
 
+###Box9Sprite attributes
+
+Stretchable (aka nine-patch) images used in *Box9Sprite* class can have additional attributes:
+
+* **guideX1** Left side of stretchable image region
+* **guideX2** Right side of stretchable image region
+* **guideY1** Top of stretchable image region
+* **guideY2** Bottom of stretchable image region
+* **vertical** Vertical resize mode: 0 - tiling, 1 - full tiling, 2 - stretching
+* **horizontal** Horizontal resize mode: 0 - tiling, 1 - full tiling, 2 - stretching
+```xml
+<image .... guideX1 = "10" guideX2 = "20" horizontal = "2" />
+```
 ##< Atlas >
 
 All images must be encapsulated in < atlas >. You may have multiple < atlas > blocks in a single xml file.
