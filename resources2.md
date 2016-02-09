@@ -164,9 +164,17 @@ Supported formats:
 * **4444**, 16-bit format with 4 bits per channel where R=4, G=4, B=4, A=4 bits
 
 ###linearFilter
-Boolean option. Disables or Enables Bilinear filtering for atlas (texture)
+Boolean option. Default value is true.
+Disables or Enables Bilinear filtering mode atlas texture.
 ```xml
 <atlas linearFilter="true|false">
+```
+
+###clamp2edge
+Boolean option. Default value is true.
+Disables or Enables Clamp to Edge filtering mode for atlas texture.
+```xml
+<atlas clamp2edge="true|false">
 ```
 ##User data attributes
 
