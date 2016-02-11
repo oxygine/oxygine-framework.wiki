@@ -113,10 +113,10 @@ This way atlas receives the images of the following sizes:
 	h = 1536 * 0.5 * 1.25 = 960
 
 ##Compressed Textures
-Oxyresbuild supports compression to ETC1 and PVRTC. Add option **--compress** to command line:
+Oxyresbuild supports compression to ETC1 and PVRTC. Add option **--compression** to command line:
 
-	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compress etc1
+	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compression etc1
 
 or
 
-	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compress pvrtc
+	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compression pvrtc
