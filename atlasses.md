@@ -105,10 +105,18 @@ However, the size of the Sprite will remain the same:
 
 We can also increase the size of an image in atlas by setting the argument **-s** > 1:
 	
-	python path/to/oxyresbuild/oxyresbuild.py -x resources.xml --src_data data --dest_data data -r -s 1.25 
+	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data -r -s 1.25 
 
 This way atlas receives the images of the following sizes:
 
 	w = 2048 * 0.5 * 1.25 = 1280
 	h = 1536 * 0.5 * 1.25 = 960
 
+##Compressed Textures
+Oxyresbuild supports compression to ETC1 and PVRTC. Add option **--compress** to command line:
+
+	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compress etc1
+
+or
+
+	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compress pvrtc
