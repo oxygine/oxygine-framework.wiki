@@ -103,7 +103,7 @@ For now the button does not do anything, so let's add the closure of the scene (
 > to make things easier, we use lambda
 > keep in mind: finish() is called for the class MyScene
 
-Now the scene MyScene will close when we press the button, but how do we know that? A way of checking is to pass Callback into the method **flow::show**:
+Now the scene MyScene closes when we press the button, but how do we know that? A way of checking is to pass Callback into the method **flow::show**:
 
 ```cpp
 	flow::show(new MyScene, [](Event* event){
@@ -156,7 +156,7 @@ Now we will add the ability to open the dialogue from class MyScene by rewriting
 		});		
 ```
 
-Now, every time the button in MyScene is clicked, MyDialogfdi will open. If you uncomment *//finish();* above then MyScene will also close upon the press of the button.
+Now, every time the button in MyScene is clicked, MyDialog will open. If you uncomment *//finish();* above then MyScene will also close upon the press of the button.
 
 For now the appearance of MyDialog seems to be very simple. Let's make it a bit nicer by adding the following to the MyDialog constructor:
 
