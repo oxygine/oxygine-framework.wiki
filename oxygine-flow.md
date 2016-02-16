@@ -16,9 +16,9 @@ First off we will add all of the required functions and includes in **example.cp
 
 ```cpp
 	#include "oxygine-framework.h"
-	#include "flow.h"
-	#include "Scene.h"
-	#include "Transition.h"
+	#include "flow/flow.h"
+	#include "flow/Scene.h"
+	#include "flow/Transition.h"
 	using namespace oxygine;
 
 
