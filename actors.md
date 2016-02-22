@@ -1,5 +1,5 @@
 #Scene Graph
-Low level 2D frameworks provides you basic rendering functionality. Where you should draw images each frame by hands.
+Low level 2D frameworks provides you basic rendering functionality where you're required to draw images each frame manually.
  
 Oxygine isn't low level 2D framework and in addition to this it provides own scene graph.
 
@@ -34,20 +34,20 @@ EventCallback callback = onSpriteClicked;
 child->addEventListener(TouchEvent::CLICK, callback );
 ```
 
-If you don't want handle click to sprite anymore remove listener:
+If you don't want handle the click event on that sprite anymore remove the listener:
 
 ```cpp
 child->removeEventListener(TouchEvent::CLICK, callback);
 ```
 > it works only if you create callback with *CLOSURE* - CLOSURE(someptr, classmethod)
 
-If you not longer need *child* just detach it:
+If you do not need *child* anymore just detach it:
 
 ```cpp
 child->detach();
 ```
 
-You don't need to call **delete** because Sprites (Actors) managed by intrusive smart pointers. It has reference counter inside. Sprite will be freed automatically when you lost last refence to it. 
+You don't need to call **delete** because Sprites (Actors) are managed by intrusive smart pointers. It has reference counter inside. Sprite will be freed automatically when you remove the last reference to it. 
 
 Oxygine classes with prefix **sp** are smart pointers. For example **spSprite** is just typedef:
 
@@ -62,7 +62,7 @@ typedef oxygine::intrusive_ptr<oxygine::Sprite> spSprite;
  
 
 ##Actor
-[Actor](http://oxygine.org/doc/api/classoxygine_1_1_actor.html) is base class in scene graph. 
+[Actor](http://oxygine.org/doc/api/classoxygine_1_1_actor.html) is a base class in scene graph. 
 It can be moved, rotated, scaled, animated. Actors can have other actors as children. When a parent is transformed, all its children are transformed as well.
 
 Actor has properties:
