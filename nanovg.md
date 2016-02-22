@@ -1,3 +1,4 @@
+##0. download NanoVG and copy its source files to your project
 ##1. include NanoVG
 ```cpp
 #include "core/gl/oxgl.h"
