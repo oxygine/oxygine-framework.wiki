@@ -38,6 +38,6 @@ Work in progress...
 2. [Using DisplayLink on iOS](ios_displaylink)
 3. [Dealing with high CPU usage on OS X when the app is idle](osx_idle_app_high_cpu)
 4. [Android native editing and debugging in Eclipse](android_eclipse)
-5. [NanoVG+Oxygine](http://oxygine.org/forum/viewtopic.php?f=6&t=3188)
+5. [NanoVG+Oxygine](nanovg)
 
 ###[Документация на русском языке](Home_ru)
