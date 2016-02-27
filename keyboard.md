@@ -10,18 +10,18 @@ There exist multiple ways of dealing with keystrokes in SDL:
 
 ##Event-based 
 
-When the user presses any key, then the event SDL_KEYDOWN and SDL_KEYUP is called.
+When the user presses any key, then the event SDL_KEYDOWN and SDL_KEYUP is fired.
 
 Example:
 ```cpp
-	#include "Input.h"
+	#include "core/oxygine.h"
 	#include "SDL.h"
 	#include "SDL_keyboard.h"
 	
 
 	void example_init()
 	{
-		Input::instance.addEventListener(Input::event_platform, onEvent);
+		oxygine::core::getDispatcher()->addEventListener(oxygine::core::EVENT_SYSTEM, onEvent);
 	}
 	
 	
@@ -44,7 +44,7 @@ Example:
 		}
 	}
 ```
-> with the help of Input::event_platform, you may catch all SDL events.
+> with the help of core::EVENT_SYSTEM, you may catch all SDL events.
 
 ##Key Scanning
 
