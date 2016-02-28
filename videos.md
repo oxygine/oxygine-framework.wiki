@@ -1,6 +1,7 @@
 #Videos
 0. [Download, Install, Run HelloWorld  with Visual Studio and learn some Oxygine basics.](http://www.youtube.com/watch?v=LLTnIwnxn5Y)
 1. [Oxygine Android Settings Tutorial for Windows](http://www.youtube.com/watch?v=d8eHHr_KHgQ)
+2. [Creating New Oxygine Project](https://www.youtube.com/watch?v=Ie47q9OB2-g&feature=youtu.be)
 
 #Videos
 1. [Intro](https://www.youtube.com/watch?v=LGMrmZXjFY0&feature=youtu.be)
