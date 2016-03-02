@@ -36,7 +36,7 @@ Cocoa_GL_SwapWindow: 2999 fps
 
 ## Add sleeps to game loop ##
 
-This is the approeach used by Cocos2d-x on Mac OS X. Below is an example of modified game loop in entry_point.cpp:
+This is the approeach used by Cocos2d-x on Mac OS X. Below is an example of modified game loop in main.cpp:
 
 ```cpp
 

@@ -56,7 +56,7 @@ Run **gen_template.py** script with Python, example:
 
 It would create empty solution *MyProject* for Visual Studio in the folder *path/to/MyProject*
 
-Next step is add *entry_point.cpp* (copy it from any example) to your project and implement basic functions (example_init, example_update and so on). Also, remember to copy the data folder as well if you are using a ready-made example code to start your project.
+Next step is add *main.cpp* (copy it from any example) to your project and implement basic functions (example_init, example_update and so on). Also, remember to copy the data folder as well if you are using a ready-made example code to start your project.
 
 
 Other example (Recommended):

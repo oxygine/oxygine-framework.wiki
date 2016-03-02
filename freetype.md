@@ -1,2 +1,2 @@
 ##FreeType
-https://bitbucket.org/oxygine/oxygine-freetype
+https://github.com/oxygine/oxygine-freetype

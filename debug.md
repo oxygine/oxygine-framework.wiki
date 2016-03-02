@@ -83,4 +83,4 @@ There are some useful functions:
 **"id"** is numeric identifier which could be retrieved from "allocated objects" list 
 
 
-> Each example has leak guards (entry_point.cpp)
+> Each example has leak guards (main.cpp)

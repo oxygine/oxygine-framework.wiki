@@ -1,7 +1,7 @@
 #Using DisplayLink on iOS
 
 For better integration with UIKit you may want to use CADisplayLink for driving display updates.
-In game's entry_point.cpp add:
+In game's main.cpp add:
 
 ```cpp
 
