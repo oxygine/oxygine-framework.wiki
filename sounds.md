@@ -8,16 +8,14 @@ It supports streaming for long sound tracks and using separate thread for decodi
 
 Include headers:
 ```cpp
-	#include "SoundPlayer.h"
-	#include "SoundSystem.h"
-	#include "SoundInstance.h"
+#include "SoundPlayer.h"
+#include "SoundSystem.h"
+#include "SoundInstance.h"
 ```
 Initialize sound system with 16 channels:
 ```cpp	
-	SoundSystem::instance = SoundSystem::create();
-	SoundSystem::instance->init(16);
-
-	SoundPlayer::initialize();
+SoundSystem::create()->init(16);
+SoundPlayer::initialize();
 ```
 *SoundPlayer::initialize* registers new type of resource "sound".
 
@@ -65,7 +63,7 @@ Update SoundSystem and SoundPlayer instances each frame:
 ```cpp
 	void example_update()
 	{
-		SoundSystem::instance->update();
+		SoundSystem::get()->update();
 		sfxPlayer.update();
 		musicPlayer.update();
 	}
@@ -107,8 +105,13 @@ You could subscribe to events:
 ```
 
 
-
-
+Don't forget to cleanup everything before exit:
+```cpp	
+musicPlayer.stop();
+sfxPlayer.stop();
+SoundPlayer::free();
+SoundSystem::free();
+```
 
 
 
