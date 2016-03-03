@@ -73,6 +73,7 @@ Play single sound:
 ```cpp
 sfxPlayer.play(resources.get("sfx1"));
 ```
+
 Play looped music with fade in 1.5 seconds:
 ```cpp
 musicPlayer.play(resources.get("music"), PlayOptions().loop().fade(1500));
