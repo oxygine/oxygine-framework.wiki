@@ -13,21 +13,22 @@ First you define functions (methods), or event handlers, to react to various eve
 
 The code using EventDispatcher looks like this:
 
-	void clickHandler(Event*) {}
-	submitButton->addEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clickHandler));
-
+```cpp
+void clickHandler(Event*) {}
+submitButton->addEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clickHandler));
+```
 
 Using EventDispatcher, you use **removeEventListener()**. This method removes an event listener that matches the same definition used in addEventListener (up to the third parameter).
-
-	submitButton->removeEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clickHandler));
-
+```cpp
+submitButton->removeEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clickHandler));
+```
 
 You also could use C++11 with **std::function** and **lambda**:
-
-	submitButton->addEventListener(TouchEvent::CLICK, [](Event*){
-		log::messageln("button clicked");
-	});
-
+```cpp
+submitButton->addEventListener(TouchEvent::CLICK, [](Event*){
+	log::messageln("button clicked");
+});
+```
 > It is slower than using CLOSURE
 
 
@@ -37,11 +38,11 @@ You may have noticed that the code snippets above do not explicitly reference Ev
 
 ##EventDispatcher methods
 Here is a summary of the methods in EventDispatcher:
-
-	int addEventListener(eventType type, EventCallback callback); 
-	void removeEventListener(eventType type, EventCallback callback);
-	void dispatchEvent(Event *event);
-
+```cpp
+int addEventListener(eventType type, EventCallback callback); 
+void removeEventListener(eventType type, EventCallback callback);
+void dispatchEvent(Event *event);
+```
 * **addEventListener**: Adds an event handler function to listen to an event so that when that event occurs, the function will be called.
 * **removeEventListener**: Removes an event handler added to a listeners list using addEventListener. The same first 2 arguments used in addEventListener must be used in removeEventListener to remove the correct handler.
 
@@ -54,39 +55,38 @@ As a simple example, consider clicking on a square instance named "box" on the s
 
 ![](img/events_begin.png)
 
-
-	class Root : public ColorRectSprite
+```cpp
+class Root : public ColorRectSprite
+{
+public:
+	void clickHandler(Event*)
 	{
-	public:
-		void clickHandler(Event*)
-		{
-			log::messageln("click");
-		}
-	
-		Root()
-		{
-			setSize(300, 200);
-			setPosition(getStage()->getSize() / 2 - getSize() / 2);
-			setColor(Color::Silver);
+		log::messageln("click");
+	}
 
-			spColorRectSprite box = new ColorRectSprite;
-			box->setColor(Color::Salmon);
-			box->setPosition(50, 50);
-			box->setSize(100, 100);
-			addChild(box);
-	
-			box->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::clickHandler));
-		}
-	};
+	Root()
+	{
+		setSize(300, 200);
+		setPosition(getStage()->getSize() / 2 - getSize() / 2);
+		setColor(Color::Silver);
+		spColorRectSprite box = new ColorRectSprite;
+		box->setColor(Color::Salmon);
+		box->setPosition(50, 50);
+		box->setSize(100, 100);
+		addChild(box);
 
+		box->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::clickHandler));
+	}
+};
+```
 To test this code example, do the following:
 
 * open HelloWorld example
 * copy paste code to example.cpp
 * add this code to example_init function:
-
-	getStage()->addChild(new Root);
-
+```cpp
+getStage()->addChild(new Root);
+```
 
 Let's take a look at the code. The first step is to define the event handler (listener function). As with all events, this accepts in its parameter list a single event instance that's automatically passed into the function when called from an event dispatcher. After that, the function is set as a listener to the box instance-the event dispatcher-listening for a *TouchEvent::CLICK* event using a basic addEventListener call. Since the box is an instance of ColorRectSprite it inherits from EventDispatcher and has access to all the EventDispatcher methods, including addEventListener.
 
@@ -123,39 +123,39 @@ To see how a single mouse click propagates through many objects within the displ
 In this example we will add listeners for Stage, Root, and box. 
 
 Clicking the box propagates the events throughout all specified listeners for all phases
-
-	class Root : public ColorRectSprite
+```cpp
+class Root : public ColorRectSprite
+{
+public:
+	void boxClick(Event*)
 	{
-	public:
-		void boxClick(Event*)
-		{
-			log::messageln("box click");
-		}
-		void rootClick(Event*)
-		{
-			log::messageln("root click");
-		}
-		void stageClick(Event*)
-		{
-			log::messageln("stage click");
-		}
-		Root()
-		{
-			setSize(300, 200);
-			setPosition(getStage()->getSize() / 2 - getSize() / 2);
-			setColor(Color::Silver);
-			spColorRectSprite box = new ColorRectSprite;
-			box->setColor(Color::Salmon);
-			box->setPosition(50, 50);
-			box->setSize(100, 100);
-			addChild(box);
+		log::messageln("box click");
+	}
+	void rootClick(Event*)
+	{
+		log::messageln("root click");
+	}
+	void stageClick(Event*)
+	{
+		log::messageln("stage click");
+	}
+	Root()
+	{
+		setSize(300, 200);
+		setPosition(getStage()->getSize() / 2 - getSize() / 2);
+		setColor(Color::Silver);
+		spColorRectSprite box = new ColorRectSprite;
+		box->setColor(Color::Salmon);
+		box->setPosition(50, 50);
+		box->setSize(100, 100);
+		addChild(box);
 	
-			getStage()->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::stageClick));
-			box->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::boxClick));
-			this->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::rootClick));
-		}
-	};
-
+		getStage()->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::stageClick));
+		box->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::boxClick));
+		this->addEventListener(TouchEvent::CLICK, CLOSURE(this, &Root::rootClick));
+	}
+};
+```
 
 
 Test this example and click around to see the results. Clicking on the box should give you the following output:
@@ -184,9 +184,9 @@ All events, like mouse clicks, start off in Oxygine with the process of event ta
 All display objects are, by default, enabled to receive touch events. This means that even if no event handlers have been assigned to a particular actor, it will still be targeted for an event when clicked, preventing anything below it from receiving events.
 
 To change this behavior use the *setTouchEnabled* setter. Setting it to false will disable an acotr instance from receiving touch events and allows other instances below it to be targeted for touch  events:
-
-	sprite->setTouchEnabled(false);
-
+```cpp
+sprite->setTouchEnabled(false);
+```
 ###Event objects
 Event objects are the objects listener functions receive as an argument when called during the occurrence of an event. 
 
@@ -201,12 +201,13 @@ Additionally, stage targeting for mouse events does not depend on stage contents
 
 Here is the basic rundown of common Event properties:
 
-	eventType type;
-	Phase phase;
-	bool bubbles;
-	spEventDispatcher target;
-	spEventDispatcher currentTarget;
-
+```cpp
+eventType type;
+Phase phase;
+bool bubbles;
+spEventDispatcher target;
+spEventDispatcher currentTarget;
+```
 
 * **type**: The type of event being handled. This is the same as the first parameter used to add the function as a listener in addEventListener. Ex: TouchEvent::CLICK.
 
@@ -222,10 +223,10 @@ These properties can be useful in determining specific actions that need to be t
 ##Event methods
 
 There are also a few useful methods associated with Event objects. They include but are not limited to:
-
-	stopPropagation()
-	stopImmediatePropagation()
-	
+```cpp
+stopPropagation()
+stopImmediatePropagation()
+```
 Here is a description of what some of these event methods can do:
 
 * **stopPropagation()**: When called within an event listener for an event that bubbles, it will stop the propagation of the event to the remaining objects which would otherwise receive the event within the current phase and any remaining phases.
@@ -249,11 +250,11 @@ Additionally, there's a similar property for actors that allow you to disable to
 You can create your own events. This encompasses dispatching new or existing events, creating new types of events, and defining new event classes (based on the Event class) whose instances are to be passed to event handlers listening for that event.
 
 To dispatch events manually, you use the **dispatchEvent** method of EventDispatcher. When calling dispatchEvent you pass an event object that describes the event being dispatched. This event then makes its way through all valid targets (multiple if propagated) causing any event handlers assigned as listeners to those targets to be called (if they are listening for that particular type of event). When the handlers are called, they each receive the event object passed to dispatchEvent:
-
-	int type = 123;
-	Event event(type);
-	target->dispatchEvent(&event);
-
+```cpp
+int type = 123;
+Event event(type);
+target->dispatchEvent(&event);
+```
 New event instances are created with a type parameter and optional bubbles. By default, at least in the Event class, bubbles is false if not explicitly passed in as true. Subclasses of the Event class like TouchEvent accept even more parameters, and in the case of the TouchEvent class, the default setting for bubbles is true. 
 
 You can create your own event classes by extending the core Event class. These custom subclasses can be used in dispatching your own custom events and have properties of your own choosing. 
@@ -263,37 +264,36 @@ You can create your own event classes by extending the core Event class. These c
 
 Custom events are useful for indicating events which are not inherently recognized within Oxygine. By making your own Event classes, you can provide handlers for those events by specifying additional information relating to your custom event. 
 
-
-	class AchieveEarnedEvent: public Event
-	{
-	public:
-		enum {EVENT = eventID('A','c','E','r')};
-
-		string achievementID;
-
-		AchieveEarnedEvent(string id):Event(EVENT), achievementID(id){}
-	};
+```cpp
+class AchieveEarnedEvent: public Event
+{
+public:
+	enum {EVENT = eventID('A','c','E','r')};
+	string achievementID;
+	AchieveEarnedEvent(string id):Event(EVENT), achievementID(id){}
+};
 
 
 **eventID** above is a preprocessor command to easy define unique integer value: 
 
-
-	#define eventID(a,b,c,d) ( ((unsigned int)a) | (((unsigned int)b)<< 8) | (((unsigned int)c)<<16) | (((unsigned int)d)<<24))
+```cpp
+#define eventID(a,b,c,d) ( ((unsigned int)a) | (((unsigned int)b)<< 8) | (((unsigned int)c)<<16) | (((unsigned int)d)<<24))
+```
 
 Listen custom created event:
+```cpp
+void SomeClass::achieveListener(Event *ev)
+{
+	AchieveEarnedEvent* event = static_cast<AchieveEarnedEvent*>(ev);
+	log::messageln("achievement earned: %s", event->achievementID.c_str());
+}
 
-	void SomeClass::achieveListener(Event *ev)
-	{
-		AchieveEarnedEvent* event = static_cast<AchieveEarnedEvent*>(ev);
-		log::messageln("achievement earned: %s", event->achievementID.c_str());
-	}
-
-	target->addEventListener(AchieveEarnedEvent::EVENT, CLOSURE(this, &SomeClass::achieveListener));
-
+target->addEventListener(AchieveEarnedEvent::EVENT, CLOSURE(this, &SomeClass::achieveListener));
+```
 
 Dispath event:	
-
-	AchieveEarnedEvent event("awesome");
-	target->dispatchEvent(&event);
-
+```cpp
+AchieveEarnedEvent event("awesome");
+target->dispatchEvent(&event);
+```
 > examples/Game/Part4 has custom HiddenEvent in the class Scene
