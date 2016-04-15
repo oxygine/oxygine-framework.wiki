@@ -13,5 +13,5 @@
 7. [Add click event listener and run animation](https://youtu.be/OCv9p1W4uVM)
 8. [Add Box2D library to project](https://www.youtube.com/watch?v=5FbPAyCzHT0&feature=youtu.be)
 9. [Initialize and Use Box2D](https://youtu.be/iiSzMS3p0XI)
-10.[Box2D and Contact Listener](http://www.youtube.com/watch?v=iTvhDOqY3hU)
+10. [Box2D and Contact Listener](http://www.youtube.com/watch?v=iTvhDOqY3hU)
 
