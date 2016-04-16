@@ -114,6 +114,12 @@ SoundPlayer::free();
 SoundSystem::free();
 ```
 
+##If you don' want to declare sounds in the resources xml file
+```cpp
+ResSound *clickRes = ResSound::create("sounds/button_click.ogg", false);
+...
 
+sfxPlayer.play(clickRes);
+```
 
 	 
