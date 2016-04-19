@@ -7,7 +7,7 @@ Go to **oxygine-framework/examples** folder and open any of the examples.
 There are examples:
 
 * **HelloWorld** is a starting point.
-* **Game** is a tutorial example. It has 5 parts from beggining to advanced usage.
+* **Game** is a tutorial example. It has 5 parts from beginning to advanced usage.
 * **Demo** has tests and demonstration of Oxygine functionality. 
 * **DemoBox2D** is a Box2D integration example
 * **Match3** is match3 mechanics demonstration implemented with Oxygine.
