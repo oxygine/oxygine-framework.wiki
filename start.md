@@ -1,8 +1,11 @@
 #How To Start
+Первое что необходимо сделать, это скачать Oxygine. Есть несколько способов:
 
-###Windows, MacOSX users
-[Download](http://oxygine.org/download.php) Oxygine. I recommend to download **All-In-One** version with SDL. It includes everything to fast and easy start and has prebuilt SDL binaries.
+1. [Clone](https://github.com/oxygine/) from GitHub необходимые репозитории самостоятельно. Минимально необходимые [oxygine-framework](https://github.com/oxygine/oxygine-framework) и [SDL2](https://github.com/oxygine/SDL2). Предпочтительно для MacOSX/Linux пользователей и всех остальных. Далее следуйте инструкциям по настройке в oxygine-framework/readme папке.
 
+2. [Download **All-In-One**](http://oxygine.org/download.php). Подойдет для быстрого старта Windows (Visual Studio) пользователям, так как содержит полный набор всех необходимых файлов и скомплированных библиотек для запуска примеров одним кликом out of box. 
+
+###Examples
 Go to **oxygine-framework/examples** folder and open any of the examples.
 There are examples:
 
@@ -22,16 +25,8 @@ Each example has configuration folders for different platforms/OS:
 * *proj.cmake* - CMake configuration folder (Windows | Linux)
 * *proj.emscripten* - Emscripten configuration folder
 
-> If you encounter any issues or need to build for android, cmake, mingw, emscripten check **oxygine-framework/readme** folder
 
-###Advanced users 
-
-If you want to setup and build everything yourself then [download](http://oxygine.org/download.php) oxygine framework only.
-   
-Go to **oxygine-framework/readme** folder and follow instructions **readme.txt**
-
-###Marmalade SDK
-If you are *MarmaladeSDK* user then follow *Advanced users* in instructions.
+> If you encounter any issues or need to build for android, cmake, mingw, emscripten check **oxygine-framework/readme** folder and follow instructions
 
 
 ##Next Steps
