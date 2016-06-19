@@ -1,9 +1,9 @@
 #How To Start
-Первое что необходимо сделать, это скачать Oxygine. Есть несколько способов:
+First thing you need to do is download Oxygine. This can be done like so:
 
-1. [Clone](https://github.com/oxygine/) from GitHub необходимые репозитории самостоятельно. Минимально необходимые [oxygine-framework](https://github.com/oxygine/oxygine-framework) и [SDL2](https://github.com/oxygine/SDL2). Предпочтительно для MacOSX/Linux пользователей и всех остальных. Далее следуйте инструкциям по настройке в oxygine-framework/readme папке.
+1. [Clone](https://github.com/oxygine/) from GitHub the required repositories. You need at least [oxygine-framework](https://github.com/oxygine/oxygine-framework) and [SDL2](https://github.com/oxygine/SDL2). Preferred for MacOSX/Linux users and everyone else. Then, follow the instructions in the folder oxygine-framework/readme.
 
-2. [Download **All-In-One**](http://oxygine.org/download.php). Подойдет для быстрого старта Windows (Visual Studio) пользователям, так как содержит полный набор всех необходимых файлов и скомплированных библиотек для запуска примеров одним кликом out of box. 
+2. [Download **All-In-One**](http://oxygine.org/download.php). This method works well for quick starting in Windows Visual Studio, as it contains all of the files and compiled libraries required to work with the project right away.
 
 ###Examples
 Go to **oxygine-framework/examples** folder and open any of the examples.
