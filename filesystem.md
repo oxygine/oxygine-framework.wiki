@@ -1,5 +1,5 @@
 #File System
-Oxygine provides crossplatform api for working with files: creating, reading, writing. It is recommended to use it instead of std api (fopen/fwrite/CreateFile etc).
+Oxygine provides cross-platform API for working with files: creating, reading, writing. It is recommended to use it instead of std API (fopen/fwrite/CreateFile etc).
 
 ##Typical usage example 
 Read file, modify it and save back:
@@ -35,7 +35,7 @@ oxygine::file::handle h = oxygine::file::open("user", "wb");
 oxygine::file::write(h, "Hello World", strlen("Hello World"));	
 oxygine::file::close(h);
 ```
-> **Oxygine supports only binary file operations, you allways should use 'b' flag when opening file**
+> **Oxygine supports only binary file operations, you always should use 'b' flag when opening file**
 
 ##Working with missing files
 
@@ -85,7 +85,7 @@ if (oxygine::file::exists("user"))
 
 ##Mounting zip archieves to filesytem
 
-ZipFileSystem ограничена по возможностям, работает в read only режиме.
+ZipFileSystem is limited and works in a read-only mode.
 
 First step is mount ZipFileSystem. More than one archive could be mounted at once:
 ```cpp
@@ -113,10 +113,10 @@ void read_packs()
 
 > ZipFileSystem is read only.
 
-ZipFileSystem поддерживает работу с файлами в режиме streaming/random access и произвольный seek, но только с некоторыми ограничениями:
+ZipFileSystem can work with files in a streaming/random access mode and seek, but with a few limitations:
 
-- Файл, который вы собираетесь открыть внутри zip архива должен быть упакован в zip без сжатия.
-- Открывать, файл надо в режиме "srb":
+- The file which you wish to open inside the zip archive must be packed without compression
+- You must open the file in "srb" mode:
 
 ```cpp
 void open_file_if_you_need_random_access_or_streaming()
@@ -131,8 +131,8 @@ void open_file_if_you_need_random_access_or_streaming()
 }
 ```
 
-- Если вы откроете файл в обычном режиме чтения "rb", вместо "srb", то получите ошибку во время использования функции file::seek, или при открытии нескольких файлов одновременно.
-- Поэтому по возможности рекомендуется читать данные из файлов через file::read directly into file::buffer.
+- If you open the file in "rb" mode instead, you will get an error when you attempt to call file::seek or upon opening multiple files simultaneously.
+- Because of this, it is recommended that you instead read files using file::read directly into file::buffer.
 
 
 ##Working with folders
@@ -192,7 +192,7 @@ You should access to filesystem after Oxygine core initialization:
 oxygine::core::init(..)
 ```
 
-Если вам все же понадобился доступ к файловой системе, до вызова oxygine::core::init (например, чтобы прочесть файл конфигурации), то используйте: 
+If you require access to the file system before the oxygine::core::init call (for example, if you wish to read a config file), then use the following:
 ```cpp
 oxygine::file::init(...);
 ```
