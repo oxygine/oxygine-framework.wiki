@@ -53,18 +53,16 @@ If file "user" is missing you would see error:
 
 To avoid error you should pass additional argument:
 ```cpp
-file::read("user", data, ep_ignore_error);
-if (!data.empty())
+if(file::read("user", data, ep_ignore_error))
 	load_user(data);
 ```
 This code will show warning if file is missing:
 ```cpp
-file::read("user", data, ep_show_warning);
-if (!data.empty())
+if(file::read("user", data, ep_show_warning))
 	load_user(data);
 ```
 
-	>> warning: can't open file: user
+>> warning: can't open file: user
 	
 
 In examples above third argument is **error_policy** enum. It has 3 values:
@@ -86,6 +84,8 @@ if (oxygine::file::exists("user"))
 
 
 ##Mounting zip archieves to filesytem
+
+ZipFileSystem ограничена по возможностям, работает в read only режиме.
 
 First step is mount ZipFileSystem. More than one archive could be mounted at once:
 ```cpp
@@ -112,6 +112,27 @@ void read_packs()
 ```
 
 > ZipFileSystem is read only.
+
+ZipFileSystem поддерживает работу с файлами в режиме streaming/random access и произвольный seek, но только с некоторыми ограничениями:
+
+- Файл, который вы собираетесь открыть внутри zip архива должен быть упакован в zip без сжатия.
+- Открывать, файл надо в режиме "srb":
+
+```cpp
+void open_file_if_you_need_random_access_or_streaming()
+{
+	oxygine::file::handle h = oxygine::file::open("streamingfilefromzip", "srb");
+
+	oxygine::file::seek(h, 0, SEEK_END);
+	unsigned int size = oxygine::file::tell(h);
+	oxygine::file::seek(h, 0, SEEK_SET);
+	....
+	oxygine::file::close(h);
+}
+```
+
+- Если вы откроете файл в обычном режиме чтения "rb", вместо "srb", то получите ошибку во время использования функции file::seek, или при открытии нескольких файлов одновременно.
+- Поэтому по возможности рекомендуется читать данные из файлов через file::read directly into file::buffer.
 
 
 ##Working with folders
@@ -166,7 +187,12 @@ Delete:
 ```
 
 ##Some notes
-You should access to filesystem only after Oxygine core initialization:
+You should access to filesystem after Oxygine core initialization:
 ```cpp
 oxygine::core::init(..)
+```
+
+Если вам все же понадобился доступ к файловой системе, до вызова oxygine::core::init (например, чтобы прочесть файл конфигурации), то используйте: 
+```cpp
+oxygine::file::init(...);
 ```
