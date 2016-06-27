@@ -6,8 +6,10 @@ SDF шрифт создаётся на основе обычного черно-
 Рекомендуется генерировать шрифт размером 400pt, без сглаживания, с отступами 45x45x45x45 и размером картинки 4096x4096. Bit depth: 32.
 Полученный шрифт экспортируем в формате png.
 
+    ![](img/sdf1.png)
+
 Затем создаем сам SDF шрифт с помощью [ImageMagic](http://www.imagemagick.org/script/index.php) 
-    
+
     convert font.png -filter Jinc ( +clone -negate -morphology Distance Euclidean -level 50%,-50% ) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 На ubuntu пришлось экранировать скобки (bash).
     
@@ -31,6 +33,8 @@ SDF шрифт позволяет изменять размер, жирност�
     txt->setOutline(myOutline);
     txt->setScale(myScale);
     txt->setWeight(myWeight);
+
+    ![](img/sdf2.png)
 
 Также для SDF шрифта могут быть применены все настройки стиля, как и для обычного bitmap шрифта.
     
