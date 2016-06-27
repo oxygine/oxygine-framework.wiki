@@ -34,7 +34,7 @@ SDF шрифт позволяет изменять размер, жирност�
     txt->setScale(myScale);
     txt->setWeight(myWeight);
 
-![](../img/sdf2.png)
+![](img/sdf2.png)
 
 Также для SDF шрифта могут быть применены все настройки стиля, как и для обычного bitmap шрифта.
     
