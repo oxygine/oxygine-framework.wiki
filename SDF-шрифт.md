@@ -3,12 +3,14 @@ SDF является разновидностью Bitmap шрифтов. SDF п�
 
 # Создание SDF шрифта
 SDF шрифт создаётся на основе обычного черно-белого bitmap шрифта (можно создать c помощью [BMFont](http://www.angelcode.com/products/bmfont/)).
-Рекомендуется генерировать шрифт размером 400pt, без сглаживания, с отступами 45x45x45x45 и размером картинки 4096x4096.
+Рекомендуется генерировать шрифт размером 400pt, без сглаживания, с отступами 45x45x45x45 и размером картинки 4096x4096. Bit depth: 32.
 Полученный шрифт экспортируем в формате png.
 
 Затем создаем сам SDF шрифт с помощью [ImageMagic](http://www.imagemagick.org/script/index.php) 
     
     convert font.png -filter Jinc ( +clone -negate -morphology Distance Euclidean -level 50%,-50% ) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
+На ubuntu пришлось экранировать скобки (bash).
+    convert font.png -filter Jinc \( +clone -negate -morphology Distance Euclidean -level 50%,-50% \) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 
 Размер изображения уменьшился в 8 раз с 4096 до 512.
 
