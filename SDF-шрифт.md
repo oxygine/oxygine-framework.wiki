@@ -10,6 +10,7 @@ SDF шрифт создаётся на основе обычного черно-
     
     convert font.png -filter Jinc ( +clone -negate -morphology Distance Euclidean -level 50%,-50% ) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 На ubuntu пришлось экранировать скобки (bash).
+    
     convert font.png -filter Jinc \( +clone -negate -morphology Distance Euclidean -level 50%,-50% \) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 
 Размер изображения уменьшился в 8 раз с 4096 до 512.
