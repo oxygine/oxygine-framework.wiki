@@ -15,7 +15,9 @@ SDF шрифт создаётся на основе обычного черно-
     
     convert font.png -filter Jinc \( +clone -negate -morphology Distance Euclidean -level 50%,-50% \) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 
-Размер изображения уменьшился в 8 раз с 4096 до 512. Для корректной работы в Oxygine необходимо, что бы изображения осталось в формате 32-bit-png. 
+Размер изображения уменьшился в 8 раз с 4096 до 512. Для корректной работы в Oxygine необходимо, что бы изображения осталось в формате 32-bit-png.
+
+![](img/sdf3.png)
 
 # Загрузка шрифта
 Шрифт может быть объявлен в resources.xml:
