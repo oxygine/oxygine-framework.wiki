@@ -1,4 +1,4 @@
-В Oxygine есть встроена поддержка SDF (Signed Distance Field) шрифтов.
+В Oxygine встроена поддержка SDF (Signed Distance Field) шрифтов.
 SDF является разновидностью Bitmap шрифтов. SDF позволяет увеличивать размер шрифта без образования заметных артефактов.
 
 # Создание SDF шрифта
@@ -8,14 +8,14 @@ SDF шрифт создаётся на основе обычного черно-
 
 ![](img/sdf1.png)
 
-Затем создаем сам SDF шрифт с помощью [ImageMagic](http://www.imagemagick.org/script/index.php) 
+На следующем этапе создаем сам SDF шрифт с помощью [ImageMagic](http://www.imagemagick.org/script/index.php) 
 
     convert font.png -filter Jinc ( +clone -negate -morphology Distance Euclidean -level 50%,-50% ) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 На ubuntu пришлось экранировать скобки (bash).
     
     convert font.png -filter Jinc \( +clone -negate -morphology Distance Euclidean -level 50%,-50% \) -morphology Distance Euclidean -compose Plus -composite -level 43%,57% -resize 12.5% font.png
 
-Размер изображения уменьшился в 8 раз с 4096 до 512.
+Размер изображения уменьшился в 8 раз с 4096 до 512. Для корректной работы в Oxygine необходимо, что бы изображения осталось в формате 32-bit-png. 
 
 # Загрузка шрифта
 Шрифт может быть объявлен в resources.xml:
