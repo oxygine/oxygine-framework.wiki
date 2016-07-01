@@ -22,7 +22,7 @@ SDF шрифт создаётся на основе обычного черно-
 # Загрузка шрифта
 Шрифт может быть объявлен в resources.xml:
 
-    <sdfont font="font.fnt" downsample="8" /> 
+    <sdfont file="font.fnt" downsample="8" /> 
 
 или загружен во время выполнения:
 
