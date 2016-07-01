@@ -9,7 +9,7 @@ Work in progress...
 5. [Working with files](filesystem)
 6. [Debugging, Profiling and Logging](debug) 
 7. [Fonts](fonts)
-8. [Singned Distance Field Fonts](sdf-fonts)
+8. [Signed Distance Field (SDF) Fonts](sdf-fonts)
 9. [Shaders](shaders)
 10. [Resources](resources2)
 11. [Colors Table](colors)
