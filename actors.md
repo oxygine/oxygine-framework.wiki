@@ -8,7 +8,7 @@ You could create Sprite, set position and image, attach it to Display (called St
 
 ```cpp
 spSprite sprite = new ColorRectSprite;
-sprite>setPosition(300, 300);
+sprite->setPosition(300, 300);
 sprite->setSize(100, 100);
 sprite->attachTo(getStage()); 
 sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
