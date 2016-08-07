@@ -78,3 +78,26 @@ void MySprite::doUpdate(const UpdateState &us)
 }
 ```
   
+
+##oxygine::key api
+
+Это набор функций позволяющий определить была кнопка нажата или отжата за последний кадр
+```
+bool wasPressed(keycode);
+bool wasReleased(keycode);
+```
+
+перед их использованием систему надо инициализировать
+
+```
+#include "key.h"
+#include "SDL_keyboard.h"
+
+....
+oxygine::key::init();
+```
+
+использование:
+
+if (oxygine::key::wasPressed(SDL_SCANCODE_SPACE))
+   jump();
