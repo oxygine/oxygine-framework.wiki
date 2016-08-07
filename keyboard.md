@@ -99,5 +99,7 @@ oxygine::key::init();
 
 использование:
 
+```
 if (oxygine::key::wasPressed(SDL_SCANCODE_SPACE))
    jump();
+```
