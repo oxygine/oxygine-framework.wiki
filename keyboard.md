@@ -81,7 +81,7 @@ void MySprite::doUpdate(const UpdateState &us)
 
 ##oxygine::key api
 
-These functions allow Oxygine to detect whether a key was pressed or not every frame:
+These functions tell you whether a key was pressed or not (scans every frame):
 ```cpp
 bool wasPressed(keycode);
 bool wasReleased(keycode);
