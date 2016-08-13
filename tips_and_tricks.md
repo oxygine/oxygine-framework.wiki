@@ -306,3 +306,29 @@ void Actor::setTouchEnabled(bool enabled) {_flags &= ~flag_inputEnabled; if (ena
 /**Enables/Disables input events(touch, mouse) for children of Actor.*/
 void Actor::setTouchChildrenEnabled(bool enabled) {_flags &= ~flag_inputChildrenEnabled; if (enabled) _flags |= flag_inputChildrenEnabled;}
 ```
+
+
+##Draw debug line
+```cpp
+void drawLine(spActor root, const Vector2 &a, const Vector2 &b, const Color &color = Color(Color::White))
+{
+	spColorRectSprite sp = new ColorRectSprite;
+	sp->attachTo(root);
+	sp->setPosition(a);
+	Vector2 dir = b - a;
+	float len = (b - a).length();
+	sp->setSize(len, 1);
+	float angle = atan2(dir.y, dir.x);
+	sp->setRotation(angle);
+	sp->setColor(color);
+	sp->addTween(TweenDummy(), 1)->setDetachActor(true);
+}
+
+
+void example_update()
+{
+	drawLine(getStage(), Vector2(100, 100), getStage()->getSize() / 2);
+...
+}
+
+```
