@@ -15,8 +15,8 @@ Include headers:
 
 Initialize sound system with 16 channels:
 ```cpp	
-SoundSystem::instance = SoundSystem::create();
-SoundSystem::instance->init(16);
+SoundSystem::create();
+SoundSystem::get()->init(16);
 
 SoundPlayer::initialize();
 ```
@@ -107,4 +107,14 @@ void SomeClass::musicDone(Event*)
 {
 	musicPlayer.play(resources.get("music2"));
 } 
+```
+
+
+Don't forget to stop sounds and release SoundSystem when exit:
+```cpp
+sfxPlayer.stop();
+musicPlayer.stop();
+
+SoundPlayer::free();
+SoundSystem::free();
 ```
