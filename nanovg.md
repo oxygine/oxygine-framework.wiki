@@ -73,6 +73,8 @@ public:
 		Material::setCurrent(0);
 
 		nvgBeginFrame(vg, getStage()->getWidth(), getStage()->getHeight(), 1);
+		nvgTransform(_vg, rs.transform.a, rs.transform.b, rs.transform.c, rs.transform.d, rs.transform.x, rs.transform.y);
+
 
 		nvgBeginPath(vg);
 		nvgEllipse(vg, 500, 500, 200, 100);
