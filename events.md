@@ -291,7 +291,7 @@ void SomeClass::achieveListener(Event *ev)
 target->addEventListener(AchieveEarnedEvent::EVENT, CLOSURE(this, &SomeClass::achieveListener));
 ```
 
-Dispath event:	
+Dispatch event:	
 ```cpp
 AchieveEarnedEvent event("awesome");
 target->dispatchEvent(&event);
