@@ -36,9 +36,8 @@ Work in progress...
 
 ##Advanced usage
 1. [GLES via Direct3D](gl_via_d3d)
-2. [Using DisplayLink on iOS](ios_displaylink)
-3. [Dealing with high CPU usage on OS X when the app is idle](osx_idle_app_high_cpu)
-4. [Android native editing and debugging in Eclipse](android_eclipse)
-5. [NanoVG+Oxygine](nanovg)
+2. [Dealing with high CPU usage on OS X when the app is idle](osx_idle_app_high_cpu)
+3. [Android native editing and debugging in Eclipse](android_eclipse)
+4. [NanoVG+Oxygine](nanovg)
 
 ###[Документация на русском языке](Home_ru)
