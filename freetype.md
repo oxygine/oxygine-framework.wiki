@@ -13,13 +13,12 @@ ResFontFT::initLibrary();
 
 declare your font in resources.xml
 ```xml
-<ftfont id="main" file="verdana.ttf" />
+<ftfont file="verdana.ttf" />
 ```
 
 use
 ```cpp
-
-ResFont *font = resources.getResFont("main");
+ResFont *font = resources.getResFont("verdana");
 
 spTextField text = new TextField();
 text->attachTo(getStage());
