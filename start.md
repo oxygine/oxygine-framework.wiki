@@ -5,6 +5,8 @@ First thing you need to do is download Oxygine. This can be done like so:
 
 2. [Download **All-In-One**](http://oxygine.org/download.php). This method works well for quick starting in Windows Visual Studio, as it contains all of the files and compiled libraries required to work with the project right away.
 
+3. The Linux way [here.](https://github.com/oxygine/oxygine-framework/wiki/Linux-HelloWorld)
+
 ###Examples
 Go to **oxygine-framework/examples** folder and open any of the examples.
 There are examples:
