@@ -9,6 +9,9 @@ Next create the workspace
 
 `mkdir ~/oxygine`
 
+`cd ~/oxygine`
+
+
 ### Clone Oxygine
 `git clone git@github.com:oxygine/oxygine-framework.git`
 
