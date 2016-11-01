@@ -63,13 +63,13 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/3ae2aa5815311e6846a25
 ```xml
 <?xml version="1.0"?>
 <resources>
-	<set path = "images" />
-	<atlas>
-		<image file="img1.png" />
-		<image file="img2.png" />
-		<image file="img3.png" />
-		<image file="img4.png" />		
-	</atlas>	
+    <set path = "images" />
+    <atlas>
+        <image file="img1.png" />
+        <image file="img2.png" />
+        <image file="img3.png" />
+        <image file="img4.png" />       
+    </atlas>    
 </resources>
 ```
 
@@ -92,6 +92,7 @@ void example_init()
 }
 ```
 
+Компилируем и запускаем.
 
 ![](img/ts_scr2.png)
 
@@ -117,21 +118,22 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 
 ```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
-	log::messageln("touch down");
-	sprite->addTween(Actor::TweenX(500), 500);
+    log::messageln("touch down");
+    sprite->addTween(Actor::TweenX(500), 500);
 });
 
 sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
-	log::messageln("touch up");
-	sprite->addTween(Actor::TweenX(0), 1000);
+    log::messageln("touch up");
+    sprite->addTween(Actor::TweenX(0), 1000);
 });
 ```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/02b49bf2e44b2677440023588ec4f68ec70afa76
 
 
-Т.е при нажатии наш спрайт уезжает к краю экрана в точку 500 за 500 миллисекунд, а при отпускании возвращается обратно в точку 0 за 1000 миллисекунд. 
-Интересный момент: в отличии от события TOUCH_DOWN, которое срабатывает только при попадании по спрайту, событие TOUCH_UP может сработать, даже если касание было сделано мимо спрайта (но только в том случае если он был зажат перед этим).
+Т.е при нажатии наш спрайт уезжает к краю экрана в точку 500 по оси X за 500 миллисекунд, а при отпускании возвращается обратно в точку 0 за 1000 миллисекунд. 
+
+> Интересный момент: в отличии от события TOUCH_DOWN, которое срабатывает только при попадании по спрайту, событие TOUCH_UP может сработать, даже если касание было сделано мимо спрайта (но только в том случае если он был зажат перед этим).
 
 
 Попытаемся теперь отследить событие Swipe. Нам понадобится дополнительно обработчик движения мыши TouchEvent::MOVE. Смотрим что получилось:
@@ -187,9 +189,9 @@ void example_init()
 4. В MOVE обработчике смотрим на сколько сдвинулся палец относительно сохраненной координаты, если по X преодолен порог в 50 пикселей, то засчитываем как Swipe и выводим в сообщение лог.
 
 
-Идем дальше, добавляем визуальное движение картинки
+Идем дальше, добавляем визуальное движение картинки:
 
-
+```cpp
 sprite->addEventListener(TouchEvent::MOVE, [=](Event* ev) {
         if (!pressed)
             return;
@@ -210,20 +212,19 @@ sprite->addEventListener(TouchEvent::MOVE, [=](Event* ev) {
             sprite->addTween(Actor::TweenX(sprite->getX() + sprite->getWidth()), 300);
         }
 });
-
+```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/a9c47193cf7922c6616606248792d64d3bc1a781
 
 
 
-
 Запускаем, делаем первый Swipe и натыкаемся на проблему: повторные swipe не происходят. Почему? Потому что наш sprite уехал за границы экрана и мы больше не можем по нему попасть мышкой… Как это решить? Если подумать, то нам не важно какого он размера и куда он уезжает, нас интересует только само событие Swipe на экране. Потому перевешиваем наши EventListeners со sprite на Stage:
 
-
+```cpp
 getStage()->addEventListener(TouchEvent::TOUCH_DOWN, ...
 getStage()->addEventListener(TouchEvent::TOUCH_UP, ...
 getStage()->addEventListener(TouchEvent::MOVE, …
-
+```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/blob/83af0f97b41cd86a5d9e1b8c3568ec99e2979239/src/example.cpp
 
@@ -232,14 +233,12 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/83af0f97b41cd86a5d9e1
 Теперь же touch->localPosition привязан к системе координат Stage, которая статична в отличии от sprite.
 
 
-
-
-У нас готова базовая функциональность. Дальше дело техники, создавать последовательно другие картинки по мере Swipe и двигать их.
+И вот у нас готова базовая функциональность. Дальше дело техники, создавать последовательно другие картинки по мере Swipe и двигать их.
 
 
 Дорабатываем наш блок кода, отвечающий за swipe left (swipe right не привожу, чтобы не загромождать, он принципиально ничем не отличается):
 
-
+```cpp
 int current = 0;
 spSprite sprite;
 const char* images[] = {"img1", "img2", "img3", "img4"};
@@ -274,7 +273,7 @@ void example_init()
             nextSprite->attachTo(getStage());
             sprite = nextSprite;
         }
-
+```
 
 
 
@@ -301,16 +300,16 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/f313068fe984ee4d8c801
 
 Строку в swipe left:
 
-
+```cpp
 sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
-
+```
 
 Дополняем до:
 
-
+```cpp
 spTween tween = sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
 tween->setDetachActor(true);
-
+```
 
 Тоесть по завершению анимации перемещения sprite будет автоматически detached от родителя.
 
