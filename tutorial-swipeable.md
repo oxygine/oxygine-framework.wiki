@@ -226,8 +226,7 @@ getStage()->addEventListener(TouchEvent::TOUCH_UP, ...
 getStage()->addEventListener(TouchEvent::MOVE, …
 ```
 
-https://github.com/oxygine/oxygine-tutorial-swipeable/blob/83af0f97b41cd86a5d9e1b8c3568ec99e2979239/src/example.cpp
-
+https://github.com/oxygine/oxygine-tutorial-swipeable/commit/83af0f97b41cd86a5d9e1b8c3568ec99e2979239
 
 Стало лучше. Одновременно с этим мы решили проблему, когда “touch->localPosition” зависит от координат sprite и меняется во время его движения, что приводит к полному хаосу, если делать Swipe очень быстро. 
 Теперь же touch->localPosition привязан к системе координат Stage, которая статична в отличии от sprite.
@@ -277,7 +276,7 @@ void example_init()
 
 
 
-https://github.com/oxygine/oxygine-tutorial-swipeable/blob/f313068fe984ee4d8c801692da3dd3bbcfa80fbd/src/example.cpp
+https://github.com/oxygine/oxygine-tutorial-swipeable/commit/f313068fe984ee4d8c801692da3dd3bbcfa80fbd
 
 
 Обратите внимание на новые переменные.
