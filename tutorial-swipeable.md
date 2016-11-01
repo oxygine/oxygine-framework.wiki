@@ -20,7 +20,7 @@
 Открываем проект в вашей любимой IDE.
 Из файла example.cpp удаляем все лишнее, оставляя только основные функции и загрузку ресурсов.
 
-
+```cpp
 #include "oxygine-framework.h"
 using namespace oxygine;
 
@@ -30,29 +30,19 @@ using namespace oxygine;
 //It is important on mobile devices with limited memory and you would load/unload them
 Resources gameResources;
 
-
-
-
 void example_preinit() {}
-
 
 //called from main.cpp
 void example_init()
 {
     //load xml file with resources definition
     gameResources.loadXML("res.xml");
-
-
 }
-
-
-
 
 //called each frame from main.cpp
 void example_update()
 {
 }
-
 
 //called each frame from main.cpp
 void example_destroy()
@@ -60,55 +50,28 @@ void example_destroy()
     //free previously loaded resources
     gameResources.free();
 }
-
+```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/blob/3ae2aa5815311e6846a2514e282a079b42d27369/src/example.cpp
 
-
 Можно скомпилировать, запустить и увидим пустой черный экран.
-
-
 ![](img/ts_scr1.png)
-
 
 Откроем файл с ресурсами и добавим туда наши картинки, не забыв скопировать их в папку data/images.
 
 
-
-
+```xml
 <?xml version="1.0"?>
-
-
-
-
 <resources>
-
-
 	<set path = "images" />
-
-
 	<atlas>
-
-
 		<image file="img1.png" />
-
-
 		<image file="img2.png" />
-
-
 		<image file="img3.png" />
-
-
 		<image file="img4.png" />		
-
-
 	</atlas>	
-
-
 </resources>
-
-
-
+```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/blob/fc54d35cf41133786c623aaa95cb5279dc1c7a28/data/res.xml
 
@@ -117,39 +80,34 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/fc54d35cf41133786c623
 Для простоты и наглядности весь код будет редактироваться и добавляться в example.cpp.
 Первым делом выведем на экране первую картинку img1.png. Для этого создаем Actor  типа Sprite и прицепляем ее к самому верхнему элементу нашей сцены Stage.
 
-
+```cpp
 void example_init()
 {
     //load xml file with resources definition
     gameResources.loadXML("res.xml");
 
-
     spSprite sprite = new Sprite;
     sprite->setResAnim(gameResources.getResAnim("img1"));
     sprite->attachTo(getStage());
 }
-
+```
 
 
 ![](img/ts_scr2.png)
 
 
-
-
-
 Переходим к обработке касаний. 
 Добавим пустые заглушки для обработки событий прикосновения и отпускания пальца:
 
-
+```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
     log::messageln("touch down");
 });
 
-
 sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
     log::messageln("touch up");
 });
-
+```
 
 Если сейчас  запустить приложение, то можно понаблюдать за выводом в консоль/output окно:
 
@@ -157,18 +115,17 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 
 Для теста можно попробовать такое:
 
-
+```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
 	log::messageln("touch down");
 	sprite->addTween(Actor::TweenX(500), 500);
 });
 
-
 sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 	log::messageln("touch up");
 	sprite->addTween(Actor::TweenX(0), 1000);
 });
-
+```
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/02b49bf2e44b2677440023588ec4f68ec70afa76
 
@@ -179,17 +136,13 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/commit/02b49bf2e44b2677440
 
 Попытаемся теперь отследить событие Swipe. Нам понадобится дополнительно обработчик движения мыши TouchEvent::MOVE. Смотрим что получилось:
 
-
-
-
+```cpp
 bool pressed = false;
 Vector2 downPos(0,0);
-
 
 void example_init()
 {
     ... 
-
 
     sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event* ev) {
         log::messageln("touch down");
@@ -199,9 +152,6 @@ void example_init()
         downPos = touch->localPosition;
         pressed = true;
     });
-
-
-
 
     sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
         log::messageln("touch up");
@@ -213,7 +163,6 @@ void example_init()
     sprite->addEventListener(TouchEvent::MOVE, [=](Event* ev) {
         if (!pressed)
             return;
-
 
         TouchEvent *touch = (TouchEvent*)ev;
         Vector2 dir = touch->localPosition - downPos;
@@ -229,14 +178,13 @@ void example_init()
         }
     });
 }
+```
 
 
-
-
-Я закомментировал старый код с addTween.
-Добавил 2 переменные.
-В TOUCH_DOWN обработчике запоминаем, что палец был нажат и его координаты.
-В MOVE обработчике смотрим на сколько сдвинулся палец относительно сохраненной координаты, если по X преодолен порог в 50 пикселей, то засчитываем как Swipe и выводим в сообщение лог.
+1. Я закомментировал старый код с addTween.
+2. Добавил 2 переменные.
+3. В TOUCH_DOWN обработчике запоминаем, что палец был нажат и его координаты.
+4. В MOVE обработчике смотрим на сколько сдвинулся палец относительно сохраненной координаты, если по X преодолен порог в 50 пикселей, то засчитываем как Swipe и выводим в сообщение лог.
 
 
 Идем дальше, добавляем визуальное движение картинки
