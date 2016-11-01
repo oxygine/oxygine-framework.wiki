@@ -1,7 +1,7 @@
 Давайте разработаем компонент Swipeable. Суть его работы проста: двигаем по экрану пальцем или мышкой слева направо или справа налево и листаем страницы.
 
 
-![swipe](img/ts_swipe.png)
+![](img/ts_swipe.gif)
 
 
 Начнем с простого, постепенно усложняя код.
@@ -10,10 +10,10 @@
 Я подготовил несколько картинок, которые будут использоваться
 
 
-!(img/ts_img1.png)
-!(img/ts_img2.png)
-!(img/ts_img3.png)
-!(img/ts_img4.png)
+![](img/ts_img1.png)
+![](img/ts_img2.png)
+![](img/ts_img3.png)
+![](img/ts_img4.png)
 
 
 За основу для разработки берем пример из папки oxygine-framework/examples/HelloWorld.
@@ -68,7 +68,7 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/3ae2aa5815311e6846a25
 Можно скомпилировать, запустить и увидим пустой черный экран.
 
 
-!(img/ts_scr1.png)
+![](img/ts_scr1.png)
 
 
 Откроем файл с ресурсами и добавим туда наши картинки, не забыв скопировать их в папку data/images.
@@ -131,7 +131,7 @@ void example_init()
 
 
 
-!(img/ts_scr2.png)
+![](img/ts_scr2.png)
 
 
 
@@ -153,7 +153,7 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 
 Если сейчас  запустить приложение, то можно понаблюдать за выводом в консоль/output окно:
 
-!(img/ts_log.png)
+![](img/ts_log.png)
 
 Для теста можно попробовать такое:
 
@@ -345,11 +345,11 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/f313068fe984ee4d8c801
 
 Он отображает полную иерархию всех созданных объектов в Stage.
 
-!(img/ts_da.png)
+![](img/ts_da.png)
 
 На экране сейчас зеленая картинка,  а первые 3 где-то висят в позиции (-960,0) за пределами видимости. Избавляемся от них.
 
-!(img/ts_scr3.png)
+![](img/ts_scr3.png)
 
 Строку в swipe left:
 
@@ -375,7 +375,7 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/commit/d488d7f53f16016e538
 Запускаем пример, делаем пару раз swipe left и убеждаемся что теперь в Stage только 1 спрайт, тот который мы сейчас видим:
 
 
-!(img/ts_scr4.png)
+![](img/ts_scr4.png)
 
 
 
