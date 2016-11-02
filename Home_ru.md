@@ -11,7 +11,7 @@
 6. [Приемы и трюки](https://docs.google.com/document/d/1Bv_78pgYAe1LldgAaSwGD46KeX0LGpIfayDvCZD96jc)
 
 ##Урок
-1. Разрабатываем свой swipeable компонент.
+1. Разрабатываем свой swipeable компонент
 
 ##Продвинутое использование
 1. [GLES через Direct3D](gl_via_d3d_ru.md)
