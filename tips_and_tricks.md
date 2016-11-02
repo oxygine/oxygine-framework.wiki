@@ -253,7 +253,7 @@ class MySprite: public Sprite
 public:
   enum
   {
-    event_SOMETHING = eventID('M', 'S', ‘S', 'T'),
+    event_SOMETHING = eventID('M', 'S', 'S', 'T'),
   };
 
   void init()
@@ -290,7 +290,7 @@ It is also possible to implement it alongside the following:
 ```cpp
 void Resources::loadXML(const string &file, LoadResourcesContext *load_context = 0, bool load_completely = true, bool use_load_counter = false, const string &prebuilt_folder = "");
 ```
-the arugmnet - **use_load_counter** is set to false by default, and any call resAnim->getAtlas()->load()/unload() will load/unload the resource. 
+the argument - **use_load_counter** is set to false by default, and any call resAnim->getAtlas()->load()/unload() will load/unload the resource. 
 However, if use_load_counter is true, then calls resAnim->getAtlas()->load()/unload() will use an internal counter which will count the amount of load()/unload() calls.
 
 
