@@ -15,7 +15,7 @@ I have readied a few images for the purpose of testing
 
 Let's use the example in the oxygine-framework/examples/HelloWorld folder as a template for development.
 Open the project in your preferred [IDE](start).
-Delete everything we don't need from **example.cpp*, leaving only the main functions and resource loading. For simplicity, all of the code will be edited and added only in this file.
+Delete everything we don't need from **example.cpp**, leaving only the main functions and resource loading. For simplicity, all of the code will be edited and added only in this file.
 
 ```cpp
 #include "oxygine-framework.h"
@@ -319,6 +319,7 @@ We run the application, perform a couple of swipes to the left and ensure that t
 
 We have implemented the basic functionality of Swipe and can now swipe across the screen to see different images.
 What are we still missing?
+
 1. We need to decouple this code and make it a separate component so that we can reuse it in other projects.
 2. It doesn't function properly when the screen is swiped very quickly.
 3. Currently only supports the resolution it's implemented for.
