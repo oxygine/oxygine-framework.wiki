@@ -19,8 +19,10 @@ Work in progress...
 14. [Tips and Tricks](tips_and_tricks)
 
 
+##Tutorials
+1. [Let's create a Swipeable component](tutorial-swipeable)
 
-[Videos](videos)
+[Videos Tutorials](videos)
 
 ##Extensions:
 1. [oxygine-sound library - playing Ogg sounds](sounds)
