@@ -1,21 +1,21 @@
-#Давайте разработаем компонент Swipeable
+#Let's create a Swipeable component
 
-##Начало
-Суть его работы проста: двигаем по экрану пальцем или мышкой слева направо или справа налево и листаем страницы.
+##Beginning
+The function of this component is simple: move a mouse or finger over the screen from left to right or vice-versa to flip through different screens.
 
 ![](img/ts_swipe.gif)
 
-Начнем с простого, постепенно усложняя код.
-Я подготовил несколько картинок, которые будут использоваться
+Start with the basics, then increase complexity as we go.
+I have readied a few images for the purpose of testing
 
 ![](img/ts_img1.png)
 ![](img/ts_img2.png)
 ![](img/ts_img3.png)
 ![](img/ts_img4.png)
 
-За основу для разработки берем пример из папки oxygine-framework/examples/HelloWorld.
-Открываем проект в вашей любимой [IDE](start).
-Из файла **example.cpp** удаляем все лишнее, оставляя только основные функции и загрузку ресурсов. Для простоты и наглядности весь код будет редактироваться и добавляться только в нем.
+Let's use the example in the oxygine-framework/examples/HelloWorld folder as a template for development.
+Open the project in your preferred [IDE](start).
+Delete everything we don't need from **example.cpp*, leaving only the main functions and resource loading. For simplicity, all of the code will be edited and added only in this file.
 
 ```cpp
 #include "oxygine-framework.h"
@@ -51,10 +51,10 @@ void example_destroy()
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/blob/3ae2aa5815311e6846a2514e282a079b42d27369/src/example.cpp
 
-Можно скомпилировать, запустить и увидим пустой черный экран.
+We can compile and run, which will show an empty black screen.
 ![](img/ts_scr1.png)
 
-Откроем файл с ресурсами и добавим туда наши картинки, не забыв скопировать их в папку data/images.
+Open the resource file and add our images there. Don't forget to copy the images to the data/images folder.
 
 
 ```xml
@@ -72,11 +72,11 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/blob/3ae2aa5815311e6846a25
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/blob/fc54d35cf41133786c623aaa95cb5279dc1c7a28/data/res.xml
 
-
-А теперь приступим.
-Первым делом выведем на экране первую картинку img1.png. Для этого создаем Actor типа [**Sprite**](http://oxygine.org/doc/api/classoxygine_1_1_sprite.html) и прицепляем ее к самому верхнему элементу нашей сцены [Stage](http://oxygine.org/doc/api/classoxygine_1_1_stage.html). 
-> Actor типа Stage существует только в одном экземпляре и может быть получен в с помощью функции getStage()
->> Кстати, сам Stage создается и настраивается в main.cpp
+Now, let's begin.
+First off, create the first image on the screen (img1.png). For this, we create a new Actor of type [**Sprite**].
+(http://oxygine.org/doc/api/classoxygine_1_1_sprite.html) and attach it to the topmost element of our stage [Stage](http://oxygine.org/doc/api/classoxygine_1_1_stage.html). 
+> There exists only one Stage, which can be retrieved using the function getStage()
+>> The Stage is created and configured in main.cpp
 
 ```cpp
 void example_init()
@@ -90,11 +90,11 @@ void example_init()
 }
 ```
 
-Компилируем и запускаем.
+Compile and run.
 
 ![](img/ts_scr2.png)
 
-Переходим к обработке касаний. Добавим пустые заглушки для обработки событий прикосновения и отпускания пальца:
+Now, let's implement the touch functionality. For now, we create two EventListeners for handling touching and letting go of the screen with the finger/mouse:
 
 ```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
@@ -106,11 +106,11 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 });
 ```
 
-Если сейчас  запустить приложение, то можно понаблюдать за выводом в консоль/output окно:
+If you run the application now, then you will see the following in the output window:
 
 ![](img/ts_log.png)
 
-Для теста можно попробовать такое:
+We can add this for testing:
 
 ```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
@@ -127,13 +127,14 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/02b49bf2e44b2677440023588ec4f68ec70afa76
 
 
-То есть при нажатии (событие TOUCH_DOWN) наш спрайт уезжает к краю экрана в точку 500 по оси X за 500 миллисекунд, а при отпускании (событие TOUCH_UP) возвращается обратно в точку 0 за 1000 миллисекунд. 
-Перемещение спрайта производится с помощью встроенной в oxygine функциональности [Tweening](tweens).
+Now, upon pressing (event TOUCH_DOWN) our sprite goes to the edge of the screen to X = 500 in 500 milliseconds, and upon letting go (event TOUCH_UP) returns to the original position X = 0 in 1000 milliseconds.
+Moving the sprite is handled by Oxygine's built-in [Tweening](tweens) functionality.
 
-> В отличии от события TOUCH_DOWN, которое срабатывает только при попадании по спрайту, событие TOUCH_UP может сработать, даже если касание было сделано мимо спрайта (но только в том случае если он был зажат перед этим).
->> Подробнее изучить обработку событий можно [тут](events).
+> Unlike the event TOUCH_DOWN, which is triggered only when the sprite is clicked, the event TOUCH_UP can be triggered even if the mouse/finger is off of the sprite (but only in the case that it has been previously pressed).
+>> You can read more about events [here](events).
 
-Попытаемся теперь отследить событие Swipe. Нам понадобится дополнительно обработчик движения мыши **TouchEvent::MOVE**. Смотрим что получилось:
+Now, let's handle the actual Swipe. We will need **TouchEvent::MOVE** for this.
+Let's see what happens:
 
 ```cpp
 bool pressed = false;
@@ -178,15 +179,15 @@ void example_init()
 }
 ```
 
-Изменения:
+Changes:
 
-1. Я закомментировал старый код с addTween.
-2. Добавил 2 переменные.
-3. В TOUCH_DOWN обработчике запоминаем, что палец был нажат и его координаты.
-4. В MOVE обработчике смотрим на сколько сдвинулся палец относительно сохраненной координаты, если по X преодолен порог в 50 пикселей, то засчитываем как Swipe и выводим сообщение в лог.
+1. I commented out the old code from addTween.
+2. Added 2 variables.
+3. In TOUCH_DOWN handling, we remember that the screen has been touched/mouse pressed and the finger's/mouse's coordinates.
+4. In MOVE handling, note how much the finger/mouse has moved from its original position. If it has been moved at least 50 pixels on the X-axis, then we count it as a Swipe and log it.
 
 
-Идем дальше, добавляем визуальное движение картинки по экрану:
+Now we add the visual movement of the image on the screen:
 
 ```cpp
 sprite->addEventListener(TouchEvent::MOVE, [=](Event* ev) {
@@ -215,8 +216,8 @@ https://github.com/oxygine/oxygine-tutorial-swipeable/commit/a9c47193cf7922c6616
 
 
 
-Запускаем, делаем первый Swipe и натыкаемся на проблему: повторные swipe не происходят. Почему? Потому что наш sprite уехал за границы экрана и мы больше не можем по нему попасть мышкой.
-Как это решить? Если подумать, то нам не важно какого он размера и куда он уезжает, нас интересует только само событие Swipe на экране. Потому перевешиваем наши EventListeners со sprite на Stage:
+We run the application, perform the first Swipe and notice a problem: we can't swipe anymore. Why? Because our sprite went beyond the border of our screen and we are no longer able to touch it with the mouse/finger.
+How do we solve this? Well, we need to make the Swipe event independent of the position of our sprite. To do so, we move our EventListeners from the sprite onto the Stage:
 
 ```cpp
 getStage()->addEventListener(TouchEvent::TOUCH_DOWN, ...
@@ -226,14 +227,15 @@ getStage()->addEventListener(TouchEvent::MOVE, …
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/83af0f97b41cd86a5d9e1b8c3568ec99e2979239
 
-Стало лучше. Одновременно с этим мы решили проблему, когда “touch->localPosition” зависит от координат sprite и меняется во время его движения, что приводит к полному хаосу, если делать Swipe очень быстро. 
-Теперь же touch->localPosition привязан к системе координат Stage, которая статична в отличии от sprite.
+
+Much better. Additionally, we solved another problem that is caused by “touch->localPosition” being dependant on the coordinates of the sprite during its movement, which can lead to all kinds of crazy behaviour if the Swipe is done very quickly.
+Now, touch->localPosition is attached to the Stage which, unlike our sprite, stays in the same position.
 
 
-И вот у нас готова базовая функциональность. Дальше дело техники, создавать последовательно другие картинки по мере Swipe и двигать их.
+The basic implementation is now complete. All we have left to do is to add consecutive sprites and move them correctly when the screen is swiped.
 
 
-Дорабатываем наш блок кода, отвечающий за swipe left (swipe right не привожу, чтобы не загромождать, он принципиально ничем не отличается):
+Now we add more code to handle swiping to the left (swiping to the right is very similar in implementation, so I won't do it here for the sake of simplicity):
 
 ```cpp
 int current = 0;
@@ -272,52 +274,52 @@ void example_init()
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/f313068fe984ee4d8c801692da3dd3bbcfa80fbd
 
-Изменения:
+Changes:
 
-1. Обратите внимание на новые переменные.
-2. Объект sprite теперь хранится глобально, чтоб мы могли его переназначить.
-3. Добавили массив из списка картинок и индекс текущей. 
+1. Notice the new variables.
+2. The sprite is now stored globally so that we can change it.
+3. Added an array of image names and the current index.
 
 
-Данный код не лишен недостатков, самое очевидное - при быстрых Swipeспрайты будут создаваться преждевременно, но пока мы не будем обращать на это внимание.
+The code is not without issues, however. The most notable issue being that upon very quick swipes, sprites are created too early, but we won't pay attention to that for the meantime.
 
-У нас есть утечка!!! **sprite = nextSprite;**
-Мы забыли про старый спрайт, но он никуда не делся, он продолжает висеть в Stage, даже если его не видно, полистайте пару раз и загляните в [Tree Inspector](debug). Он отображает полную иерархию всех созданных объектов в Stage:
+
+We have a leak!!! **sprite = nextSprite;**
+We forgot about the previous sprite. Even if it hasn't gone anywhere it remains on the Stage, although we can no longer see it. Go into the [Tree Inspector](debug), and it will show the entire hierarchy of all created objects on the Stage:
 
 ![](img/ts_da.png)
 
-На экране сейчас зеленая картинка,  а первые 3 где-то висят в позиции (-960,0) за пределами видимости. 
+On the screen we can see the green image, and the first 3 are located at (-960, 0) beyond the screen.
 
 ![](img/ts_scr3.png)
 
-Избавляемся от них. Строку в swipe left:
+Let's remove them. Find the line:
 
 ```cpp
 sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
 ```
 
-Дополняем до:
+And detach the actor:
 
 ```cpp
 spTween tween = sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
 tween->setDetachActor(true);
 ```
 
-То есть по завершению анимации перемещения sprite будет автоматически detached от родителя. А так как все (почти все) объекты в oxygine унаследованы от счетчика ссылок и хранятся как smart pointers, то потерянный sprite автоматически будет deleted из памяти.
+Upon the completion of the animation, the sprite will be detached from its parent. Considering that (almost) all objects in oxygine are stored as smart pointers, the detached sprite will be automatically deleted from memory!
 
 https://github.com/oxygine/oxygine-tutorial-swipeable/commit/d488d7f53f16016e538800ed82b9f3919dde6e08
 
 
-Запускаем пример, делаем пару раз swipe left и убеждаемся что теперь в Stage только 1 спрайт, тот который мы сейчас видим:
+We run the application, perform a couple of swipes to the left and ensure that the stage only has a single sprite - the one we currently see on the screen:
 
 ![](img/ts_scr4.png)
 
+##Conclusion
 
-##Выводы
-
-На данном этапе мы добились базовой функциональности Swipe и можем свободно листать по экрану пальцем картинки. 
-Чего тут не хватает? 
-1. Надо оформить этот код как отдельный компонент, с возможностью его последующего переиспользования.
-2. Нет корректной работы при быстрых Swipe.
-3. Нет поддержки произвольных размеров.
-4. Нужна возможность рисовать элементы в окошке, отсекая все что за пределами. (пригодится ClipRectActor).
+We have implemented the basic functionality of Swipe and can now swipe across the screen to see different images.
+What are we still missing?
+1. We need to decouple this code and make it a separate component so that we can reuse it in other projects.
+2. It doesn't function properly when the screen is swiped very quickly.
+3. Currently only supports the resolution it's implemented for.
+4. The ability to have the sprites in a separate window in the application rather than the entire screen (we will need to clip the sprites that are beyond the window, ClipRectActor might be useful here).
