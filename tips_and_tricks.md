@@ -225,6 +225,22 @@ Property *StatSet::getProperty(const string &stat, error_policy ep)
 }
 ```
 
+##Actor added/removed-from Stage notification
+
+```cpp
+class MyActor: public Actor
+{
+public:
+    void onAdded2Stage() override
+    {
+        log::messageln("MyActor added to Stage");
+    }
+    void onRemovedFromStage() override
+    {
+       log::messageln("MyActor removed from Stage");
+    }
+}
+```
 
 
 
@@ -274,27 +290,7 @@ public:
 };
 ```
 
-where ('M', 'S', ‘S', 'T') - are codes you wrote, which must form a unique int32, in this case this short for “MySpriteSomeThing”.
-
-
-
-##Automatic loading/unloading of atlases during use 
-```cpp
-Sprite::setManageResAnim(bool manage):
-```
-
-If set to true, then the Sprite will control the loading/unloading of the atlas, and upon change in animation the old atlas will be unloaded and a new one loaded. This is useful for unique images which meet only a few times on the screen.
-
-
-It is also possible to implement it alongside the following:
-```cpp
-void Resources::loadXML(const string &file, LoadResourcesContext *load_context = 0, bool load_completely = true, bool use_load_counter = false, const string &prebuilt_folder = "");
-```
-the argument - **use_load_counter** is set to false by default, and any call resAnim->getAtlas()->load()/unload() will load/unload the resource. 
-However, if use_load_counter is true, then calls resAnim->getAtlas()->load()/unload() will use an internal counter which will count the amount of load()/unload() calls.
-
-
-
+where ('M', 'S', ‘S', 'T') - are codes you wrote, which must form a unique int32, in this case this short for “MySpriteSome
 
 ##A little tip
 
@@ -332,3 +328,24 @@ void example_update()
 }
 
 ```
+
+
+Thing”.
+
+
+
+##Automatic loading/unloading of atlases during use 
+```cpp
+Sprite::setManageResAnim(bool manage):
+```
+
+If set to true, then the Sprite will control the loading/unloading of the atlas, and upon change in animation the old atlas will be unloaded and a new one loaded. This is useful for unique images which meet only a few times on the screen.
+
+
+It is also possible to implement it alongside the following:
+```cpp
+void Resources::loadXML(const string &file, LoadResourcesContext *load_context = 0, bool load_completely = true, bool use_load_counter = false, const string &prebuilt_folder = "");
+```
+the argument - **use_load_counter** is set to false by default, and any call resAnim->getAtlas()->load()/unload() will load/unload the resource. 
+However, if use_load_counter is true, then calls resAnim->getAtlas()->load()/unload() will use an internal counter which will count the amount of load()/unload() calls.
+
