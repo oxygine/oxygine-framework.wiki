@@ -225,7 +225,7 @@ Property *StatSet::getProperty(const string &stat, error_policy ep)
 }
 ```
 
-##Actor added/removed-from Stage notification
+##Actor added/removed from Stage notification
 
 ```cpp
 class MyActor: public Actor
