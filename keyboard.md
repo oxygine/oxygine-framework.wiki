@@ -45,7 +45,7 @@ void onEvent(Event* ev)
 ```
 > with the help of core::EVENT_SYSTEM, you may catch all SDL events.
 
-##Key Scanning
+##Loop Based (Key Scanning)
 
 Scans the status of specific keys. This method is usually used in a cycle for smooth and accurate control of an object's movement.
 
