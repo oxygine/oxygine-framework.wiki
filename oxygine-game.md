@@ -7,7 +7,7 @@
 - [oxygine-sound](https://github.com/oxygine/oxygine-framework/wiki/sounds)
 - [oxygine-flow](https://github.com/oxygine/oxygine-framework/wiki/oxygine-flow)
 
-[oxygine-game](https://github.com/oxygine/oxygine-game) - это пример, основанный на [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5), но с уже подключенными и настроенными extensions упомянутыми выше. Все вложенные репозитории подключены с помощью github submodules.
+[**oxygine-game**](https://github.com/oxygine/oxygine-game) - это пример, основанный на [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5), но с уже подключенными и настроенными extensions упомянутыми выше. Все вложенные репозитории подключены с помощью github submodules.
 Вы можете взять его за основу вашей игры полностью склонировав репозиторий, вам потребуется только удалить/исправить c++ код взятый из примера.
 Также, *oxygine-game* можно использовать как помощник в подключении этих расширений для разных платформ, исследуя [commits history](https://github.com/oxygine/oxygine-game/commits/master).
 
