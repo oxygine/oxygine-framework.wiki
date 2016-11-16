@@ -336,13 +336,13 @@ spBaseClass base = ...;
 spSubClass sub = ...;
 ```
 
-###spSubClass to a spBaseClass?
+1. spSubClass to a spBaseClass?
 
 ```
 base = sub;
 ```
 
-###spBaseclass to spSubClass?
+2. spBaseclass to spSubClass?
 
 ```
 //common C++
