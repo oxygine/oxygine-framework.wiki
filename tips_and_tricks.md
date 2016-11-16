@@ -73,7 +73,7 @@ Your own classes’ creation and deletion can also be tracked in this way.
 
 ##UserData and Objects
 
-Sometimes it is necessary to attach some arbitrary data to an object, for example to Actor. For this the class **ObjectBase**, from which Actor inherits, has a field “userData” and methods used to perform operations on it.
+Sometimes it is necessary to attach some arbitrary data to an object, for example to Actor. For this the class **ObjectBase**, from which Actor inherits, has a field "userData" and methods used to perform operations on it.
 ```cpp
 void ObjectBase::setUserData(void *data);
 void *ObjectBase::getUserData();
@@ -116,7 +116,7 @@ void SomeClass::actorClicked(Event *event)
 
 The same method can be used to attach the string to the Object:
 ```cpp
-actor->setName(“name”);
+actor->setName("name");
 string name = actor->getName();	
 ```
 
@@ -137,7 +137,7 @@ Suppose you have a few images, all of which are moving from left to right on the
 ```
 After that is done, you can extract this custom data in **pugi::xml_node** in which these attributes are saved from the xml.
 ```cpp
-string name = “anim1”;//or anim2 or anim3
+string name = "anim1";//or anim2 or anim3
 ResAnim *rs = resources.getResAnim(name);
  
 spSprite sprite = new Sprite;
