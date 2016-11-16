@@ -336,23 +336,23 @@ spBaseClass base = ...;
 spSubClass sub = ...;
 ```
 
-1. spSubClass to a spBaseClass?
+###spSubClass to spBaseClass?
 
 ```
-base = sub;
+    base = sub;
 ```
 
-2. spBaseclass to spSubClass?
+###spBaseclass to spSubClass?
 
 ```
-//common C++
-sub = static_cast<Base*>(base.get());
-//safe oxygine cast
-sub = safeCast<Base*>(base.get());
-//safe oxygine cast for SP object
-sub = safeSpCast<Base>(base);
-//C cast
-sub = (Base*)base.get();
+    //common C++
+    sub = static_cast<Base*>(base.get());
+    //safe oxygine cast
+    sub = safeCast<Base*>(base.get());
+    //safe oxygine cast for SP object
+    sub = safeSpCast<Base>(base);
+    //C cast
+    sub = (Base*)base.get();
 ```
 It is recommended to use safeSpCast/safeCast. Because it makes additional *dynamic_cast* checks in debug mode.
 
