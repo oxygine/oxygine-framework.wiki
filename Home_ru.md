@@ -8,7 +8,8 @@
 4. [Клавиатура](keyboard_ru)
 5. [Твининг](tweens_ru)
 6. [Ресурсы](resources2_ru)
-6. [Приемы и трюки](https://docs.google.com/document/d/1Bv_78pgYAe1LldgAaSwGD46KeX0LGpIfayDvCZD96jc)
+7. [Приемы и трюки](https://docs.google.com/document/d/1Bv_78pgYAe1LldgAaSwGD46KeX0LGpIfayDvCZD96jc)
+8. [oxygine-game](oxygine-game_ru)
 
 ##Урок
 1. [Разрабатываем свой swipeable компонент](tutorial-swipeable_ru)
