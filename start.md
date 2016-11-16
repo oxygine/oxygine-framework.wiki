@@ -7,6 +7,8 @@ First thing you need to do is download Oxygine. This can be done like so:
 
 3. The Linux way [here.](Linux-HelloWorld)
 
+4. Clone [oxygine-game](oxygine-game)
+
 ###Examples
 Go to **oxygine-framework/examples** folder and open any of the examples.
 There are examples:
