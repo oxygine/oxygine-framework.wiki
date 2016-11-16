@@ -342,7 +342,7 @@ spSubClass sub = ...;
     base = sub;
 ```
 
-###spBaseclass to spSubClass?
+###spBaseClass to spSubClass?
 
 ```
     //common C++
