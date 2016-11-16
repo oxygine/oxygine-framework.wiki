@@ -346,10 +346,10 @@ base = sub;
 
 ```
 //common C++
-sub = static_cast<Base*>base.get();
+sub = static_cast<Base*>(base.get());
 //safe oxygine cast
 sub = safeCast<Base*>(base.get());
-//safe oxygine cast for SP
+//safe oxygine cast for SP object
 sub = safeSpCast<Base>(base);
 //C cast
 sub = (Base*)base.get();
