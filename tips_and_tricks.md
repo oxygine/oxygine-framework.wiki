@@ -263,6 +263,7 @@ If it is necessary to generate a unique ID for a custom event, then defining it 
 #define eventID(a,b,c,d) ( ((unsigned int)a) | (((unsigned int)b)<< 8) | (((unsigned int)c)<<16) | (((unsigned int)d)<<24))
 ```
 
+
 ```cpp
 class MySprite: public Sprite
 {
@@ -270,6 +271,8 @@ public:
   enum
   {
     event_SOMETHING = eventID('M', 'S', 'S', 'T'),
+    //if you have C++11 support then use:
+    //event_SOMETHING = EventID('MSST'),
   };
 
   void init()
@@ -290,7 +293,7 @@ public:
 };
 ```
 
-where ('M', 'S', ‘S', 'T') - are codes you wrote, which must form a unique int32, in this case this short for “MySpriteSome
+where ('M', 'S', ‘S', 'T') - are codes you wrote, which must form a unique int32, in this case this short for “**M**y**S**prite**S**ome**T**hing"
 
 ##A little tip
 
