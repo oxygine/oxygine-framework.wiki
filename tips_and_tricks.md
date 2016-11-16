@@ -330,8 +330,31 @@ void example_update()
 ```
 
 
-Thing”.
+##How would I convert 
+```
+spBaseClass base = ...;
+spSubClass sub = ...;
+```
 
+###spSubClass to a spBaseClass?
+
+```
+base = sub;
+```
+
+###spBaseclass to spSubClass?
+
+```
+//common C++
+sub = static_cast<Base*>base.get();
+//safe oxygine cast
+sub = safeCast<Base*>(base.get());
+//safe oxygine cast for SP
+sub = safeSpCast<Base>(base);
+//C cast
+sub = (Base*)base.get();
+```
+It is recommended to use safeSpCast/safeCast. Because it makes additional *dynamic_cast* checks in debug mode.
 
 
 ##Automatic loading/unloading of atlases during use 
