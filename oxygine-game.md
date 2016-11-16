@@ -1,25 +1,23 @@
 #oxygine-game
-**oxygine-framework** - это только основной строительный элемент вокруг которого будет собрано ваше приложение. 
-Но помимо него вам, например, может потребоваться проигрывать звуки и музыку, загружать и рисовать freetype шрифты,  реализовать систему диалогов.
-Всего этого нет в oxygine-framework. Можно использовать сторонние решения или самостоятельно настроить и подключить существующие:
+**oxygine-framework** is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
 
 - [oxygine-freetype](https://github.com/oxygine/oxygine-framework/wiki/freetype)
 - [oxygine-sound](https://github.com/oxygine/oxygine-framework/wiki/sounds)
 - [oxygine-flow](https://github.com/oxygine/oxygine-framework/wiki/oxygine-flow)
 
-[**oxygine-game**](https://github.com/oxygine/oxygine-game) - это пример, основанный на [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5), но с уже подключенными и настроенными extensions упомянутыми выше для разных платформ **(iOS/Android/VisualStudio/CMake/Emscripten)**. Все вложенные репозитории подключены с помощью github submodules. 
+[**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5] (https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
 
-> убедитесь, что submodules обновлены до последней master версии из github
+> make sure that submodules are updated to their latest master version from github
 
-Вы можете взять его за основу вашей игры полностью склонировав репозиторий, вам потребуется только удалить/исправить c++ код взятый из примера. 
-Также, *oxygine-game* можно использовать как помощник в подключении этих расширений для разных платформ, исследуя [commits history](https://github.com/oxygine/oxygine-game/commits/master).
+You may take the code to start your own game by copying the repositories, all you have to do is delete/adjust C++ code in the example.
+Also, *oxygine-game* can be used to assist you in setting up these expansions for different platforms exploring [commits history](https://github.com/oxygine/oxygine-game/commits/master).
 
-Например:
+For example:
 
-- как подключить oxygine-sound для android: https://github.com/oxygine/oxygine-game/commit/f6337bf756f0b9aad1436d5a7c5a1683d6291589
-- как изменялся существующий код примера с добавлением oxygine-flow: https://github.com/oxygine/oxygine-game/commit/54cf01e5fff53a11cad13438dec435ede6d246c8
-- как реализовать delagate для ios, который отсутствует в основных примерах oxygine: https://github.com/oxygine/oxygine-game/commit/ea1fd740b7d1c928832aca9617566a19e7098f9e
-- имеет рекомендованную структуру папок для проектов на основе oxygine
-- и прочее
+- how to connect oxygine-sound for android: https://github.com/oxygine/oxygine-game/commit/f6337bf756f0b9aad1436d5a7c5a1683d6291589
+- how example code changed upon addition of oxygine-flow: https://github.com/oxygine/oxygine-game/commit/54cf01e5fff53a11cad13438dec435ede6d246c8
+- how to create a delegate for iOS that is missing from the main oxygine examples: https://github.com/oxygine/oxygine-game/commit/ea1fd740b7d1c928832aca9617566a19e7098f9e
+- follows the suggested folder structure for oxygine projects
+- et cetera
 
-Использование oxygine-game как starting point может с экономить вам прилично времени.
+Using oxygine-game as the starting point can save you a decent amount of time.
