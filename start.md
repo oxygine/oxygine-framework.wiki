@@ -9,12 +9,14 @@ First thing you need to do is download Oxygine. This can be done like so:
 
 ##oxygine-game
 Other way is start with [oxygine-game](oxygine-game).
-oxygine-framework is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
+**oxygine-framework** is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
 
-oxygine-freetype
-oxygine-sound
-oxygine-flow
-oxygine-game is an example based on oxygine-framework/example/game5 with all extensions listed above set up for different platforms (iOS/Android/VisualStudio/CMake/Emscripten). All included repositories are set up using github submodules.
+- [oxygine-freetype](https://github.com/oxygine/oxygine-framework/wiki/freetype)
+- [oxygine-sound](https://github.com/oxygine/oxygine-framework/wiki/sounds)
+- [oxygine-flow](https://github.com/oxygine/oxygine-framework/wiki/oxygine-flow)
+
+[**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5] (https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
+
 
 ###Examples
 Go to **oxygine-framework/examples** folder and open any of the examples.
