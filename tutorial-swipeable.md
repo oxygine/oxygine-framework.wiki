@@ -303,7 +303,7 @@ And detach the actor:
 
 ```cpp
 spTween tween = sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
-tween->setDetachActor(true);
+tween->detachWhenDone();
 ```
 
 Upon the completion of the animation, the sprite will be detached from its parent. Considering that (almost) all objects in oxygine are stored as smart pointers, the detached sprite will be automatically deleted from memory!
