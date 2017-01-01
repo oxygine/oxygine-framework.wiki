@@ -300,7 +300,7 @@ sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
 
 ```cpp
 spTween tween = sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
-tween->setDetachActor(true);
+tween->detachWhenDone();
 ```
 
 То есть по завершению анимации перемещения sprite будет автоматически detached от родителя. А так как все (почти все) объекты в oxygine унаследованы от счетчика ссылок и хранятся как smart pointers, то потерянный sprite автоматически будет deleted из памяти.

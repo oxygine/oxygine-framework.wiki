@@ -320,7 +320,7 @@ void drawLine(spActor root, const Vector2 &a, const Vector2 &b, const Color &col
 	float angle = atan2(dir.y, dir.x);
 	sp->setRotation(angle);
 	sp->setColor(color);
-	sp->addTween(TweenDummy(), 1)->setDetachActor(true);
+	sp->addTween(TweenDummy(), 1)->detachWhenDone();
 }
 
 

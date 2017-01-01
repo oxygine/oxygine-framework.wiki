@@ -60,7 +60,7 @@ tween->addEventListener(TweenEvent::DONE, [](Event*){
 
 If you want to delete (detach child from parent) an actor upon the completion of an animation you can use the method **Tween::setDetachActor**:
 ```cpp
-	tween->setDetachActor(true);
+	tween->detachWhenDone();
 ```
 
 ##Deletion
@@ -106,7 +106,7 @@ spTween tween = sprite->addTween(TweenDummy(), duration);
 ```
 This will allow you to delete the Actor after a specified delay (in milliseconds):
 ```cpp
-tween->setDetachActor(true);
+tween->detachWhenDone();
 ```
 You can also call the callback upon the animation finishes:
 ```cpp

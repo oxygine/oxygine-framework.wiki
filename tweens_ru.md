@@ -49,7 +49,7 @@ Actor has method **addTween**:
 
 Если необходимо удалить (отсоеденить от родителя) актера по окончанию анимации можно воспользоваться методом Tween::setDetachActor
 
-	tween->setDetachActor(true);
+	tween->detachWhenDone();
 
 ## Удаление
 
@@ -94,7 +94,7 @@ Actor has method **addTween**:
 
 Но зато таким образом можно, например, удалить актера через duration миллисекунд:
 
-	tween->setDetachActor(true);
+	tween->detachWhenDone();
 
 Или вызвать произвольный callback по завершению:
 
