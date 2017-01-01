@@ -11,7 +11,7 @@ spSprite sprite = new ColorRectSprite;
 sprite->setPosition(300, 300);
 sprite->setSize(100, 100);
 sprite->attachTo(getStage()); 
-sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->setDetachActor(true);
+sprite->addTween(Sprite::TweenRotation(2*PI), 2000, 5)->detachWhenDone();
 ```
 
 You could create second *"child"* sprite attached to already created and they would be rotating both:
