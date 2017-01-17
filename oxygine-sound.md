@@ -22,6 +22,18 @@ SoundPlayer::initialize();
 ```
 *SoundPlayer::initialize* registers new type of resource "sound".
 
+Handle lost focus:
+```cpp
+getStage()->addEventListener(Stage::ACTIVATE, [](Event*)
+{
+    SoundSystem::get()->resume();
+});
+
+getStage()->addEventListener(Stage::DEACTIVATE, [](Event*)
+{
+    SoundSystem::get()->pause();
+});
+```
 
 Add your ogg tracks to resources file, lets call it "sounds.xml":
 
