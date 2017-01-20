@@ -12,8 +12,9 @@ Next create the workspace
 `cd ~/oxygine`
 
 
-### Clone Oxygine
-`git clone git@github.com:oxygine/oxygine-framework.git`
+### Clone Oxygine and SDL
+`git clone https://github.com/oxygine/oxygine-framework.git`
+
 
 ### Build and run
 `cd ~/oxygine/oxygine-framework/examples/HelloWorld/proj.cmake`
