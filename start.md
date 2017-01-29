@@ -43,12 +43,12 @@ Each example has configuration folders for different platforms/OS:
 
 
 ##Next Steps
-Oxygine has some tools written in Python and you need to install them for advanced usage.
+Oxygine has some tools written in Python and you need to install them for advanced usage and building atlasses.
 
 * [Download](https://www.python.org/downloads/) and install Python version 2.7.* or 3.*
 * [Download](http://www.pythonware.com/products/pil/) and install PIL (Pillow) for Python
 
-[see details](https://github.com/oxygine/oxygine-framework/blob/master/readme/readme.txt)
+[see details](https://github.com/oxygine/oxygine-framework/blob/master/tools/readme.txt)
 
 ##Generate project 
 
