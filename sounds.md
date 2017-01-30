@@ -17,7 +17,7 @@ Initialize sound system with 16 channels:
 SoundSystem::create()->init(16);
 SoundPlayer::initialize();
 ```
-*SoundPlayer::initialize* registers new type of resource "sound".
+> *SoundPlayer::initialize* registers new type of resource "sound". It should be called before loading sounds.
 
 
 Add your ogg tracks to resources file, lets call it "sounds.xml":
