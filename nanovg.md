@@ -6,6 +6,7 @@
 #include "nanovg/nanovg.h"
 
 #define NANOVG_GLES2_IMPLEMENTATION
+//!!! or  #define NANOVG_GL2_IMPLEMENTATION  if you building for PC!!!
 
 #define glLinkProgram oxglLinkProgram
 #define glActiveTexture oxglActiveTexture
