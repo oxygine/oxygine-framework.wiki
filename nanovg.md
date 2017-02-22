@@ -56,7 +56,7 @@
 
 ```cpp
 NVGcontext* vg = 0;
-vg = nvgCreateGLES2(NVG_ANTIALIAS | NVG_STENCIL_STROKES | NVG_DEBUG);
+vg = nvgCreateGLES2(NVG_ANTIALIAS | NVG_STENCIL_STROKES | NVG_DEBUG); // or nvgCreateGL2
 ```
 
 ##3. Create your own Sprite and overload the rendering method:
