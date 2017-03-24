@@ -1,7 +1,4 @@
-#Oxygine Wiki
-Work in progress...
-
-##Documentation
+## Oxygine Documentation
 1. [How To Start](start)
 2. [Actors and SceneGraph](actors)
 3. [Animations (Tweening)](tweens)
@@ -21,12 +18,12 @@ Work in progress...
 
 
 
-##Tutorials
+## Tutorials
 1. [Let's create a Swipeable component](tutorial-swipeable)
 
 [Videos Tutorials](videos)
 
-##Extensions:
+## Extensions:
 1. [oxygine-sound library - playing Ogg sounds](sounds)
 2. [oxygine-flow library - dialogs/scenes/transitions system](oxygine-flow)
 3. [oxygine-movie library - theora video player with alpha channel support](oxygine-movie)
@@ -38,10 +35,10 @@ Work in progress...
 
 
 
-##Advanced usage
+## Advanced usage
 1. [GLES via Direct3D](gl_via_d3d)
 2. [Dealing with high CPU usage on OS X when the app is idle](osx_idle_app_high_cpu)
 3. [Android native editing and debugging in Eclipse](android_eclipse)
 4. [NanoVG+Oxygine](nanovg)
 
-###[Документация на русском языке](Home_ru)
+### [Документация на русском языке](Home_ru)
