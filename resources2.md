@@ -1,4 +1,4 @@
-#Resources
+# Resources
 
 All resources which you are planning to use in your application should be predefined in a special xml file.
 
@@ -20,7 +20,7 @@ Example: [resources.xml](https://github.com/oxygine/oxygine-framework/blob/maste
 ```
 In this file, there are 3 resources that could be accessed by id: *anim, button and main*.
 
-##Resource loading
+## Resource loading
 
 Example of loading resources.xml and creation of a sprite with an image "button":
 ```cpp
@@ -43,7 +43,7 @@ game.loadXML("monsters.xml");
 game.loadXML("icons.xml");
 ```
 
-##Resource ID
+## Resource ID
 
 * Usually, the ID represents the name of the file and its extension without the folder path
 * ID is not case sensitive
@@ -54,7 +54,7 @@ game.loadXML("icons.xml");
 ```
 > ID can be set for any type of resource, not only < image >.
 
-##Resource location
+## Resource location
 
 You may specify the path to a resource in different ways:
 
@@ -80,7 +80,7 @@ You may specify the path to a resource in different ways:
 <image file="button.png"/>
 ```
 
-##< Image >
+## < Image >
 
 The main type of resources with which you will be working in Oxygine are images. Images are described with the **< image >** tag. An image cannot exist independently, because you must enclose it in **< atlas >**:
 ```xml
@@ -92,7 +92,7 @@ The main type of resources with which you will be working in Oxygine are images.
 
 >A texture atlas provides a way to improve the performance of your apps by combining all of the app’s image assets into one or more large images. This provides you with a way to improve the performance of your app by drawing multiple images with a single draw call.
 
-###Cols and Rows attributes
+### Cols and Rows attributes
 
 For animated images or images with multiple states, multiple image frames may be created in the same image file.
 
@@ -125,13 +125,13 @@ int column = state;
 spSprite locSprite = new Sprite;
 locSprite->setResAnim(resources.getResAnim("flags"), column);
 ```
-###Trim attribute
+### Trim attribute
 Default value is true. Set it to false if you don't want to trim image by transparency.
 ```xml
 <image file="image.png" trim="false or true" /> 
 ```
 
-###Box9Sprite attributes
+### Box9Sprite attributes
 
 Stretchable (aka nine-patch) images used in *Box9Sprite* class can have additional attributes:
 
@@ -144,7 +144,7 @@ Stretchable (aka nine-patch) images used in *Box9Sprite* class can have addition
 ```xml
 <image .... guideX1 = "10" guideX2 = "20" horizontal = "2" />
 ```
-##< Atlas >
+## < Atlas >
 
 All images must be encapsulated in < atlas >. You may have multiple < atlas > blocks in a single xml file.
 
@@ -163,20 +163,20 @@ Supported formats:
 * **5551**, 16-bit format with one alpha channel where R=5, G=5, B=5, A=1 bits
 * **4444**, 16-bit format with 4 bits per channel where R=4, G=4, B=4, A=4 bits
 
-###linearFilter
+### linearFilter
 Boolean option. Default value is true.
 Disables or Enables Bilinear filtering mode atlas texture.
 ```xml
 <atlas linearFilter="true|false">
 ```
 
-###clamp2edge
+### clamp2edge
 Boolean option. Default value is true.
 Disables or Enables Clamp to Edge filtering mode for atlas texture.
 ```xml
 <atlas clamp2edge="true|false">
 ```
-##User data attributes
+## User data attributes
 
 Resource may have arbitrary attributes. These attributes may have any name (with the exception of the ones included with Oxygine).
 
@@ -193,11 +193,11 @@ int offset = rs->getAttribute("offset-x").as_int(0);
 > You could set user data to any type of resource (not only image).
 
 
-##< Font >
+## < Font >
 
 More [tutorial](fonts)
 
-##< Starling > (Sparrow) atlas format
+## < Starling > (Sparrow) atlas format
 
 Oxygine supports atlas format exported for Starling/Sparrow framework. 
 
