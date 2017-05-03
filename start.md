@@ -1,4 +1,5 @@
-#How To Start
+# How To Start
+
 First thing you need to do is download Oxygine. This can be done like so:
 
 1. [Clone](https://github.com/oxygine/) from GitHub the required repositories. You need at least [oxygine-framework](https://github.com/oxygine/oxygine-framework) and [SDL2](https://github.com/oxygine/SDL2). Preferred for MacOSX/Linux users and everyone else. Then, follow the instructions in the folder oxygine-framework/readme.
@@ -7,7 +8,8 @@ First thing you need to do is download Oxygine. This can be done like so:
 
 3. The Linux way [here.](Linux-HelloWorld)
 
-##oxygine-game
+## oxygine-game
+
 Other way is start with [oxygine-game](oxygine-game).
 **oxygine-framework** is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
 
@@ -18,7 +20,8 @@ Other way is start with [oxygine-game](oxygine-game).
 [**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5] (https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
 
 
-###Examples
+### Examples
+
 Go to **oxygine-framework/examples** folder and open any of the examples.
 There are examples:
 
@@ -42,7 +45,8 @@ Each example has configuration folders for different platforms/OS:
 > If you encounter any issues or need to build for android, cmake, mingw, emscripten check **oxygine-framework/readme** folder and follow instructions
 
 
-##Next Steps
+## Next Steps
+
 Oxygine has some tools written in Python and you need to install them for advanced usage and building atlasses.
 
 * [Download](https://www.python.org/downloads/) and install Python version 2.7.* or 3.*
@@ -50,7 +54,7 @@ Oxygine has some tools written in Python and you need to install them for advanc
 
 [see details](https://github.com/oxygine/oxygine-framework/blob/master/tools/readme.txt)
 
-##Generate project 
+## Generate project 
 
 You can generate your own project outside of oxygine-framework folder by using the **gen_template.py** tool. It is located in
   
