@@ -16,7 +16,7 @@ ResFontFT::initLibrary();
 <ftfont file="verdana.ttf" />
 ```
 
-#4. use
+# 4. use
 ```cpp
 ResFont *font = resources.getResFont("verdana");
 
