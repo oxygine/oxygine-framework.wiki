@@ -1,17 +1,17 @@
-##FreeType
+## FreeType
 repository https://github.com/oxygine/oxygine-freetype
 
-#1. include header
+# 1. include header
 ```cpp
 #include "ResFontFT.h"
 ```
 
-#2. initialize
+# 2. initialize
 ```cpp
 ResFontFT::initLibrary();
 ```
 
-#3. declare your font in resources.xml
+# 3. declare your font in resources.xml
 ```xml
 <ftfont file="verdana.ttf" />
 ```
@@ -27,7 +27,7 @@ text->setFontSize(30);
 text->setText("Hello World!");
 ```
 
-#5. release
+# 5. release
 ```cpp
 ResFontFT::freeLibrary();
 ```
