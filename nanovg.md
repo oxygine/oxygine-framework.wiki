@@ -1,5 +1,5 @@
-##0. Download NanoVG and copy its source files to your project directory
-##1. Include NanoVG:
+## 0. Download NanoVG and copy its source files to your project directory
+## 1. Include NanoVG:
 ```cpp
 #include "core/gl/oxgl.h"
 
@@ -46,20 +46,22 @@
 #define glFramebufferTexture2D oxglFramebufferTexture2D
 #define glFramebufferRenderbuffer oxglFramebufferRenderbuffer
 #define glGenerateMipmap oxglGenerateMipmap
+#define glBlendFuncSeparate oxglBlendFuncSeparate
 
 
 #include "nanovg/nanovg_gl.h"
 #include "nanovg/nanovg_gl_utils.h"
+#include "Material.h"
 ```
 
-##2. Initialize NanoVG context:
+## 2. Initialize NanoVG context:
 
 ```cpp
 NVGcontext* vg = 0;
 vg = nvgCreateGLES2(NVG_ANTIALIAS | NVG_STENCIL_STROKES | NVG_DEBUG); // or nvgCreateGL2
 ```
 
-##3. Create your own Sprite and overload the rendering method:
+## 3. Create your own Sprite and overload the rendering method:
 
 ```cpp
 class NVGSprite : public Sprite
