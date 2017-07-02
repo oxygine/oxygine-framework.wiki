@@ -1,10 +1,10 @@
-#Atlasses
+# Atlasses
 
 If you wish to use a third-party tool for packing images into atlasses, for example TexturePacker, then you may use the Oxygine-supported Starling/Sparrow format. See [Resources article](resources) #Starling
 
 However, if you wish to experience everything Oxygine has to offer, then you should use the utility oxyresbuild. Look below for details.
 
-##Building Atlasses with Oxygine
+## Building Atlasses with Oxygine
 All decals in the xml resource files in the <atlas> group automatically turn into atlases upon loading the xml files.
 ```xml	
 	<atlas>
@@ -39,7 +39,7 @@ its result is located in the following folder:
 
 Also, in Game/Part5 the folder with the source images is outside of the data folder, as it is not needed in the final compiled version of the application.
 
-##HD Assets
+## HD Assets
 
 Source artwork is usually saved in high resolution to support HD displays.
  
@@ -112,7 +112,7 @@ This way atlas receives the images of the following sizes:
 	w = 2048 * 0.5 * 1.25 = 1280
 	h = 1536 * 0.5 * 1.25 = 960
 
-##Compressed Textures
+## Compressed Textures
 Oxyresbuild supports compression to ETC1 and PVRTC. Add option **--compression** to command line:
 
 	python path/to/oxyresbuild.py -x resources.xml --src_data data --dest_data data --compression etc1
