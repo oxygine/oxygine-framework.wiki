@@ -1,4 +1,4 @@
-#Keyboard
+# Keyboard
 
 Oxygine does not have its own API for working with keys. If you need access to the keyboard, then you must use functions from SDL2 or Marmalade.
  
@@ -8,7 +8,7 @@ There exist multiple ways of dealing with keystrokes in SDL:
 * Loob-based
 
 
-##Event-based 
+## Event-based 
 
 When the user presses any key, then the event SDL_KEYDOWN and SDL_KEYUP is fired.
 
@@ -45,7 +45,7 @@ void onEvent(Event* ev)
 ```
 > with the help of core::EVENT_SYSTEM, you may catch all SDL events.
 
-##Loop Based (Key Scanning)
+## Loop Based (Key Scanning)
 
 Scans the status of specific keys. This method is usually used in a cycle for smooth and accurate control of an object's movement.
 
@@ -79,7 +79,7 @@ void MySprite::doUpdate(const UpdateState &us)
 ```
   
 
-##oxygine::key api
+## oxygine::key api
 
 These functions tell you whether a key was pressed or not (scans every frame):
 ```cpp
