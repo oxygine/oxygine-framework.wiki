@@ -1,11 +1,11 @@
-#Tweens
+# Tweens
 
 > [Inbetweening or tweening](https://en.wikipedia.org/wiki/Inbetweening) is the process of generating intermediate frames between two images to give the appearance that the first image evolves smoothly into the second image. Inbetweens are the drawings between the key frames which help to create the illusion of motion. Inbetweening is a key process in all types of animation, including computer animation." 
 
 Oxygine provides a simple but powerful tweening interface based on template classes. It supports tweening of numeric properties, and allows you to chain tweens and actions together to create complex sequences.
 
 
-##Creation and addition
+## Creation and addition
 
 Actor has method **addTween**:
 ```cpp
@@ -63,7 +63,7 @@ If you want to delete (detach child from parent) an actor upon the completion of
 	tween->detachWhenDone();
 ```
 
-##Deletion
+## Deletion
 For deletion of already added actor tweens you may use the following method:
 ```cpp
 void Actor::removeTween(spTween);
@@ -83,7 +83,7 @@ void Actor::removeTweens(bool callComplete = false);
 
 
 
-##Sprite Animations
+## Sprite Animations
 
 Example of creation of frame-by-frame sprite animations:
 ```cpp
@@ -98,7 +98,7 @@ where 'run' is an animation declared in the xml file with resources:
 
 In the given case the animation 'run' is made up of 7 frames.
 
-##Dummy Tween
+## Dummy Tween
 
 Sometimes a 'dummy' Tween needs to be added to an Actor (the tween does nothing):
 ```cpp
@@ -114,7 +114,7 @@ tween->setDoneCallback(...);
 ```
 
 
-##TweenQueue
+## TweenQueue
 
 **TweenQueue** inherits from Tween class. TweenQueue is used for the playback of animations in order (like a queue).
 
@@ -137,7 +137,7 @@ sprite->addTween(TweenQueue::create(
 ```
 >TweenQueue::create supports up to 7 arguments
 
-##Creation of custom Tweens
+## Creation of custom Tweens
 
 Oxygine allows easy creation and addition of custom Tweens. Let us examine a pair of ready-made Tweens:
 ```cpp
@@ -166,7 +166,7 @@ mysprite->addTween(MyValueTween(123), 1000);
 >Any Tweens can be created without the Property class. You can check TweenAnim for more details.
 
 
-##Creation of custom Tweens II
+## Creation of custom Tweens II
 
 There exists a more advanced method of creating custom Tweens. Unlike the other method, it does not use the template class **Property**, but rather allows the creation of your own Tweens.
 
