@@ -1,6 +1,6 @@
-#Let's create a Swipeable component
+# Let's create a Swipeable component
 
-##Beginning
+## Beginning
 The function of this component is simple: move a mouse or finger over the screen from left to right or vice-versa to flip through different screens.
 
 ![](img/ts_swipe.gif)
@@ -315,7 +315,7 @@ We run the application, perform a couple of swipes to the left and ensure that t
 
 ![](img/ts_scr4.png)
 
-##Conclusion
+## Conclusion
 
 We have implemented the basic functionality of Swipe and can now swipe across the screen to see different images.
 What are we still missing?
