@@ -29,7 +29,7 @@
 3. [oxygine-movie library - theora video player with alpha channel support](oxygine-movie)
 4. [oxygine-magicparticles library](magicparticles)
 5. [oxygine-freetype library](freetype)
-6. [oxygine-billing library - In App Purchases (billing)
+6. [oxygine-billing library - In App Purchases](billing)
 7. [oxygine-dragobones library](dragonbones)
 8. [oxygine-spine library](oxygine-spine)
 
