@@ -1,4 +1,4 @@
-#Oxygine-Flow
+# Oxygine-Flow
 
 repository: https://github.com/oxygine/oxygine-flow
 
@@ -47,7 +47,7 @@ First off we will add all of the required functions and includes in **example.cp
 ```
 
 
-##Scene
+## Scene
 The main class with which you will be working with is **Scene**.
 It is required of you to inherit from that class and attach all interface elements to actor **Scene::_holder**.
 
@@ -168,7 +168,7 @@ Now MyDialog will appear smoothly from the top of the screen, slightly shading M
 
 ![](img/flow2.png)
 
-##Special Events
+## Special Events
 
 Let's learn how to use some key Events which class Scene can call.
 For example, before MyDialog shows up we can make it a random color. Add the following to MyDialog's constructor:
@@ -220,7 +220,7 @@ Events for entering/exiting a scene:
 - **EVENT_LEAVING**
 
 
-##Important
+## Important
 - All open scenes are located on *Stack*, which work based on the principle *Last In First Out*, and the opened Scene always waits until its on the top of the stack. The list of opened scenes can be seen in the DebugActor ![](img/flow3.png)
 - If a scene is already open (ie. it is seen in the *stack of open scenes*), it cannot be shown another time before it is closed (removed from the Stack), even if it is not currently visible.
 - If you need to remove a scene that is open but invisible, use *Scene::remove*.
@@ -230,7 +230,7 @@ Events for entering/exiting a scene:
 
 
 
-##Transitions
+## Transitions
 
 Oxygine-flow comes with a small selection of different animations for transitions between dialogs and scenes:
 

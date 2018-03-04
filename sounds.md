@@ -1,10 +1,10 @@
-#Sounds
+# Sounds
 
 [**oxygine-sound**](https://github.com/oxygine/oxygine-sound) is extension for oxygine-framework. It is based on OpenAL library and could be used for playing **ogg** files.
 It supports streaming for long sound tracks and using separate thread for decoding and reading ogg files.
 > mp3 and wav file formats are not supported
  
-##Usage
+## Usage
 
 Include headers:
 ```cpp
@@ -114,7 +114,7 @@ SoundPlayer::free();
 SoundSystem::free();
 ```
 
-##If you don' want to declare sounds in the resources xml file
+## If you don' want to declare sounds in the resources xml file
 ```cpp
 ResSound *clickRes = ResSound::create("sounds/button_click.ogg", false);
 ...

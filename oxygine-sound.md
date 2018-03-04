@@ -1,10 +1,10 @@
-#Sounds
+# Sounds
 
 [**oxygine-sound**](https://github.com/oxygine/oxygine-sound) is extension for oxygine-framework. It is based on OpenAL library and could be used for playing ogg files.
 
 It supports streaming for long sound tracks and using separate thread for decoding and reading ogg files.
  
-##Usage
+## Usage
 
 Include headers:
 ```cpp

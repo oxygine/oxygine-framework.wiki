@@ -1,4 +1,4 @@
-#Movie
+# Movie
 
 [**oxygine-movie**](https://github.com/oxygine/oxygine-movie) это расширение для oxygine, позволяющее проигрывать видео  с поддержкой альфаканала. Используется кодек [Theora](http://www.theora.org/).
 
@@ -13,7 +13,7 @@
 
 [Готовый пример](http://www.youtube.com/watch?v=d-Wf0krGoRU) есть в папке: oxygine-movie\examples\Movie\
 
-##Usage
+## Usage
 
 Include headers:
 

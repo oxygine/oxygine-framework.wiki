@@ -1,4 +1,4 @@
-#Movie
+# Movie
 
 [**oxygine-movie**](https://github.com/oxygine/oxygine-movie) this is an extension for Oxygine which allows video playback with alpha channel support. This extension uses the codec [Theora](http://www.theora.org/).
 
@@ -14,7 +14,7 @@ The main class for this extension is **MovieSprite**, which inherits from **Spri
 
 [A working example](http://www.youtube.com/watch?v=d-Wf0krGoRU) is located in this folder: oxygine-movie\examples\Movie\
 
-##Usage
+## Usage
 
 Include headers:
 

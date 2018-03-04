@@ -1,4 +1,4 @@
-#Spine
+# Spine
 
 [Spine](esotericsoftware.com) is an animation tool that focuses specifically on 2D animation for games. Spine aims to have an efficient, streamlined workflow, both for creating animations and for making use of those animations in games.
 

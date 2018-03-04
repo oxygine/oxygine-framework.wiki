@@ -1,11 +1,11 @@
-#Tweens
+# Tweens
 
 > [Inbetweening or tweening](https://en.wikipedia.org/wiki/Inbetweening) is the process of generating intermediate frames between two images to give the appearance that the first image evolves smoothly into the second image. Inbetweens are the drawings between the key frames which help to create the illusion of motion. Inbetweening is a key process in all types of animation, including computer animation." 
 
 Oxygine provides a simple but powerful tweening interface based on template classes. It supports tweening of numeric properties, and allows you to chain tweens and actions together to create complex sequences.
 
 
-##Создание и добавление
+## Создание и добавление
 
 Actor has method **addTween**:
 
@@ -102,7 +102,7 @@ Actor has method **addTween**:
 
 
 
-##TweenQueue
+## TweenQueue
 
 TweenQueue это наследник от класса Tween. TweenQueue используется для проигрывания анимаций последовательно.  
 
@@ -126,7 +126,7 @@ TweenQueue это наследник от класса Tween. TweenQueue исп�
 > TweenQueue::create поддерживает до 5ти аргументов
 	
 
-##Creating custom tweens
+## Creating custom tweens
 
 В Oxygine можно легко создавать и добавлять свои собственные Tween. Рассмотрим парочку уже существующих:
 
@@ -156,7 +156,7 @@ TweenQueue это наследник от класса Tween. TweenQueue исп�
 
 	
 
-##Creation of custom Tweens II
+## Creation of custom Tweens II
 	
 Существует другой, более продвинутый способ по созданию своего собственного Tween. В отличии от предыдущего примера он не использует шаблонный класс Property, а реализует весь Tween полностью.
 

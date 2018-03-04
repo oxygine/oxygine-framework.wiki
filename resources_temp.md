@@ -1,4 +1,4 @@
-#Resources
+# Resources
 
 Oxygine has three common types of resources:
  
@@ -48,7 +48,7 @@ You could access to them by id:
 > It is recommended to have many small xml files instead of the big one.
 	
 	
-##< Atlas >
+## < Atlas >
 Atlas could have own id and format attribute:
 
 	<atlas format="565" id="some_id">
@@ -65,11 +65,11 @@ Supported formats:
 By default, atlases are being generating in runtime. Oxygine has own tool to generate them before running application.   
 	
 
-##< Image >
+## < Image >
 
 Each < image > should be declared only in **< atlas >**.
 
-###ID attribute
+### ID attribute
 ID's are **not** case sensitive.
 
 **ID** is optional attribute. By default, it would be set too value equal to filename without extension:
@@ -78,7 +78,7 @@ ID's are **not** case sensitive.
 
 > You could set custom id to any type of resource (not only image). 
 
-###Cols and Rows attributes
+### Cols and Rows attributes
 
 **Cols** defines number of columns in image. 
 **Rows** defines number of rows in image.
@@ -104,7 +104,7 @@ This pseudo code demonstrates usage of image with four columns and connecting it
 	int column = state; 
 	locationSprite->setAnimFrame(resources.getResAnim("flags"), column);
 
-###User data attributes
+### User data attributes
 Any type of resource could have custom user data associated with it. Custom attributes could have any name (except already reserved).
 
 	<image .... anim-delay = "123" offset-x = "200"/>
@@ -118,7 +118,7 @@ Access to them:
 > You could set user data to any type of resource (not only image).
 
 
-##Paths
+## Paths
 Path to the current folder where resources should be found could be set in xml with:
  
 	<set path = "path/to/folder" />
@@ -131,7 +131,7 @@ Path could be also set relative to the current xml. It should begin with **"./"*
 
 
 
-##< Starling> / Sparrow atlas format
+## < Starling> / Sparrow atlas format
 
 Oxygine supports atlas format exported for Starling/Sparrow framework. 
 Declare it in the resources xml:

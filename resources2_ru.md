@@ -1,4 +1,4 @@
-#Resources
+# Resources
 
 Все ресурсы, которые вы собираетесь использовать в приложении желательно заранее   описывать в специальном xml файле. 
 
@@ -20,7 +20,7 @@ Resources.xml из примера HelloWorld:
 
 В данном файле описано 3 ресурса доступные по id: *anim, button и main*.
 
-##Загрузка ресурсов
+## Загрузка ресурсов
 
 Пример загрузки resources.xml и создание спрайта с изображением "button":
 
@@ -42,7 +42,7 @@ Resources.xml из примера HelloWorld:
 	game.loadXML("icons.xml");
 
 
-##ID ресурса
+## ID ресурса
 
 * Обычно ID получается из удаления расширения и имени папки из имени файла.
 * ID не чувствителен к регистру 
@@ -52,7 +52,7 @@ Resources.xml из примера HelloWorld:
   
 > ID можно указывать для любого типа ресурса, а не только < image >.
 
-##Расположение ресурса
+## Расположение ресурса
 
 Можно задавать путь к ресурсу разными способами:
 
@@ -79,7 +79,7 @@ Resources.xml из примера HelloWorld:
 
 
 
-##< Image >
+## < Image >
 
 Основной тип ресурсов с которыми вы будете иметь дело в Oxygine - это изображения. Изображение описывается с тегом **< image >**. Картинка не может существовать сама по себе, потому ее обязательно нужно заключить внутрь **< atlas >**:
 
@@ -91,7 +91,7 @@ Resources.xml из примера HelloWorld:
 
 >A texture atlas provides a way to improve the performance of your apps by combining all of the app’s image assets into one or more large images. This provides you with a way to improve the performance of your app by drawing multiple images with a single draw call.
 
-###Атрибуты Cols and Rows
+### Атрибуты Cols and Rows
 
 Иногда для удобства в одном изображении можно хранить сразу несколько разных кадров, это может быть анимация или различные состояния объекта.
 
@@ -125,7 +125,7 @@ Resources.xml из примера HelloWorld:
 	locSprite->setResAnim(resources.getResAnim("flags"), column);
 	
 	
-##< Atlas >
+## < Atlas >
 
 Как было уже написано выше все изображения обязательно должны быть заключены в < atlas >. Вы можете иметь много разных блоков < atlas > в одном xml файле.
 
@@ -146,7 +146,7 @@ Resources.xml из примера HelloWorld:
 
 
 
-###User data attributes
+### User data attributes
 
 Ресурсы могут иметь произвольные свойства - атрибуты. Произвольные атрибуты могут иметь любое имя (за исключением зарезервированных).
 
@@ -163,7 +163,7 @@ Resources.xml из примера HelloWorld:
 > You could set user data to any type of resource (not only image).
 
 
-##< Starling > (Sparrow) atlas format
+## < Starling > (Sparrow) atlas format
 
 Oxygine supports atlas format exported for Starling/Sparrow framework. 
 

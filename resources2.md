@@ -144,6 +144,7 @@ Stretchable (aka nine-patch) images used in *Box9Sprite* class can have addition
 ```xml
 <image .... guideX1 = "10" guideX2 = "20" horizontal = "2" />
 ```
+
 ## < Atlas >
 
 All images must be encapsulated in < atlas >. You may have multiple < atlas > blocks in a single xml file.
