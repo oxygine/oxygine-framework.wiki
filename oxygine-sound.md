@@ -1,8 +1,8 @@
 # Sounds
 
-[**oxygine-sound**](https://github.com/oxygine/oxygine-sound) is extension for oxygine-framework. It is based on OpenAL library and could be used for playing ogg files.
-
+[**oxygine-sound**](https://github.com/oxygine/oxygine-sound) is extension for oxygine-framework. It is based on OpenAL library and could be used for playing **ogg** files.
 It supports streaming for long sound tracks and using separate thread for decoding and reading ogg files.
+> mp3 and wav file formats are not supported
  
 ## Usage
 
@@ -10,41 +10,25 @@ Include headers:
 ```cpp
 #include "oxygine-sound.h"
 ```
-
 Initialize sound system with 16 channels:
 ```cpp	
-SoundSystem::create();
-SoundSystem::get()->init(16);
-
+SoundSystem::create()->init(16);
 SoundPlayer::initialize();
 ```
-*SoundPlayer::initialize* registers new type of resource "sound".
+> *SoundPlayer::initialize* registers new type of resource "sound". It should be called before loading sounds.
 
-Handle lost focus:
-```cpp
-getStage()->addEventListener(Stage::ACTIVATE, [](Event*)
-{
-    SoundSystem::get()->resume();
-});
-
-getStage()->addEventListener(Stage::DEACTIVATE, [](Event*)
-{
-    SoundSystem::get()->pause();
-});
-```
 
 Add your ogg tracks to resources file, lets call it "sounds.xml":
-
 ```xml
 <?xml version="1.0"?>
 <resources>
 	<set path = "sounds" />	
-	
+
  	<sound file="sfx1.ogg" />
 	<sound file="sfx2.ogg" />
 	<sound file="voice1.ogg"/>
 	<sound file="music.ogg" streaming="true"/>
-	
+
 </resources>
 ```
 > you could	have multiple resources files
@@ -73,21 +57,21 @@ SoundPlayer musicPlayer;
 sfxPlayer.setVolume(1.0f);
 musicPlayer.setVolume(0.5f);
 ```
-
 Update SoundSystem and SoundPlayer instances each frame:
 ```cpp
 void example_update()
 {
-	SoundSystem::instance->update();
+	SoundSystem::get()->update();
 	sfxPlayer.update();
 	musicPlayer.update();
 }
 ```
 
 Play single sound:
-```cpp	
+```cpp
 sfxPlayer.play(resources.get("sfx1"));
 ```
+
 Play looped music with fade in 1.5 seconds:
 ```cpp
 musicPlayer.play(resources.get("music"), PlayOptions().loop().fade(1500));
@@ -111,7 +95,7 @@ sfxPlayer.stop();
 You could subscribe to events:
 ```cpp
 spSoundInstance music = musicPlayer.play(resources.get("music"));
-music->addEventListener(SoundInstance::SoundEvent::EVENT_DONE, CLOSURE(this, &SomeClass::musicDone));
+music->setDoneCallback(CLOSURE(this, &SomeClass::musicDone));
 
 void SomeClass::musicDone(Event*)
 {
@@ -120,11 +104,20 @@ void SomeClass::musicDone(Event*)
 ```
 
 
-Don't forget to stop sounds and release SoundSystem when exit:
-```cpp
-sfxPlayer.stop();
+Don't forget to cleanup everything before exit:
+```cpp	
 musicPlayer.stop();
-
+sfxPlayer.stop();
 SoundPlayer::free();
 SoundSystem::free();
 ```
+
+## If you don' want to declare sounds in the resources xml file
+```cpp
+ResSound *clickRes = ResSound::create("sounds/button_click.ogg", false);
+...
+
+sfxPlayer.play(clickRes);
+```
+
+	 
