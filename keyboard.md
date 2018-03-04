@@ -18,7 +18,7 @@ Example:
 
 void example_init()
 {
-	oxygine::core::getDispatcher()->addEventListener(oxygine::core::EVENT_SYSTEM, onEvent);
+	ox::core::getDispatcher()->addEventListener(ox::core::EVENT_SYSTEM, onEvent);
 }
 
 
@@ -77,21 +77,21 @@ void MySprite::doUpdate(const UpdateState &us)
 
 ## Was Pressed/Released 
 
-These functions from **oxygine::key** namespace tell you whether a key was pressed or not (scans every frame):
+These functions from **ox::key** namespace tell you whether a key was pressed or not (scans every frame):
 ```cpp
 bool wasPressed(keycode);
 bool wasReleased(keycode);
 ```
 
-before using them, you must initialize the **oxygine::key** subsystem
+before using them, you must initialize the **ox::key** subsystem
 
 ```cpp
-oxygine::key::init();
+ox::key::init();
 ```
 
 usage:
 
 ```cpp
-if (oxygine::key::wasPressed(SDL_SCANCODE_SPACE))
+if (ox::key::wasPressed(SDL_SCANCODE_SPACE))
    jump();
 ```

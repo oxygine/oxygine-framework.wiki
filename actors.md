@@ -52,7 +52,7 @@ You don't need to call **delete** because Sprites (Actors) are managed by intrus
 Oxygine classes with prefix **sp** are smart pointers. For example **spSprite** is just typedef:
 
 ```cpp
-typedef oxygine::intrusive_ptr<oxygine::Sprite> spSprite;
+typedef ox::intrusive_ptr<ox::Sprite> spSprite;
 ```
 
 #Actors

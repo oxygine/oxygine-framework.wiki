@@ -53,7 +53,7 @@ It is required of you to inherit from that class and attach all interface elemen
 Let's create the class MyScene for our simple scene with a button in the center:
 
 ```cpp
-	class MyScene : public oxygine::flow::Scene
+	class MyScene : public ox::flow::Scene
 	{
 	public:
 		MyScene()

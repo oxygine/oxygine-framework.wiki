@@ -3,15 +3,15 @@ Oxygine supports GET and POST HTTP calls.
 
 In order to make HTTP requests, you must first initialize the subsystem:
 ```cpp
-oxygine::HttpRequestTask::init();
+ox::HttpRequestTask::init();
 ```
 And release it upon exiting:
 ```cpp
-oxygine::HttpRequestTask::release();
+ox::HttpRequestTask::release();
 ```
 The request is made with the help of the following method:
 ```cpp
-oxygine::spHttpRequestTask request = oxygine::HttpRequestTask::create();
+ox::spHttpRequestTask request = ox::HttpRequestTask::create();
 ```
 Class HttpRequestTask is an inheritor of the class EventDispatcher and supports 3 types of events:
 
@@ -27,7 +27,7 @@ Example of a request:
 
 void TestHttp::someFunc()
 {
-	oxygine::spHttpRequestTask task = oxygine::HttpRequestTask::create();
+	ox::spHttpRequestTask task = ox::HttpRequestTask::create();
 	task->setUrl("http://nist.time.gov/actualtime.cgi");
 	task->addEventListener(HttpRequestTask::COMPLETE, CLOSURE(this, &TestHttp::dateTimeLoaded));
 	task->run();
@@ -35,7 +35,7 @@ void TestHttp::someFunc()
 
 void TestHttp::dateTimeLoaded(Event*)
 {
-	oxygine::HttpRequestTask* task = safeCast<oxygine::HttpRequestTask*>(event->currentTarget.get());
+	ox::HttpRequestTask* task = safeCast<ox::HttpRequestTask*>(event->currentTarget.get());
 
 	const std::vector<unsigned char> &response = task->getResponse();
 
@@ -43,7 +43,7 @@ void TestHttp::dateTimeLoaded(Event*)
 	std::string resp;
 	resp.assign(response.begin(), response.end());
 	
-	oxygine::logs::messageln("server response: %s", resp.c_str()); 
+	ox::logs::messageln("server response: %s", resp.c_str()); 
 }
 ```
 
@@ -64,7 +64,7 @@ If a file with the same name already exists, then it will be deleted. If you are
 
 Example:
 ```cpp
-oxygine::spHttpRequestTask task = oxygine::HttpRequestTask::create();
+ox::spHttpRequestTask task = ox::HttpRequestTask::create();
 task->setUrl("http://oxygine.org/emscripten/MPHello.js.gz");
 task->setFileName("somefile.abc");
 task->run();
@@ -82,7 +82,7 @@ The class WebImage, an heir of the class Sprite, can load images into itself usi
 
 	void TestHttp::someFunc()
 	{
-		oxygine::spWebImage image = new oxygine::WebImage;
+		ox::spWebImage image = new ox::WebImage;
 		image->load("http://oxygine.org/img/madewith.png");		
 		image->setPosition(300, 300);		
 		image->attachTo(getStage());

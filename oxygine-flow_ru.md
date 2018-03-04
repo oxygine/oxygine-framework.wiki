@@ -54,7 +54,7 @@ oxygine-flow это расширение для oxygine, позволяющее 
 
 Cоздадим класс MyScene для нашей простой сцены с кнопкой по центру:
 	
-	class MyScene : public oxygine::flow::Scene
+	class MyScene : public ox::flow::Scene
 	{
 	public:
 		MyScene()

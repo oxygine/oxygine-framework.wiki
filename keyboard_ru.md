@@ -19,7 +19,7 @@ Oxygine не имеет своего собственного API для обр�
 
 void example_init()
 {
-	oxygine::core::getDispatcher()->addEventListener(oxygine::core::EVENT_SYSTEM, onEvent);
+	ox::core::getDispatcher()->addEventListener(ox::core::EVENT_SYSTEM, onEvent);
 }
 
 
@@ -43,7 +43,7 @@ void onEvent(Event* ev)
 }
 ```
 
-> с помощь oxygine::core::EVENT_SYSTEM можно перехватывать все SDL события. 
+> с помощь ox::core::EVENT_SYSTEM можно перехватывать все SDL события. 
 
 ## Опрос клавиш
 

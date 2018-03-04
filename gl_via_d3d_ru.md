@@ -1,6 +1,6 @@
 # Эмуляция OpenGLES через Direct3D
 
-Для того чтобы включить обязательное создание OpenGLES контекста надо установить флаг **force_gles** в структуре **oxygine::core::init_desc** в **true** перед инициализацией Oxygine.
+Для того чтобы включить обязательное создание OpenGLES контекста надо установить флаг **force_gles** в структуре **ox::core::init_desc** в **true** перед инициализацией Oxygine.
 	
     //initialize Oxygine's internal stuff
     core::init_desc desc;

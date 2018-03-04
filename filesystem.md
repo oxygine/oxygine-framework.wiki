@@ -8,10 +8,10 @@ Read file, modify it and save back:
 
 void test()
 {
-	oxygine::file::buffer data;
+	ox::file::buffer data;
 
 	//read entire file into buffer with stdio flags "rb" (Read Binary)
-	oxygine::file::read("user", data);
+	ox::file::read("user", data);
 
 	//modify buffer
 	data[0] += 1
@@ -19,23 +19,23 @@ void test()
 	data.push_back(3);
 	
 	//write file back from buffer with stdio flags "wb" (Write Binary)
-	oxygine::file::write("user", data);
+	ox::file::write("user", data);
 	
 	
 }
 ```	
 
-**oxygine::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector < unsigned char > * internally.
+**ox::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector < unsigned char > * internally.
 
  
 ## Low level
-Namespace **oxygine::file** has also low level functions to working with files.
+Namespace **ox::file** has also low level functions to working with files.
 	
 ```cpp
 
-oxygine::file::handle h = oxygine::file::open("user", "wb");
-oxygine::file::write(h, "Hello World", strlen("Hello World"));	
-oxygine::file::close(h);
+ox::file::handle h = ox::file::open("user", "wb");
+ox::file::write(h, "Hello World", strlen("Hello World"));	
+ox::file::close(h);
 ```
 > **Oxygine supports only binary file operations, you always should use 'b' flag when opening file**
 
@@ -43,7 +43,7 @@ oxygine::file::close(h);
 
 Imagine you want to read file and work with loaded data. But you not sure that file is exits:
 ```cpp
-oxygine::file::read("user", data);
+ox::file::read("user", data);
 //user function
 load_user(data);
 ```
@@ -55,12 +55,12 @@ If file "user" is missing you would see error:
 
 To avoid error you should pass additional argument:
 ```cpp
-if(oxygine::file::read("user", data, ep_ignore_error))
+if(ox::file::read("user", data, ep_ignore_error))
 	load_user(data);
 ```
 This code will show warning if file is missing:
 ```cpp
-if(oxygine::file::read("user", data, ep_show_warning))
+if(ox::file::read("user", data, ep_show_warning))
 	load_user(data);
 ```
 
@@ -74,11 +74,11 @@ In examples above third argument is **error_policy** enum. It has 3 values:
 * **ep_ignore_error** does nothing.
 
 
-Or you could check it with **oxygine::file::exists** function. It is slower than solutions above:
+Or you could check it with **ox::file::exists** function. It is slower than solutions above:
 ```cpp
-if (oxygine::file::exists("user"))
+if (ox::file::exists("user"))
 {
-	oxygine::file::read("user", data);
+	ox::file::read("user", data);
 	//user function
 	load_user(data);
 }
@@ -93,7 +93,7 @@ First step is mount ZipFileSystem. More than one archive could be mounted at onc
 ```cpp
 #include "oxygine-framework.h"
 
-oxygine::file::ZipFileSystem zp;
+ox::file::ZipFileSystem zp;
 
 void mount()
 {		
@@ -101,15 +101,15 @@ void mount()
 	zp.add("pack2.zip")
 	zp.add("pack3.zip")
 	
-	oxygine::file::mount(&zp);		
+	ox::file::mount(&zp);		
 }
 ```
 Read any data from file as usual:
 ```cpp
 void read_packs()
 {
-	oxygine::file::buffer data;
-	oxygine::file::read("anyfilefromzip", data);
+	ox::file::buffer data;
+	ox::file::read("anyfilefromzip", data);
 }
 ```
 
@@ -123,13 +123,13 @@ ZipFileSystem can work with files in a streaming/random access mode and seek, bu
 ```cpp
 void open_file_if_you_need_random_access_or_streaming()
 {
-	oxygine::file::handle h = oxygine::file::open("streamingfilefromzip", "srb");
+	ox::file::handle h = ox::file::open("streamingfilefromzip", "srb");
 
-	oxygine::file::seek(h, 0, SEEK_END);
-	unsigned int size = oxygine::file::tell(h);
-	oxygine::file::seek(h, 0, SEEK_SET);
+	ox::file::seek(h, 0, SEEK_END);
+	unsigned int size = ox::file::tell(h);
+	ox::file::seek(h, 0, SEEK_SET);
 	....
-	oxygine::file::close(h);
+	ox::file::close(h);
 }
 ```
 
@@ -141,11 +141,11 @@ void open_file_if_you_need_random_access_or_streaming()
 
 Create folder:
 
-	oxygine::file::makeDirectory("name");
+	ox::file::makeDirectory("name");
 
 Delete:
 
-	oxygine::file::deleteDirectory("name");
+	ox::file::deleteDirectory("name");
 
 
 ## XML
@@ -155,8 +155,8 @@ Delete:
 #include "ox/pugixml.hpp"
 
 //load file to buffer
-oxygine::file::buffer bf;
-oxygine::file::read("file.xml", bf);
+ox::file::buffer bf;
+ox::file::read("file.xml", bf);
 
 pugi::xml_document doc;
 
@@ -173,8 +173,8 @@ doc.load_buffer(&bf.data[0], bf.size());
 ...
 
 //load file to buffer
-oxygine::file::buffer bf;
-oxygine::file::read("file.json", bf);
+ox::file::buffer bf;
+ox::file::read("file.json", bf);
 
 //parse
 Json::Reader reader;
@@ -187,16 +187,16 @@ value["score"] = 123;
 //save it back to file
 Json::FastWriter writer;
 std::string s = writer.write(value);
-oxygine::file::write("file.json", s.c_str(), s.size());
+ox::file::write("file.json", s.c_str(), s.size());
 ```
 
 ## Some notes
 You should access to filesystem after Oxygine core initialization:
 ```cpp
-oxygine::core::init(..)
+ox::core::init(..)
 ```
 
-If you require access to the file system before the oxygine::core::init call (for example, if you wish to read a config file), then use the following:
+If you require access to the file system before the ox::core::init call (for example, if you wish to read a config file), then use the following:
 ```cpp
-oxygine::file::init(...);
+ox::file::init(...);
 ```
