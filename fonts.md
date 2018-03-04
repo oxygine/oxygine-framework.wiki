@@ -11,7 +11,7 @@ BMFont tool is located here:
 > for Linux/MacOSX users: BMFont could be launched with Wine. Or you may use other tools like GlyphDesigner  
 
 
-##Exporting fonts
+## Exporting fonts
 1. Run **bmfont.exe**
 2. Select required symbols
 ![](img/bmfont.png)
@@ -23,7 +23,7 @@ BMFont tool is located here:
 > see examples/HelloWorld/data/res.xml
 
 
-##Advanced usage
+## Advanced usage
 Fonts could be automatically generated from BMFont configuration files (.bmfc) by **oxyresbuild** tool.
 
 Add this line to resources xml:

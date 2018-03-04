@@ -1,4 +1,4 @@
-#Dealing with high CPU usage on OS X when the app is idle
+# Dealing with high CPU usage on OS X when the app is idle
 
 ## The problem ##
 On OS X game updates are bound to display refresh rate. But when the window is hidden or entirely covered by another window, CPU usage suddenly jumps to 100%.

@@ -1,4 +1,4 @@
-#Эмуляция OpenGLES через Direct3D
+# Эмуляция OpenGLES через Direct3D
 
 Для того чтобы включить обязательное создание OpenGLES контекста надо установить флаг **force_gles** в структуре **oxygine::core::init_desc** в **true** перед инициализацией Oxygine.
 	
@@ -14,7 +14,7 @@
 
 Флаг **force_gles** имеет смысл применять в паре с библиотекой **Angle**.
 
-##Angle
+## Angle
 
 The goal of [ANGLE](https://code.google.com/p/angleproject/) is to allow Windows users to seamlessly run WebGL and other OpenGL ES 2.0 content by translating OpenGL ES 2.0 API calls to DirectX 9 or DirectX 11 API calls.
 
@@ -40,12 +40,12 @@ The goal of [ANGLE](https://code.google.com/p/angleproject/) is to allow Windows
 	//_this->gl_data->HAS_WGL_EXT_create_context_es2_profile = SDL_TRUE;
 
 
-###Visual Studio
+### Visual Studio
 В настройках Linker необходимо указать вместо **OpenGL32.lib** библиотеку  **libGLESv2.lib** из Angle. 
 
 ![](img/gles_vs.png)
 
-###Visual Studio + CMake
+### Visual Studio + CMake
 Если проект создан с помощью CMake, то укажите флаг **FORCE_GLES=1**, пример:
 	
 

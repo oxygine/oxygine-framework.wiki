@@ -1,4 +1,4 @@
-##DebugActor 
+## DebugActor 
 DebugActor displays some useful stats. Some of them available only in Debug mode:
 
 To show it:
@@ -18,12 +18,12 @@ DebugActor::show();
 
 ![](img/DebugActor.png)
 
-###Custom text
+### Custom text
 To display custom text on DebugActor (image above) call it each frame:
 
     DebugActor::instance->addDebugString("Custom text");
 
-###Tools
+### Tools
 **DebugActor** has 4 buttons from left to right:
 
 1. **Textures inspector** shows all created and not deleted textures. Debug only, to enable it in release define OXYGINE_DEBUG_TRACE_LEAKS
@@ -31,7 +31,7 @@ To display custom text on DebugActor (image above) call it each frame:
 3. **Finger** - Animates clicked actors under mouse cursor. Could be useful to find out who blocked mouse events
 4. **Tree Inspector** show graph tree of actors with detailed info.
 
-#Logging
+# Logging
 **namespace log** has functions to print text to output. Include **log.h**  by entering #include "core/log.h". 
 > If using Visual Studio 2013, make sure to open the Output window (View > Output) and set it to show output from Debug after compilation to view the messages.
 
@@ -50,7 +50,7 @@ To display custom text on DebugActor (image above) call it each frame:
 
 
 
-#Tracing Object leaks
+# Tracing Object leaks
 Helps you to find leaked Objects.
  
 > It is Debug only feature, to enable it in release mode define: OXYGINE_DEBUG_TRACE_LEAKS

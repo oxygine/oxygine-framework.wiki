@@ -1,7 +1,7 @@
-#Oxygine Wiki
+# Oxygine Wiki
 Находится в разработке...
 
-##Документация
+## Документация
 1. [Начало работы](start_ru)
 2. [Атласы и HD графика](atlasses_ru)
 3. [HTTP запросы](http_ru)
@@ -11,9 +11,9 @@
 7. [Приемы и трюки](https://docs.google.com/document/d/1Bv_78pgYAe1LldgAaSwGD46KeX0LGpIfayDvCZD96jc)
 8. [oxygine-game](oxygine-game_ru)
 
-##Урок
+## Урок
 1. [Разрабатываем свой swipeable компонент](tutorial-swipeable_ru)
 
-##Продвинутое использование
+## Продвинутое использование
 1. [GLES через Direct3D](gl_via_d3d_ru.md)
 2. [oxygine-flow library - система диалогов и сцен](oxygine-flow)

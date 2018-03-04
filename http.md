@@ -1,4 +1,4 @@
-#HttpRequest
+# HttpRequest
 Oxygine supports GET and POST HTTP calls.
 
 In order to make HTTP requests, you must first initialize the subsystem:
@@ -53,7 +53,7 @@ By default, the request is of the GET type. If you wish to make a POST request, 
 	request->setPostData(mydata);
 ```
 
-##File Downloads
+## File Downloads
 
 HttpRequestTask can load resources straight into files. To do this, call the method *setFileName*.
 
@@ -73,7 +73,7 @@ Upon completion of the request, the root folder will contain a file named *somef
 
 
 
-##Image Loading
+## Image Loading
 
 
 The class WebImage, an heir of the class Sprite, can load images into itself using HTTP. The loading is asynchronous.
@@ -89,7 +89,7 @@ The class WebImage, an heir of the class Sprite, can load images into itself usi
 	}
 ```
 
-##Android
+## Android
 
 You need these permissions for Android:
 

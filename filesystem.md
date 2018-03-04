@@ -1,7 +1,7 @@
-#File System
+# File System
 Oxygine provides cross-platform API for working with files: creating, reading, writing. It is recommended to use it instead of std API (fopen/fwrite/CreateFile etc).
 
-##Typical usage example 
+## Typical usage example 
 Read file, modify it and save back:
 ```cpp	
 #include "core/file.h" 
@@ -26,7 +26,7 @@ void test()
 **oxygine::file::buffer** is intermediate buffer for storing data when working with files. It uses *std::vector < unsigned char > * internally.
 
  
-##Low level
+## Low level
 Namespace **oxygine::file** has also low level functions to working with files.
 	
 ```cpp
@@ -37,7 +37,7 @@ oxygine::file::close(h);
 ```
 > **Oxygine supports only binary file operations, you always should use 'b' flag when opening file**
 
-##Working with missing files
+## Working with missing files
 
 Imagine you want to read file and work with loaded data. But you not sure that file is exits:
 ```cpp
@@ -83,7 +83,7 @@ if (oxygine::file::exists("user"))
 ```
 
 
-##Mounting zip archieves to filesytem
+## Mounting zip archieves to filesytem
 
 ZipFileSystem is limited and works in a read-only mode.
 
@@ -135,7 +135,7 @@ void open_file_if_you_need_random_access_or_streaming()
 - Because of this, it is recommended that you instead read files using file::read directly into file::buffer.
 
 
-##Working with folders
+## Working with folders
 
 Create folder:
 
@@ -146,7 +146,7 @@ Delete:
 	oxygine::file::deleteDirectory("name");
 
 
-##XML
+## XML
 
 [Pugixml](https://github.com/zeux/pugixml) is included to Oxygine.
 ```cpp
@@ -162,7 +162,7 @@ Delete:
 	doc.load_buffer(&bf.data[0], bf.size());
 ```
 
-##JSON
+## JSON
 
 [JsonCpp](https://github.com/open-source-parsers/jsoncpp) is included to Oxygine.
 ```cpp
@@ -186,7 +186,7 @@ Delete:
 	file::write("file.json", s.c_str(), s.size());
 ```
 
-##Some notes
+## Some notes
 You should access to filesystem after Oxygine core initialization:
 ```cpp
 oxygine::core::init(..)

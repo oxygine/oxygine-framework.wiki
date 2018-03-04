@@ -1,9 +1,9 @@
-#Particles
+# Particles
 
 [**oxygine-magicparticles**](https://bitbucket.org/oxygine/oxygine-magicparticles) is extension for oxygine-framework. It is based on commercial particles library [**Magic Particles**](http://astralax.com/).
 
  
-##Usage
+## Usage
 
 Install **Magic Particles 3D (Dev) Free**.
 

@@ -1,10 +1,10 @@
-#Events
+# Events
 Oxygine has events model taken from Adobe Flash (as3).
 This article is based on as3 article about events: [http://www.adobe.com/devnet/actionscript/articles/event_handling_as3.html](http://www.adobe.com/devnet/actionscript/articles/event_handling_as3.html)
 
  
 
-##EventDispatcher class
+## EventDispatcher class
 
 Event handling in Oxygine depends heavily on the EventDispatcher class. 
 
@@ -32,11 +32,11 @@ submitButton->addEventListener(TouchEvent::CLICK, [](Event*){
 > It is slower than using CLOSURE
 
 
-##Where is EventDispatcher?
+## Where is EventDispatcher?
 You may have noticed that the code snippets above do not explicitly reference EventDispatcher. In fact, it's rare that you would ever use EventDispatcher directly in your code. EventDispatcher, in Oxygine, is actually a base class, which other Actor classes extend in order to be able to have access to addEventListener and other EventDispatcher methods. 
 
 
-##EventDispatcher methods
+## EventDispatcher methods
 Here is a summary of the methods in EventDispatcher:
 ```cpp
 int addEventListener(eventType type, EventCallback callback); 
@@ -50,7 +50,7 @@ void dispatchEvent(Event *event);
 
 * **dispatchEvent**: Sends the passed event to all listeners in the listeners list of an object that relates to the event type. This method is most commonly used when creating custom events.
 
-###Example 1: Clicking a box
+### Example 1: Clicking a box
 As a simple example, consider clicking on a square instance named "box" on the screen. The goal of this example is to handle that event so that the text "click" is traced in the Output panel when the box is clicked with the mouse.
 
 ![](img/events_begin.png)
@@ -95,7 +95,7 @@ Let's take a look at the code. The first step is to define the event handler (li
 Testing the example will display a clickable box that, when clicked, traces the word "click".
 
 
-###Event propagation and phases
+### Event propagation and phases
 
 Although you might not have realized it in the previous example, the event that took place as a result of the box being clicked actually affects many different objects, not just the object being clicked. Event handling is the support for event propagation—the transference of a single event applying to multiple objects. Each of those objects receives the event, instead of just the object in which the event originated.
 
@@ -116,7 +116,7 @@ As the event makes its way though each phase and each object within those phases
 You can see how this all works more clearly by adding more listeners to our example.
 
 
-###Example 2: One box, many listeners
+### Example 2: One box, many listeners
 
 To see how a single mouse click propagates through many objects within the display list hierarchy, you can add additional listeners to receive the event for each of those objects it affects. 
 
@@ -175,7 +175,7 @@ or:
 
 > check also example/Demo/Touches 
 
-##Event targeting
+## Event targeting
 
 All events, like mouse clicks, start off in Oxygine with the process of event targeting. This is the process by which Oxygine determines which object is the target of the event (where the event originates). In the previous examples we've seen how Oxygine was able to determine whether or not you clicked on the box or the Stage. For every mouse event, the event references one object—the object of highest arrangement capable of receiving the event.
 
@@ -187,17 +187,17 @@ To change this behavior use the *setTouchEnabled* setter. Setting it to false wi
 ```cpp
 sprite->setTouchEnabled(false);
 ```
-###Event objects
+### Event objects
 Event objects are the objects listener functions receive as an argument when called during the occurrence of an event. 
 
 The event objects received by listener method are always of the type Event but can also be a subclass of Event rather than specifically being an Event instance. Common subclasses include TouchEvent for events associated with the mouse. Each class also contains the event type constants used for listening to related events, e.g. TouchEvent::CLICK.
 
-###The stage
+### The stage
 The stage represents the topmost container of all actors within a application.
 
 Additionally, stage targeting for mouse events does not depend on stage contents as is the case with other objects. With the box example, you have the basic hierarchy of stage > root > box. To click on the box and have Oxygine target the box for the click event, you need to click on the shape that makes up the box. Similarly, to click on the root object, you need to click on its contents, or the box instance. Clicking anywhere else will not be clicking on root since root consists only of the box. For the stage, however, you can click on the stage by clicking anywhere on the movie because the stage exists everywhere as a persistent background for the application, even if there is no other content on the stage. 
 
-##Event properties
+## Event properties
 
 Here is the basic rundown of common Event properties:
 
@@ -220,7 +220,7 @@ spEventDispatcher currentTarget;
 * **currentTarget**: Refers to the object that is currently called by the listener when the event occurs. This is the same object on which addEventListener was called from when the listener was added.
 These properties can be useful in determining specific actions that need to be taken for various events.
 
-##Event methods
+## Event methods
 
 There are also a few useful methods associated with Event objects. They include but are not limited to:
 ```cpp
@@ -238,14 +238,14 @@ Here is a description of what some of these event methods can do:
 ![](img/event_stopimprop.jpg) 
 
 
-##Disable specific events within a container
+## Disable specific events within a container
 
 As I mentioned earlier, touch events are inherently enabled for all interactive objects in Oxygine. You can disable touch interaction by setting their **setTouchEnabled** property to false.
 
 Additionally, there's a similar property for actors that allow you to disable touch events for all children of that object - **setTouchChildrenEnabled**. By setting touchChildren to false, you can effectively prevent the mouse from being enabled for all instances within any actor.
 
 
-##Customizing events
+## Customizing events
 
 You can create your own events. This encompasses dispatching new or existing events, creating new types of events, and defining new event classes (based on the Event class) whose instances are to be passed to event handlers listening for that event.
 
@@ -260,7 +260,7 @@ New event instances are created with a type parameter and optional bubbles. By d
 You can create your own event classes by extending the core Event class. These custom subclasses can be used in dispatching your own custom events and have properties of your own choosing. 
 
 
-###Custom event example
+### Custom event example
 
 Custom events are useful for indicating events which are not inherently recognized within Oxygine. By making your own Event classes, you can provide handlers for those events by specifying additional information relating to your custom event. 
 

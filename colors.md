@@ -1,4 +1,4 @@
-#Colors table
+# Colors table
 
 Colors are available in the class **Color**.
 

@@ -87,7 +87,7 @@ Sprite is subclass of Actor. It is using for displaying images and animations.
 
 ![](img/sprite.png)
 
-##Polygon
+## Polygon
 [Polygon](http://oxygine.org/doc/api/classoxygine_1_1_polygon.html) is subclass of Sprite. It is used for rendering custom vertices array.  
 
 ![](img/polygon.png)
