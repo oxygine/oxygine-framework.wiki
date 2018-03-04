@@ -4,7 +4,7 @@ Oxygine provides cross-platform API for working with files: creating, reading, w
 ## Typical usage example 
 Read file, modify it and save back:
 ```cpp	
-#include "core/file.h" 
+#include "oxygine-framework.h" 
 
 void test()
 {
@@ -12,7 +12,7 @@ void test()
 
 	//read entire file into buffer with stdio flags "rb" (Read Binary)
 	oxygine::file::read("user", data);
-	
+
 	//modify buffer
 	data[0] += 1
 	data[1] += 2
@@ -20,6 +20,8 @@ void test()
 	
 	//write file back from buffer with stdio flags "wb" (Write Binary)
 	oxygine::file::write("user", data);
+	
+	
 }
 ```	
 
@@ -41,7 +43,7 @@ oxygine::file::close(h);
 
 Imagine you want to read file and work with loaded data. But you not sure that file is exits:
 ```cpp
-file::read("user", data);
+oxygine::file::read("user", data);
 //user function
 load_user(data);
 ```
@@ -53,12 +55,12 @@ If file "user" is missing you would see error:
 
 To avoid error you should pass additional argument:
 ```cpp
-if(file::read("user", data, ep_ignore_error))
+if(oxygine::file::read("user", data, ep_ignore_error))
 	load_user(data);
 ```
 This code will show warning if file is missing:
 ```cpp
-if(file::read("user", data, ep_show_warning))
+if(oxygine::file::read("user", data, ep_show_warning))
 	load_user(data);
 ```
 
@@ -76,7 +78,7 @@ Or you could check it with **oxygine::file::exists** function. It is slower than
 ```cpp
 if (oxygine::file::exists("user"))
 {
-	file::read("user", data);
+	oxygine::file::read("user", data);
 	//user function
 	load_user(data);
 }
@@ -89,7 +91,7 @@ ZipFileSystem is limited and works in a read-only mode.
 
 First step is mount ZipFileSystem. More than one archive could be mounted at once:
 ```cpp
-#include "core/ZipFileSystem.h"
+#include "oxygine-framework.h"
 
 oxygine::file::ZipFileSystem zp;
 
@@ -150,40 +152,42 @@ Delete:
 
 [Pugixml](https://github.com/zeux/pugixml) is included to Oxygine.
 ```cpp
-	#include "pugixml/pugixml.hpp"
+#include "ox/pugixml.hpp"
 
-	//load file to buffer
-	file::buffer bf;
-	file::read("file.xml", bf);
+//load file to buffer
+oxygine::file::buffer bf;
+oxygine::file::read("file.xml", bf);
 
-	pugi::xml_document doc;
+pugi::xml_document doc;
 
-	//parse xml document from buffer
-	doc.load_buffer(&bf.data[0], bf.size());
+//parse xml document from buffer
+doc.load_buffer(&bf.data[0], bf.size());
 ```
 
 ## JSON
 
 [JsonCpp](https://github.com/open-source-parsers/jsoncpp) is included to Oxygine.
 ```cpp
-	#include "json/json.h"
+#include "ox/json.hpp"
 
-	//load file to buffer
-	file::buffer bf;
-	file::read("file.json", bf);
+...
 
-	//parse
-	Json::Reader reader;
-	Json::Value value;
-	reader.parse((char*)&bf.front(), (char*)&bf.front() + bf.size(), value, false);
+//load file to buffer
+oxygine::file::buffer bf;
+oxygine::file::read("file.json", bf);
 
-	//add some data
-	value["score"] = 123;
+//parse
+Json::Reader reader;
+Json::Value value;
+reader.parse((char*)&bf.front(), (char*)&bf.front() + bf.size(), value, false);
 
-	//save it back to file
-	Json::FastWriter writer;
-	string s = writer.write(value);
-	file::write("file.json", s.c_str(), s.size());
+//add some data
+value["score"] = 123;
+
+//save it back to file
+Json::FastWriter writer;
+std::string s = writer.write(value);
+oxygine::file::write("file.json", s.c_str(), s.size());
 ```
 
 ## Some notes

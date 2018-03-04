@@ -17,9 +17,8 @@ oxygine-flow это расширение для oxygine, позволяющее 
 Первым делом добавим вызов основных функций и все необходимые нам includes в **example.cpp**:
 
 	#include "oxygine-framework.h"
-	#include "flow.h"
-	#include "Scene.h"
-	#include "Transition.h"
+	#include "oxygine-flow.h"
+	
 	using namespace oxygine;
 
 

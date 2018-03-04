@@ -3,7 +3,8 @@ DebugActor displays some useful stats. Some of them available only in Debug mode
 
 To show it:
 ```cpp
-#include "DebugActor.h"
+#include "oxygine-framework.h"
+...
 DebugActor::show();
 ```
 
@@ -21,7 +22,7 @@ DebugActor::show();
 ### Custom text
 To display custom text on DebugActor (image above) call it each frame:
 
-    DebugActor::instance->addDebugString("Custom text");
+    DebugActor::addDebugString("Custom text");
 
 ### Tools
 **DebugActor** has 4 buttons from left to right:
@@ -32,20 +33,20 @@ To display custom text on DebugActor (image above) call it each frame:
 4. **Tree Inspector** show graph tree of actors with detailed info.
 
 # Logging
-**namespace log** has functions to print text to output. Include **log.h**  by entering #include "core/log.h". 
+**namespace logs** has functions to print text to output. 
 > If using Visual Studio 2013, make sure to open the Output window (View > Output) and set it to show output from Debug after compilation to view the messages.
 
 
-    log::messageln("it is message");
+    logs::messageln("it is message");
     > it is message
 
-    log::messageln("printf formatting %s-%d", "abc", 123);
+    logs::messageln("printf formatting %s-%d", "abc", 123);
     > printf formatting abc-123
     
-    log::warning("it is warning");
+    logs::warning("it is warning");
     > warning: it is warning
     
-    log::error("it is error");
+    logs::error("it is error");
     > error: it is error
 
 

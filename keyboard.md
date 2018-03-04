@@ -14,9 +14,7 @@ When the user presses any key, then the event SDL_KEYDOWN and SDL_KEYUP is fired
 
 Example:
 ```cpp
-#include "core/oxygine.h"
-#include "SDL.h"
-#include "SDL_keyboard.h"
+#include "oxygine-framework.h"
 
 void example_init()
 {
@@ -31,7 +29,7 @@ void onEvent(Event* ev)
 	if (event->type != SDL_KEYDOWN)
 		return;
 
-		
+	//all key codes could be found in "SDL_keyboard.h" from SDL
 	switch (event->key.keysym.sym)
 	{
 		case SDLK_RETURN:			
@@ -50,9 +48,9 @@ void onEvent(Event* ev)
 Scans the status of specific keys. This method is usually used in a cycle for smooth and accurate control of an object's movement.
 
 In the following example, the overloaded method **Actor::doUpdate** is called every frame and requests the status of the keys *A, S, D, W*. Then, the sprite's position on the screen changes accordingly:
+
 ```cpp
-#include "SDL.h"
-#include "SDL_keyboard.h"
+#include "oxygine-framework.h"
 
 class MySprite: public Sprite
 {
@@ -62,38 +60,32 @@ protected:
 
 void MySprite::doUpdate(const UpdateState &us)
 {
-	const Uint8* data  = SDL_GetKeyboardState(0);
-     
 	//calculate speed using delta time
 	float speed = 1.0f * (us.dt / 1000.0f);
 
 	Vector2 pos = getPosition();
 	     
-	if (data[SDL_SCANCODE_A]) pos.x -= speed;
-	if (data[SDL_SCANCODE_D]) pos.x += speed;
-	if (data[SDL_SCANCODE_W]) pos.y -= speed;
-	if (data[SDL_SCANCODE_S]) pos.y += speed;
+	if (key::isPressed(SDL_SCANCODE_A)) pos.x -= speed;
+	if (key::isPressed(SDL_SCANCODE_D)) pos.x += speed;
+	if (key::isPressed(SDL_SCANCODE_W)) pos.y -= speed;
+	if (key::isPressed(SDL_SCANCODE_S)) pos.y += speed;
 
 	setPosition(pos);
 }
 ```
   
 
-## oxygine::key api
+## Was Pressed/Released 
 
-These functions tell you whether a key was pressed or not (scans every frame):
+These functions from **oxygine::key** namespace tell you whether a key was pressed or not (scans every frame):
 ```cpp
 bool wasPressed(keycode);
 bool wasReleased(keycode);
 ```
 
-before using them, you must initialize the system
+before using them, you must initialize the **oxygine::key** subsystem
 
 ```cpp
-#include "key.h"
-#include "SDL_keyboard.h"
-
-....
 oxygine::key::init();
 ```
 

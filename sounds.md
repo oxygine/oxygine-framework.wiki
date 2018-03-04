@@ -8,9 +8,7 @@ It supports streaming for long sound tracks and using separate thread for decodi
 
 Include headers:
 ```cpp
-#include "SoundPlayer.h"
-#include "SoundSystem.h"
-#include "SoundInstance.h"
+#include "oxygine-sound.h"
 ```
 Initialize sound system with 16 channels:
 ```cpp	

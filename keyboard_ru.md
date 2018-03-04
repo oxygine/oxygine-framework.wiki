@@ -14,37 +14,36 @@ Oxygine не имеет своего собственного API для обр�
 
 Пример:
 
-	#include "Input.h"
-	#include "SDL.h"
-	#include "SDL_keyboard.h"
-	
+```cpp
+#include "oxygine-framework.h"
 
-	void example_init()
+void example_init()
+{
+	oxygine::core::getDispatcher()->addEventListener(oxygine::core::EVENT_SYSTEM, onEvent);
+}
+
+
+void onEvent(Event* ev)
+{
+	SDL_Event *event = (SDL_Event*)ev->userData;
+
+	if (event->type != SDL_KEYDOWN)
+		return;
+
+	//all key codes could be found in "SDL_keyboard.h" from SDL
+	switch (event->key.keysym.sym)
 	{
-		Input::instance.addEventListener(Input::event_platform, onEvent);
+		case SDLK_RETURN:			
+			//ENTER key was pressed, handle it
+		break;
+		case SDLK_SPACE:			
+			//SPACE key was pressed, handle it
+		break;
 	}
-	
-	
-	void onEvent(Event* ev)
-	{
-		SDL_Event *event = (SDL_Event*)ev->userData;
+}
+```
 
-		if (event->type != SDL_KEYDOWN)
-			return;
-
-		
-		switch (event->key.keysym.sym)
-		{
-			case SDLK_RETURN:			
-				//ENTER key was pressed, handle it
-			break;
-			case SDLK_SPACE:			
-				//SPACE key was pressed, handle it
-			break;
-		}
-	}
-
-> с помощь Input::event_platform можно перехватывать все SDL события. 
+> с помощь oxygine::core::EVENT_SYSTEM можно перехватывать все SDL события. 
 
 ## Опрос клавиш
 
@@ -52,8 +51,7 @@ Oxygine не имеет своего собственного API для обр�
 
 В данном примере перегружается метод **Actor::doUpdate**, который вызывается каждый кадр и опрашивается состояние клавиш *A, S, D, W*. В следствии чего изменяется позиция спрайта на экране:  
 
-	#include "SDL.h"
-	#include "SDL_keyboard.h"
+	#include "oxygine-framework.h"
 
 	class MySprite: public Sprite
 	{

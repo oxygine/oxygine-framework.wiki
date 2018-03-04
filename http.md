@@ -3,15 +3,15 @@ Oxygine supports GET and POST HTTP calls.
 
 In order to make HTTP requests, you must first initialize the subsystem:
 ```cpp
-	HttpRequestTask::init();
+oxygine::HttpRequestTask::init();
 ```
 And release it upon exiting:
 ```cpp
-	HttpRequestTask::release();
+oxygine::HttpRequestTask::release();
 ```
 The request is made with the help of the following method:
 ```cpp
-	spHttpRequestTask request = HttpRequestTask::create();
+oxygine::spHttpRequestTask request = oxygine::HttpRequestTask::create();
 ```
 Class HttpRequestTask is an inheritor of the class EventDispatcher and supports 3 types of events:
 
@@ -23,34 +23,34 @@ Class HttpRequestTask is an inheritor of the class EventDispatcher and supports 
 
 Example of a request:
 ```cpp
-	#include "HttpRequestTask.h"
+#include "oxygine-framework.h"
 
-	void TestHttp::someFunc()
-	{
-		spHttpRequestTask task = HttpRequestTask::create();
-		task->setUrl("http://nist.time.gov/actualtime.cgi");
-		task->addEventListener(HttpRequestTask::COMPLETE, CLOSURE(this, &TestHttp::dateTimeLoaded));
-		task->run();
-	}
+void TestHttp::someFunc()
+{
+	oxygine::spHttpRequestTask task = oxygine::HttpRequestTask::create();
+	task->setUrl("http://nist.time.gov/actualtime.cgi");
+	task->addEventListener(HttpRequestTask::COMPLETE, CLOSURE(this, &TestHttp::dateTimeLoaded));
+	task->run();
+}
 
-	void TestHttp::dateTimeLoaded(Event*)
-	{
-		HttpRequestTask* task = safeCast<HttpRequestTask*>(event->currentTarget.get());
+void TestHttp::dateTimeLoaded(Event*)
+{
+	oxygine::HttpRequestTask* task = safeCast<oxygine::HttpRequestTask*>(event->currentTarget.get());
 
-		const std::vector<unsigned char> &response = task->getResponse();
+	const std::vector<unsigned char> &response = task->getResponse();
 
-		//convert it to string and print
-		string resp;
-		resp.assign(response.begin(), response.end());
-		
-		log::messageln("server response: %s", resp.c_str()); 
-	}
+	//convert it to string and print
+	std::string resp;
+	resp.assign(response.begin(), response.end());
+	
+	oxygine::logs::messageln("server response: %s", resp.c_str()); 
+}
 ```
 
 
 By default, the request is of the GET type. If you wish to make a POST request, then you must call the method *setPostData*, parsing into it the body of your POST request:
 ```cpp
-	request->setPostData(mydata);
+request->setPostData(mydata);
 ```
 
 ## File Downloads
@@ -64,10 +64,10 @@ If a file with the same name already exists, then it will be deleted. If you are
 
 Example:
 ```cpp
-	spHttpRequestTask task = HttpRequestTask::create();
-	task->setUrl("http://oxygine.org/emscripten/MPHello.js.gz");
-	task->setFileName("somefile.abc");
-	task->run();
+oxygine::spHttpRequestTask task = oxygine::HttpRequestTask::create();
+task->setUrl("http://oxygine.org/emscripten/MPHello.js.gz");
+task->setFileName("somefile.abc");
+task->run();
 ```
 Upon completion of the request, the root folder will contain a file named *somefile.abc*
 
@@ -78,11 +78,11 @@ Upon completion of the request, the root folder will contain a file named *somef
 
 The class WebImage, an heir of the class Sprite, can load images into itself using HTTP. The loading is asynchronous.
 ```cpp
-	#include "WebImage.h"
+	#include "oxygine-framework.h"
 
 	void TestHttp::someFunc()
 	{
-		spWebImage image = new WebImage;
+		oxygine::spWebImage image = new oxygine::WebImage;
 		image->load("http://oxygine.org/img/madewith.png");		
 		image->setPosition(300, 300);		
 		image->attachTo(getStage());

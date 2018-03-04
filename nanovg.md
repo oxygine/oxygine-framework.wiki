@@ -1,7 +1,7 @@
 ## 0. Download NanoVG and copy its source files to your project directory
 ## 1. Include NanoVG:
 ```cpp
-#include "core/gl/oxgl.h"
+#include "oxygine-framework.h"
 
 #include "nanovg/nanovg.h"
 
@@ -51,7 +51,6 @@
 
 #include "nanovg/nanovg_gl.h"
 #include "nanovg/nanovg_gl_utils.h"
-#include "Material.h"
 ```
 
 ## 2. Initialize NanoVG context:
