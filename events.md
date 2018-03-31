@@ -26,7 +26,7 @@ submitButton->removeEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::c
 You also could use C++11 with **std::function** and **lambda**:
 ```cpp
 submitButton->addEventListener(TouchEvent::CLICK, [](Event*){
-	log::messageln("button clicked");
+	logs::messageln("button clicked");
 });
 ```
 > It is slower than using CLOSURE
@@ -61,7 +61,7 @@ class Root : public ColorRectSprite
 public:
 	void clickHandler(Event*)
 	{
-		log::messageln("click");
+		logs::messageln("click");
 	}
 
 	Root()
@@ -129,15 +129,15 @@ class Root : public ColorRectSprite
 public:
 	void boxClick(Event*)
 	{
-		log::messageln("box click");
+		logs::messageln("box click");
 	}
 	void rootClick(Event*)
 	{
-		log::messageln("root click");
+		logs::messageln("root click");
 	}
 	void stageClick(Event*)
 	{
-		log::messageln("stage click");
+		logs::messageln("stage click");
 	}
 	Root()
 	{
@@ -285,7 +285,7 @@ Listen custom created event:
 void SomeClass::achieveListener(Event *ev)
 {
 	AchieveEarnedEvent* event = static_cast<AchieveEarnedEvent*>(ev);
-	log::messageln("achievement earned: %s", event->achievementID.c_str());
+	logs::messageln("achievement earned: %s", event->achievementID.c_str());
 }
 
 target->addEventListener(AchieveEarnedEvent::EVENT, CLOSURE(this, &SomeClass::achieveListener));

@@ -102,7 +102,7 @@ Cоздадим класс MyScene для нашей простой сцены �
 Теперь MyScene будет закрываться при клике на кнопку. Как узнать что сцена закрылась? Один из вариантов передать Callback в метод **flow::show**:
 
 	flow::show(new MyScene, [](Event* event){
-		log::messageln("scene closed");
+		logs::messageln("scene closed");
 		});
 
 Усложним пример и добавим еще один класс для диалога, который отличается от сцены только установленным флажком **Scene::_dialog**, который сообщает системе о том, что данную сцену надо показывать поверх уже открытой, не скрывая ее на экране:
@@ -141,7 +141,7 @@ Cоздадим класс MyScene для нашей простой сцены �
 	btn->addEventListener(TouchEvent::CLICK, [=](Event*){
 			flow::show(new MyDialog, [=](Event*){
 				//finish();
-				log::messageln("dialog closed");
+				logs::messageln("dialog closed");
 				});
 		});		
 

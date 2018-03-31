@@ -110,7 +110,7 @@ void SomeClass::init()
 void SomeClass::actorClicked(Event *event)
 {
         data *dta = (data*)(event->currentTarget->getUserData());
-        log::messageln("clicked to actor with value: %d", dta->value);
+        logs::messageln("clicked to actor with value: %d", dta->value);
 }
 ```
 
@@ -233,11 +233,11 @@ class MyActor: public Actor
 public:
     void onAdded2Stage() override
     {
-        log::messageln("MyActor added to Stage");
+        logs::messageln("MyActor added to Stage");
     }
     void onRemovedFromStage() override
     {
-       log::messageln("MyActor removed from Stage");
+       logs::messageln("MyActor removed from Stage");
     }
 }
 ```
@@ -282,7 +282,7 @@ public:
 
   void onSomething(Event *event)
   {
-    log::messageln("something happened!");    
+    logs::messageln("something happened!");    
   }
 
   void fireSomething()

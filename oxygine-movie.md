@@ -59,7 +59,7 @@ You may also add an event listener for when the video ends:
 
 	void SomeClass::movieDone(Event*)
 	{
-        log::messageln("movie done");
+        logs::messageln("movie done");
 	} 
 ```
 

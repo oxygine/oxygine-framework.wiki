@@ -43,7 +43,7 @@
 		string resp;
 		resp.assign(response.begin(), response.end());
 		
-		log::messageln("server response: %s", resp.c_str()); 
+		logs::messageln("server response: %s", resp.c_str()); 
 	}
 
 

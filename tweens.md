@@ -39,7 +39,7 @@ If you wish to catch the moment a Tween finishes, you can use the Tween::setDone
 ```cpp
 void SomeClass::onTweenDone(Event *event)
 {
-	log::messageln("tween done"); 
+	logs::messageln("tween done"); 
 }
 
 tween->setDoneCallback(CLOSURE(this, &SomeClass::onTweenDone));
@@ -54,7 +54,7 @@ tween->addEventListener(TweenEvent::DONE, CLOSURE(this, &SomeClass::onTweenDone)
 C++11 Lambdas supported:
 ```cpp
 tween->addEventListener(TweenEvent::DONE, [](Event*){
-	log::messageln("tween done"); 
+	logs::messageln("tween done"); 
 });
 ```
 

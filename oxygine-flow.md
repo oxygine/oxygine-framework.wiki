@@ -105,7 +105,7 @@ Now the scene MyScene closes when we press the button, but how do we know that? 
 
 ```cpp
 	flow::show(new MyScene, [](Event* event){
-		log::messageln("scene closed");
+		logs::messageln("scene closed");
 		});
 ```
 
@@ -149,7 +149,7 @@ Now we will add the ability to open the dialogue from class MyScene by rewriting
 	btn->addEventListener(TouchEvent::CLICK, [=](Event*){
 			flow::show(new MyDialog, [=](Event*){
 				//finish();
-				log::messageln("dialog closed");
+				logs::messageln("dialog closed");
 				});
 		});		
 ```

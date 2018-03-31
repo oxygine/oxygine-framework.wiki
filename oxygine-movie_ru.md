@@ -58,7 +58,7 @@ Include headers:
 
 	void SomeClass::movieDone(Event*)
 	{
-        log::messageln("movie done");
+        logs::messageln("movie done");
 	} 
 
 

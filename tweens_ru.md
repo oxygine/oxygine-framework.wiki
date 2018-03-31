@@ -34,7 +34,7 @@ Actor has method **addTween**:
 
 	void SomeClass::onTweenDone(Event *event)
 	{
-		log::messageln("tween done"); 
+		logs::messageln("tween done"); 
 	}
 
 

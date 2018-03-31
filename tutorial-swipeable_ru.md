@@ -98,11 +98,11 @@ void example_init()
 
 ```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
-    log::messageln("touch down");
+    logs::messageln("touch down");
 });
 
 sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
-    log::messageln("touch up");
+    logs::messageln("touch up");
 });
 ```
 
@@ -114,12 +114,12 @@ sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
 
 ```cpp
 sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event*) {
-    log::messageln("touch down");
+    logs::messageln("touch down");
     sprite->addTween(Actor::TweenX(500), 500);
 });
 
 sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
-    log::messageln("touch up");
+    logs::messageln("touch up");
     sprite->addTween(Actor::TweenX(0), 1000);
 });
 ```
@@ -144,7 +144,7 @@ void example_init()
     ... //skipped some code
 
     sprite->addEventListener(TouchEvent::TOUCH_DOWN, [=](Event* ev) {
-        log::messageln("touch down");
+        logs::messageln("touch down");
 
         TouchEvent *touch = (TouchEvent*)ev;
         downPos = touch->localPosition;
@@ -152,7 +152,7 @@ void example_init()
     });
 
     sprite->addEventListener(TouchEvent::TOUCH_UP, [=](Event*) {
-        log::messageln("touch up");
+        logs::messageln("touch up");
         //sprite->addTween(Actor::TweenX(0), 1000);
         pressed = false;
     });
@@ -167,12 +167,12 @@ void example_init()
         if (dir.x < -50)
         {
             pressed = false;
-            log::messageln("swipe left");
+            logs::messageln("swipe left");
         }
         if (dir.x > 50)
         {
             pressed = false;
-            log::messageln("swipe right");
+            logs::messageln("swipe right");
         }
     });
 }
@@ -199,13 +199,13 @@ sprite->addEventListener(TouchEvent::MOVE, [=](Event* ev) {
         if (dir.x < -50)
         {
             pressed = false;
-            log::messageln("swipe left");
+            logs::messageln("swipe left");
             sprite->addTween(Actor::TweenX(sprite->getX() - sprite->getWidth()), 300);
         }
         if (dir.x > 50)
         {
             pressed = false;
-            log::messageln("swipe right");
+            logs::messageln("swipe right");
             sprite->addTween(Actor::TweenX(sprite->getX() + sprite->getWidth()), 300);
         }
 });
@@ -254,7 +254,7 @@ void example_init()
         if (dir.x < -50)
         {
             pressed = false;
-            log::messageln("swipe left");
+            logs::messageln("swipe left");
 
 
             sprite->addTween(Actor::TweenX(-sprite->getWidth()), 300);
