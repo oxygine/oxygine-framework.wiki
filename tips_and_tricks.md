@@ -1,50 +1,5 @@
 # Oxygine. Tips and Tricks
 
-## InitActor
-
-The template function initActor provides an elegant and short syntax for initialization of actors, as well as optimizes the size of the code and increases its readability. The function supports up to 9 arguments which can be written in any order. All supported arguments can be found in the header file ‘initActor.h’.
-
-
-Regular Method:
-
-```cpp
-toolTip = new TextActor();
-toolTip->setStyle(styleTooltip);
-toolTip->setPosition(700, 850);
-toolTip->setInputEnabled(false);
-toolTip->setText("Some Text");
-toolTip->attachTo(getStage());
-```
-
-Using initActor:
-```cpp
-toolTip = initActor(new TextActor(),
-      arg_style = styleTooltip,
-      arg_pos = Vector2(700, 850),
-      arg_input = false,
-      arg_text = "Some Text",     
-      arg_attachTo = getStage());
-```
-
-Regular Method:
-```cpp
-spSprite spr = new Sprite;
-spr->setResAnim(resAnim);
-spr->setAnchor(0.5f, 0.5f);
-spr->setPosition(getStage()->getSize()/2);
-spr->setScale(1.0f / getStage()->getScaleX());
-spr->attachTo(getStage());
-```
-Using initActor:
-```cpp
-spSprite spr = initActor(new Sprite,
-	arg_resAnim = resAnim,
-	arg_anchor = Vector2(0.5f, 0.5f),
-	arg_pos = getStage()->getSize()/2,
-	arg_scale = 1.0f / getStage()->getScaleX(),
-	arg_attachTo = getStage());
-```
-
 ## Tracking Leakages
 
 All objects in Oxygine inherit from the class ObjectBase. This allows for accurate tracking of leakages in the DEBUG mode. Upon the creation of ObjectBase, it is registered in the list of created object, and in the destructor deletes itself from said list. Upon the closure of the application, when all previously created objects are destroyed, it is possible to find objects that have yet to be deleted. The method ObjectBase::dumpCreatedObjects() prints them in the log:
@@ -272,7 +227,7 @@ public:
   {
     event_SOMETHING = eventID('M', 'S', 'S', 'T'),
     //if you have C++11 support then use:
-    //event_SOMETHING = EventID('MSST'),
+    //event_SOMETHING = EventID("MSST"),
   };
 
   void init()
