@@ -11,7 +11,7 @@
 
 > make sure that submodules are updated to their latest master version from github
 
-The [rename_project.py](https://github.com/oxygine/oxygine-game/blob/master/rename_project.py) utility is also included in oxygine-game. It lets you change the name of your entire project.
+The [rename_project.py](https://github.com/oxygine/oxygine-game/blob/master/rename_project.py) utility is also included in oxygine-game. It lets you change the name of your entire project to whatever name you want.
 
 Usage example:
 
