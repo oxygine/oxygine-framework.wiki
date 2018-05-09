@@ -9,16 +9,18 @@
 
 [**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
 
+> make sure that submodules are updated to their latest master version from github
+
 The [rename_project.py](https://github.com/oxygine/oxygine-game/blob/master/rename_project.py) utility is also included in oxygine-game. It lets you change the name of your entire project.
 
 Usage example:
+
 '''
 	python rename_project.py my_new_oxygine_game
 '''
 
 This command will rename all files, packages, solutions, xcode project and *everything* else from the default name 'my_awesome_game' to the name 'my_new_oxygine_game'
 
-> make sure that submodules are updated to their latest master version from github
 
 You may take the code to start your own game by copying the repositories, all you have to do is delete/adjust C++ code in the example.
 Also, *oxygine-game* can be used to assist you in setting up these expansions for different platforms exploring [commits history](https://github.com/oxygine/oxygine-game/commits/master).
