@@ -15,9 +15,9 @@ The [rename_project.py](https://github.com/oxygine/oxygine-game/blob/master/rena
 
 Usage example:
 
-'''
-	python rename_project.py my_new_oxygine_game
-'''
+```
+python rename_project.py my_new_oxygine_game
+```
 
 This command will rename all files, packages, solutions, xcode project and *everything* else from the default name 'my_awesome_game' to the name 'my_new_oxygine_game'
 
