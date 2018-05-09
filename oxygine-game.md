@@ -1,11 +1,24 @@
 # oxygine-game
+
 **oxygine-framework** is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
 
 - [oxygine-freetype](https://github.com/oxygine/oxygine-framework/wiki/freetype)
 - [oxygine-sound](https://github.com/oxygine/oxygine-framework/wiki/sounds)
 - [oxygine-flow](https://github.com/oxygine/oxygine-framework/wiki/oxygine-flow)
 
-[**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5] (https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
+
+[**oxygine-game**](https://github.com/oxygine/oxygine-game) is an example based on [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
+
+
+В oxygine-game также входит утилита [rename_project.py](https://github.com/oxygine/oxygine-game/blob/master/rename_project.py) для переименования всего проекта в нужное вам имя.
+
+Usage example:
+'''
+	python rename_project.py my_new_oxygine_game
+'''
+
+Данная команда переименует all files, packages, solutions, xcode project, *everything* from default name 'my_awesome_game' to yours 'my_new_oxygine_game'.
+
 
 > make sure that submodules are updated to their latest master version from github
 
