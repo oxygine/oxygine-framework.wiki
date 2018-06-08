@@ -5,7 +5,7 @@ Oxygine does not have its own API for working with keys. If you need access to t
 There exist multiple ways of dealing with keystrokes in SDL:
 
 * Event-based
-* Loob-based
+* Loop-based
 
 
 ## Event-based 
