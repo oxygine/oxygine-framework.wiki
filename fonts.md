@@ -8,7 +8,7 @@ Generated font consists of pair .png + .fnt file. Font could be exported as xml 
 
 BMFont tool is located here:
 **3rdPartyTools/BMFont/bmfont.exe**
-> for Linux/MacOSX users: BMFont could be launched with Wine. Or you may use other tools like GlyphDesigner  
+> for Linux/MacOSX users: BMFont could be launched with Wine. Or you may use other tools like GlyphDesigner or [fontbm](https://github.com/vladimirgamalyan/fontbm).
 
 
 ## Exporting fonts
