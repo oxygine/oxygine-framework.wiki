@@ -1,29 +1,36 @@
 # Tweens
 
-> [Inbetweening or tweening](https://en.wikipedia.org/wiki/Inbetweening) is the process of generating intermediate frames between two images to give the appearance that the first image evolves smoothly into the second image. Inbetweens are the drawings between the key frames which help to create the illusion of motion. Inbetweening is a key process in all types of animation, including computer animation." 
+> [Inbetweening или tweening (твининг)](https://en.wikipedia.org/wiki/Inbetweening) это процесс создания промежуточных кадров между двумя изображениями который создаёт впечатление плавного превращения одного изображения в другое. Твины это рисунку между ключевыми кадрами которые помогают создать иллюзию движения. Твининг это ключевой процесс для всех типов анимации, включая компьютерную анимацию.
 
-Oxygine provides a simple but powerful tweening interface based on template classes. It supports tweening of numeric properties, and allows you to chain tweens and actions together to create complex sequences.
+Oxygine предоставляет простой но мощный интерфейс твининга основанный на шаблонных классах. Он поддерживает твининг различных свойств (размер, поворот, положение и т.д.) и позволяет сцеплять твины и действия для создания сложных последовательностей.
 
 
 ## Создание и добавление
 
-Actor has method **addTween**:
+у класса Actor есть метод **addTween**:
 
 	template<class Prop>
 	spTween addTween(const Prop &prop, timeMS duration, int loops = 1, bool twoSides = false, timeMS delay = 0, Tween::EASE ease = Tween::ease_linear)
 
-* **duration** length of the animation in milliseconds
-* **loops** amount of times to repeat the animation. Value of -1 will make the animation loop indefinitely.
-* If **twoSides** is set to true, then the interpolation will be completed there and back: From A to B then back to A.
-* **delay** the delay before the animation starts in milliseconds.
-* **ease** function which controls the acceleration of the animation [function](http://easings.net/)
+* **duration** длительность анимации в миллисекундах
+* **loops** количество повторов анимации. Значение -1 означает что анимация будет повторяться бесконечно.
+* Если **twoSides** установлено в true, тогда анимация будет происходить туда и обратно: от A к B, а затем опять к A.
+* **delay** задержка перед началом анимации в миллисекундах
+* **ease** [Функция плавности](https://easings.net/ru) которая контролирует ускорение анимации 
 
-> see examples/Demo ->Tweens to check all available EASE functions.      
+> в examples/Demo->Tweens есть примеры всех функций EASE.
 
 Пример создания Tween, который передвинет спрайт в точку (400, 300) за 500 миллисекунд:
+```cpp
+int duration = 500;//ms
+spTween tween = sprite->addTween(Actor::TweenPosition(400, 300), duration);
+```
 
-	int duration = 500;//ms
-	spTween tween = sprite->addTween(Actor::TweenPosition(400, 300), duration);
+Альтернативный метода addTween, который использует простой класс *TweenOptions*:
+
+```cpp
+spTween tween = sprite->addTween(Actor::TweenAlpha(0), TweenOptions(duration).delay(100).loops(3));
+```
 
 > В Oxygine есть большое количество уже созданных Tween для разных свойств. 
 
@@ -126,7 +133,7 @@ TweenQueue это наследник от класса Tween. TweenQueue исп�
 > TweenQueue::create поддерживает до 5ти аргументов
 	
 
-## Creating custom tweens
+## Создание собственных Твинов
 
 В Oxygine можно легко создавать и добавлять свои собственные Tween. Рассмотрим парочку уже существующих:
 
@@ -156,7 +163,7 @@ TweenQueue это наследник от класса Tween. TweenQueue исп�
 
 	
 
-## Creation of custom Tweens II
+## Создание собственных Твинов II
 	
 Существует другой, более продвинутый способ по созданию своего собственного Tween. В отличии от предыдущего примера он не использует шаблонный класс Property, а реализует весь Tween полностью.
 
