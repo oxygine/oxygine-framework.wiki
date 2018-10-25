@@ -4,4 +4,4 @@
 
 ![](img/front-what-is-spine.jpg)
 
-Oxygine library for playing Spine animations is available on [bitbucket](https://bitbucket.org/oxygine/oxygine-spine).
+Oxygine library for playing Spine animations is available on [github](https://github.com/oxygine/oxygine-spine).
