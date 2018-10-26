@@ -8,7 +8,7 @@ First thing you need to do is download Oxygine. This can be done like so:
 
 3. The Linux way [here.](Linux-HelloWorld)
 
-## oxygine-game
+## oxygine-game (RECOMMENDED!)
 
 Other way is start with [oxygine-game](https://github.com/oxygine/oxygine-game).
 **oxygine-framework** is the main building element around which your application will be based. However, you might require additional features, for example sound playback, loading/drawing freetype fonts or making a dialogue system. These features are not included by default in oxygine-framework. You can use third-party solutions or set up existing ones:
