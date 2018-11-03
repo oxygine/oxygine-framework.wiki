@@ -19,6 +19,17 @@ Other way is start with [oxygine-game](https://github.com/oxygine/oxygine-game).
 
 oxygine-game is an example based on [oxygine-framework/example/game5](https://github.com/oxygine/oxygine-framework/tree/master/examples/Game/part5) with all extensions listed above set up for different platforms **(iOS/Android/VisualStudio/CMake/Emscripten)**. All included repositories are set up using github submodules.
 
+1. just clone oxygine with submodules:
+
+```
+git clone https://github.com/oxygine/oxygine-game.git
+cd oxygine-game
+git submodule update --init --recursive
+```
+
+2. go to folder oxygine-game/my_awesome_game/project
+3. open project with Visual Studio/XCode/AndroidStudio
+
 
 ### Examples
 
