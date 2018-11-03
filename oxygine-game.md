@@ -19,7 +19,7 @@ git submodule update --init --recursive
 ```
 
 2. go to folder oxygine-game/my_awesome_game/project
-3. open project with Visual Studio/XCode/AndroidStudio
+3. open project with VisualStudio/XCode/AndroidStudio
 
 
 
