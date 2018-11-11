@@ -4,6 +4,7 @@
 Oxygine supports image-based fonts rendering.
 Each font should be generated before running your application by *[BMFont](http://www.angelcode.com/products/bmfont/)* tool.
 Generated font consists of pair .png + .fnt file. Font could be exported as xml or text format.
+
 ![font example](img/font.png)
 
 BMFont tool is located here:
