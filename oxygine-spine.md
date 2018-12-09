@@ -5,3 +5,9 @@
 ![](img/front-what-is-spine.jpg)
 
 Oxygine library for playing Spine animations is available on [github](https://github.com/oxygine/oxygine-spine).
+
+based on 
+http://ru.esotericsoftware.com/spine-cpp
+
+sdk:
+https://github.com/EsotericSoftware/spine-runtimes/tree/3.7-beta-cpp/spine-cpp
