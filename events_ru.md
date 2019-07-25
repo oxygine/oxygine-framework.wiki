@@ -23,7 +23,7 @@ submitButton->addEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clic
 submitButton->removeEventListener(TouchEvent::CLICK, CLOSURE(this, &SomeClass::clickHandler));
 ```
 
-ВЫ может использовать лямбда-функции из C++11 (**std::function** и **lambda**):
+Вы можете использовать лямбда-функции из C++11 (**std::function** и **lambda**):
 ```cpp
 submitButton->addEventListener(TouchEvent::CLICK, [](Event*){
 	logs::messageln("button clicked");
