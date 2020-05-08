@@ -17,4 +17,4 @@
 
 ## Продвинутое использование
 1. [GLES через Direct3D](gl_via_d3d_ru.md)
-2. [oxygine-flow library - система диалогов и сцен](oxygine-flow)
+2. [oxygine-flow library - система диалогов и сцен](oxygine-flow_ru)
